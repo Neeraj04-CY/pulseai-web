@@ -1,0 +1,58 @@
+/* /security/ — data handling. Site variables only. */
+.fig-tag b{flex:none}
+.sumline{display:grid;grid-template-columns:repeat(4,1fr);margin:40px 0 0;border-top:1px solid var(--line-2);max-width:1040px}
+.sumline div{padding:16px 18px 0 0}
+.sumline dt{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.sumline dd{margin:0;font-weight:600;font-size:15px;line-height:1.35}
+@media (max-width:760px){.sumline{grid-template-columns:1fr 1fr}.sumline div{padding-bottom:14px;border-bottom:1px solid var(--line)}}
+
+/* fig 01: data flow */
+.flow{display:grid;grid-template-columns:1.3fr auto 1fr;gap:0;align-items:stretch}
+.flow-box{border:1px solid var(--line-2);border-radius:var(--r);padding:22px;background:var(--card-2);display:grid;gap:14px;align-content:start}
+.flow-box.off{border-style:dashed;background:transparent;align-content:center;text-align:center;justify-items:center}
+.flow-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow-steps li{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink-2);padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.flow-steps .mono{font-size:12px;color:var(--accent)}
+.flow-gap{width:64px;display:grid;place-items:center;position:relative}
+.flow-gap span{display:block;width:100%;height:0;border-top:1.5px dashed var(--line-2);position:relative}
+.flow-gap span::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:var(--card);border:1.5px solid var(--ink-2);
+  background-image:linear-gradient(45deg,transparent 45%,var(--ink-2) 45%,var(--ink-2) 55%,transparent 55%);margin-top:-1px}
+.flow-none{font:400 30px/1.05 var(--serif)}
+@media (max-width:640px){.flow{grid-template-columns:1fr}.flow-gap{width:100%;height:54px}.flow-gap span{width:0;height:100%;border-top:0;border-left:1.5px dashed var(--line-2)}}
+
+/* custody timeline */
+.custody{list-style:none;margin:0;padding:0;max-width:980px;position:relative}
+.custody li{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:0 0 40px;position:relative}
+.custody li::before{content:"";position:absolute;left:214px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--paper-2);border:2px solid var(--accent);z-index:1}
+.custody li::after{content:"";position:absolute;left:220px;top:16px;bottom:-4px;width:1px;background:var(--accent-line)}
+.custody li.end::after{display:none}
+.custody li.end::before{background:var(--accent)}
+.custody .label{padding-top:4px;text-align:right}
+.custody li>div{padding-left:28px}
+.custody h3{margin-bottom:8px}
+.custody p:not(.label){color:var(--muted);max-width:62ch}
+@media (max-width:700px){
+  .custody li{grid-template-columns:1fr;gap:8px;padding-left:30px}
+  .custody li::before{left:0}.custody li::after{left:6px}
+  .custody .label{text-align:left}.custody li>div{padding-left:0}
+}
+
+/* nevers */
+.nevers{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2)}
+.nevers>div{padding:26px 24px 8px 0;display:grid;gap:12px;align-content:start}
+.nevers>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.nevers p:not(.label){color:var(--muted);font-size:15.5px}
+@media (max-width:1000px){.nevers{grid-template-columns:1fr 1fr}.nevers>div:nth-child(3){border-left:0;padding-left:0}.nevers>div{padding-bottom:26px;border-bottom:1px solid var(--line)}}
+@media (max-width:620px){.nevers{grid-template-columns:1fr}.nevers>div,.nevers>div+div{border-left:0;padding-left:0}}
+
+/* plainly */
+.plain{display:grid;gap:0;border-top:1px solid var(--line-2)}
+.plain>div{padding:24px 0;border-bottom:1px solid var(--line)}
+.plain h3{margin-bottom:8px}
+.plain p{color:var(--muted)}
+.contact-line{padding-top:26px;font-size:17px;color:var(--ink-2)}
+.cols>.sec-head{align-content:start;margin-bottom:0}
+.plainly{padding-top:0}
+.plainly .cols{border-top:1px solid var(--line);padding-top:clamp(60px,7vw,100px)}
+@media (max-width:960px){.plainly .cols>.sec-head{margin-bottom:28px}}
+.plainly .plain{border-top:0}

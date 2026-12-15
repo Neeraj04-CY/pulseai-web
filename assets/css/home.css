@@ -1,0 +1,67 @@
+/* Home page. Fig. 01 card from v1 (tokens remapped to the new identity). */
+:root{--dot:#b5ad9f;--band:#efd2c3}
+.hero-viz { margin: 0; }
+.viz-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-lg); padding: 18px 20px 14px; position: relative; }
+.viz-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.viz-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.viz-mode { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; font-size: 12px; font-weight: 600; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); padding: 2px; }
+.viz-mode span { padding: 3px 10px; border-radius: 999px; color: var(--faint); text-align: center; white-space: nowrap; transition: color .35s ease, background-color .35s ease, box-shadow .35s ease; }
+.viz-mode[data-mode="a"] .mode-a, .viz-mode[data-mode="b"] .mode-b { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-sm); }
+.viz-mode[data-mode="b"] .mode-b { color: var(--signal); }
+.viz-stage { margin-top: 6px; aspect-ratio: 560 / 300; width: 100%; }
+.viz-stage.compact { aspect-ratio: 360 / 300; }
+.viz-stage svg { width: 100%; height: 100%; overflow: visible; }
+.viz-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); min-height: 38px; }
+.viz-caption { font-size: 13.5px; color: var(--muted); transition: opacity .3s ease; }
+.viz-pause { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.viz-pause:hover { color: var(--ink); border-color: var(--line-strong); }
+.viz-note { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: var(--faint); max-width: 60ch; }
+/* hero svg parts */
+.hv-label { font-size: 13px; fill: var(--ink-2); font-weight: 500; }
+.hv-label.you { fill: var(--ink); font-weight: 650; }
+.hv-axis { stroke: var(--line); stroke-width: 1; }
+.hv-tick { font-size: 11px; fill: var(--faint); }
+.hv-bar { fill: var(--dot); }
+.hv-bar.you { fill: var(--signal); }
+.hv-val { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.hv-sample { fill: var(--dot); }
+.hv-sample.you { fill: var(--signal); }
+.hv-int { stroke: var(--band); stroke-width: 9; stroke-linecap: round; }
+.hv-int.you { stroke: color-mix(in srgb, var(--signal) 32%, transparent); }
+.hv-cap { stroke: var(--ink-2); stroke-width: 1.6; }
+.hv-mean { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.hv-mean.you { fill: var(--signal); }
+.hv-chip rect { stroke-width: 1; }
+.hv-chip text { font-size: 11.5px; font-weight: 650; }
+.hv-chip.good rect { fill: var(--good-soft); stroke: color-mix(in srgb, var(--good) 35%, transparent); }
+.hv-chip.good text { fill: var(--good); }
+.hv-chip.warn rect { fill: var(--warn-soft); stroke: color-mix(in srgb, var(--warn) 35%, transparent); }
+.hv-chip.warn text { fill: var(--warn); }
+.hv-chip.you rect { fill: var(--signal-soft); stroke: var(--signal-line); }
+.hv-chip.you text { fill: var(--signal); }
+@media (max-width:640px){
+/* hero card, small screens (v1, verbatim) */
+  .viz-card { padding: 14px 14px 10px; }
+  .viz-title { font-size: 13px; }
+  .viz-mode span { padding: 3px 8px; font-size: 11px; }
+}
+.viz-card{border-radius:18px;box-shadow:var(--shadow-lg)}
+.viz-title,.viz-mode{font-family:var(--sans)}
+.hero-side .fig-tag{margin-bottom:16px}
+.verdict-wrap .sheet-head{border-bottom:0}
+.verdict-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+.stage3d .ticks{position:absolute;inset:0;pointer-events:none}
+.stage3d .ticks span{position:absolute;left:0;top:0;font:500 11px/1 var(--mono);color:var(--muted)}
+.stage3d.no-webgl{display:grid;place-items:center}
+.stage3d .legend{position:absolute;right:22px;top:20px;display:flex;gap:14px;font:500 11.5px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;background:rgba(251,249,244,.85);padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+.stage3d .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stage3d[data-step="0"] .lg-rival,.stage3d[data-step="1"] .lg-rival{opacity:.3}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-2)}
+.sources>div{padding:30px 30px 30px 0;border-right:1px solid var(--line)}.sources>div+div{padding-left:30px}.sources>div:last-child{border-right:0}
+.sources b{display:block;font:400 clamp(54px,6vw,84px)/1 var(--serif);letter-spacing:-.02em;margin-bottom:12px}
+.sources b small{font-size:.45em}
+.sources p{color:var(--ink-2);font-size:15.5px}.sources a{display:inline-block;margin-top:14px;font:500 11.5px/1.3 var(--mono);color:var(--faint);letter-spacing:.04em}
+.sources a:hover{color:var(--accent)}
+@media (max-width:900px){.sources{grid-template-columns:1fr}.sources>div{border-right:0;border-bottom:1px solid var(--line);padding:26px 0!important}}
+.paths a.card{min-height:250px;display:flex;flex-direction:column}
+.paths a.card p{margin-top:auto}

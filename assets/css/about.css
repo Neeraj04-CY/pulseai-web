@@ -1,0 +1,18 @@
+/* /about/ — site variables only. */
+.glance{align-self:end}
+.glance dl{margin:0;border-top:1px solid var(--line-2)}
+.glance dl>div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.glance dt{font:500 11px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.glance dd{margin:0;font-weight:500;color:var(--ink)}
+.band .sec-no{margin-bottom:clamp(30px,4vw,48px)}
+.pledge-list{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line-2)}
+.pledge-list li{padding:20px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:16px}
+.pledge-list b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);padding:clamp(30px,5vw,60px);align-items:center}
+.contact>div:first-child{display:grid;gap:18px}
+.contact-card{border-left:1px solid var(--line);padding-left:clamp(24px,4vw,50px);display:grid;gap:12px;justify-items:start}
+.contact-mail{font:400 clamp(28px,3vw,40px)/1.1 var(--serif);color:var(--accent);border-bottom:1px solid var(--accent-line);word-break:break-word}
+.contact-mail:hover{border-color:var(--accent)}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}.contact-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:26px}}
+@media (max-width:520px){.glance dl>div{grid-template-columns:1fr;gap:6px}}

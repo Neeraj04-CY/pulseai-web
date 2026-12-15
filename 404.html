@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseAI · Know which AI-visibility numbers are real</title>
+<meta name="description" content="PulseAI audits the export from your AI-visibility tracker and tells you which numbers you can report, which gaps against competitors are real, and how to fix your prompt set. In 48 hours.">
+<meta name="theme-color" content="#f4f0e8">
+<meta property="og:title" content="PulseAI · Know which AI-visibility numbers are real">
+<meta property="og:description" content="PulseAI audits the export from your AI-visibility tracker and tells you which numbers you can report, which gaps against competitors are real, and how to fix your prompt set. In 48 hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulseai.page/">
+<link rel="canonical" href="https://pulseai.page/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/home.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/fig-reruns.js"></script>
+<script type="module" src="/assets/js/home.js"></script>
+<script defer src="/assets/legacy/home/hero.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+    <nav class="links" aria-label="Main">
+      <a href="/audit/" data-nav="/audit/">The Audit</a>
+      <a href="/check/" data-nav="/check/">Free check</a>
+      <a href="/sample-report/" data-nav="/sample-report/">Sample report</a>
+      <a href="/method/" data-nav="/method/">Method</a>
+      <a href="/agencies/" data-nav="/agencies/">Agencies</a>
+      <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+    </nav>
+    <div class="nav-cta"><a class="btn btn-ink sm" href="/agencies/#pilot" data-magnet>First audit free <span class="arr">→</span></a></div>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>Independent audits of AI-visibility data</p>
+      <h1 class="display">
+        <span class="line-mask"><span>Your tracker</span></span>
+        <span class="line-mask"><span>gives you a number.</span></span>
+        <span class="line-mask"><span>We tell you if</span></span>
+        <span class="line-mask"><span>it’s <em>real</em>.</span></span>
+      </h1>
+      <p class="lede rv">AI answers change with the wording of a prompt, the engine and even the run. Send us your tracker’s export and get back which numbers you can report, which gaps against competitors are real, and how to fix your prompt set. In 48 hours.</p>
+      <div class="actions rv">
+        <a class="btn btn-ink" href="/agencies/#pilot">Get a free audit <span class="arr">→</span></a>
+        <a class="btn btn-line" href="/sample-report/">Read a real report</a>
+      </div>
+      <dl class="specs rv">
+        <div><dt>Turnaround</dt><dd>48 hours</dd></div>
+        <div><dt>Reads</dt><dd>Any tracker’s CSV</dd></div>
+        <div><dt>Sells</dt><dd>No tracking, no ads</dd></div>
+      </dl>
+    </div>
+    <div class="hero-side rv">
+      <p class="fig-tag"><b>Fig. 01</b> Tracker view, then reliability view</p>
+      <figure class="hero-viz" aria-labelledby="vizCap">
+        <div class="viz-card">
+          <div class="viz-head">
+            <span class="viz-title">Share of answers naming each brand</span>
+            <span class="viz-mode" id="vizMode" aria-hidden="true"><span class="mode-a">Tracker view</span><span class="mode-b">Reliability view</span></span>
+          </div>
+          <div id="heroViz" class="viz-stage"></div>
+          <div class="viz-foot">
+            <span class="viz-caption" id="vizStep" aria-hidden="true">Every rerun moves the number.</span>
+            <button class="viz-pause" id="vizPause" type="button" aria-pressed="false">Pause</button>
+          </div>
+        </div>
+        <figcaption id="vizCap" class="fig-cap">Simulated answers, for illustration. A tracker shows one bar per brand that shifts with every rerun. PulseAI shows the range each share could be in, and whether your lead is real.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="strip-in" data-strip>
+  <span>Report the number</span><span>Report the range</span><span>Directional only</span><span>You lead</span><span>Rival leads</span><span>Level: don’t claim it</span><span>Can’t tell yet</span><span>Real rise</span><span>No real change</span><span>Keep: strong</span><span>Run more often</span><span>Same as another</span><span>Drop or rewrite</span>
+</div></div>
+
+<section class="sec" id="reruns">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">01 — The problem, simulated</p>
+      <h2 class="h2"><span class="line-mask"><span>A tracker number is one draw</span></span><span class="line-mask"><span>from a <em>distribution</em>.</span></span></h2>
+      <p class="lede rv">Scroll through what happens when the same brand is measured again and again. Every sphere is one rerun of a tracker: same brand, same engine, a fresh set of answers.</p>
+    </div>
+    <div class="scrolly">
+      <div class="steps">
+        <div class="step" data-rstep="0"><p class="label acc">Step 1</p><h3>One rerun. One number.</h3><p class="muted">Your tracker asks its 50 prompts and reports one share. It looks precise. It is a single draw.</p></div>
+        <div class="step" data-rstep="1"><p class="label acc">Step 2</p><h3>Rerun it a thousand times.</h3><p class="muted">The same measurement lands somewhere different each time. The pile is the range your number could honestly be anywhere in.</p></div>
+        <div class="step" data-rstep="2"><p class="label acc">Step 3</p><h3>Now add a rival.</h3><p class="muted">The two piles overlap. On many reruns the rival comes out ahead. Claiming the lead here is a coin your client will flip back at you.</p></div>
+        <div class="step" data-rstep="3"><p class="label acc">Step 4</p><h3>Ask four times as many prompts.</h3><p class="muted">Both piles narrow and pull apart. Now the lead is real. This is what our planner sizes for: enough prompts to settle the question, not more.</p></div>
+      </div>
+      <div class="sticky">
+        <figure class="fig">
+          <p class="fig-tag"><b>Fig. 02</b> 1,000 reruns · <span data-r-prompts>50</span> prompts each</p>
+          <div class="stage3d" data-reruns data-step="0">
+            <div class="ticks"><span data-tick="0.2">20%</span><span data-tick="0.3">30%</span><span data-tick="0.4">40%</span><span data-tick="0.5">50%</span><span data-tick="0.6">60%</span></div>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Your brand</span><span class="lg-rival"><i style="background:var(--ink)"></i>Rival</span></div>
+            <div class="readout">
+              <div class="r"><span>Tracker says</span><b data-r-num>—</b></div>
+              <div class="r"><span>95% of reruns</span><b data-r-range>—</b></div>
+              <div class="r"><span>Verdict</span><b data-r-verdict style="font-size:20px;line-height:1.2;max-width:230px">—</b></div>
+            </div>
+            <div class="ctrl"><button class="btn btn-line sm" type="button" data-r-replay>Replay</button></div>
+          </div>
+          <figcaption class="fig-cap">A simulation for illustration: shares drawn so that prompt-to-prompt variation dominates, as it did in the public sample we audit below. Your audit uses your own data.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="evidence">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">02 — The evidence</p>
+      <h2 class="h2"><span class="line-mask"><span>Your tracker isn’t wrong.</span></span><span class="line-mask"><span>It is <em>one sample</em>.</span></span></h2>
+    </div>
+    <div class="sources">
+      <div class="rv"><b><span data-count="83">0</span><small>–86%</small></b><p>83–86% of the variation in which brands got named came from <em>which prompt was asked</em>. Only 1–4% came from the brands themselves.</p><a href="/sample-report/">PulseAI audit of a public SaaS sample →</a></div>
+      <div class="rv"><b><span data-count="15.5">0</span><small>–23.8%</small></b><p>The overlap between brands an engine named through its API and in its real interface, across 1,000 prompts. Collection method changes the answer.</p><a href="https://www.redaccel.com/blog/ai-visibility-tools-compared/" rel="noopener">Surfer test, Aug 2026, via Redaccel →</a></div>
+      <div class="rv"><b><span data-count="24">0</span><small>% vs 7%</small></b><p>Of 163 people working on AI visibility, 24% raised trust, accuracy or opaque methods as their issue with the platforms. 7% raised price.</p><a href="https://searchenginejournal.com/the-geo-trust-gap-seos-want-the-data-but-not-the-platforms-selling-it/585161" rel="noopener">Search Engine Journal, July 2026 →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="report">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">03 — What you get</p>
+      <h2 class="h2"><span class="line-mask"><span>A verdict, not</span></span><span class="line-mask"><span>a <em>dashboard</em>.</span></span></h2>
+      <p class="lede rv">Page one of every report answers three questions in plain words. Below is page one of our sample audit, run on public data. Every line follows a written rule.</p>
+    </div>
+    <figure class="fig rv">
+      <p class="fig-tag"><b>Fig. 03</b> Page one of the sample report · HubSpot vs 9 SaaS brands · 3 engines</p>
+      <div class="sheet corner verdict-wrap">
+        <div class="sheet-head"><span class="t">AI visibility measurement audit</span><span class="verdict-meta"><span>50 prompts</span><span>728 answers</span><span>Public data</span></span></div>
+        <div class="vsheet">
+          <div class="ok"><h4>You can tell your client</h4><ul>
+            <li>HubSpot is ahead of Miro on ChatGPT by 32 points (a real gap).</li>
+            <li>HubSpot is ahead of Notion on Perplexity by 28 points (a real gap).</li>
+            <li>HubSpot is ahead of ClickUp on ChatGPT by 28 points (a real gap).</li></ul></div>
+          <div class="no"><h4>Don’t claim</h4><ul>
+            <li>Any single share for HubSpot on Gemini: the data only support 25–50%.</li>
+            <li>The full brand ranking on Gemini: reliability 0.44, dependable needs about 283 prompts.</li>
+            <li>13 other brand comparisons: the data can’t tell yet.</li></ul></div>
+          <div class="fx"><h4>Fix the prompt set</h4><ul>
+            <li>10 prompts give the same answers as another prompt.</li>
+            <li>1 prompt is unstable: the brand flips between runs.</li>
+            <li>25 prompts name rivals but never HubSpot. Off-category ones belong out of the panel.</li></ul></div>
+        </div>
+      </div>
+      <figcaption class="fig-cap">Data: Category Ownership Map v2.0 wave 1 (Żatuchin 2026, CC BY 4.0). <a class="ulink" href="/sample-report/">Read the full sample report</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">04 — How it works</p>
+      <h2 class="h2"><span class="line-mask"><span>One export in.</span></span><span class="line-mask"><span>Decisions out in <em>48 hours</em>.</span></span></h2>
+    </div>
+    <div class="process rv">
+      <div><div class="n">1</div><h3 class="h3">Send one export</h3><p>Any tracker export with one row per answer: Peec AI, Otterly.AI, Profound or a spreadsheet. Rename brands to A, B, C if you like.</p><span class="t">You · 5 minutes</span></div>
+      <div><div class="n">2</div><h3 class="h3">We map and check it</h3><p>Columns matched, failed answers set aside (never counted as zero), engines kept apart.</p><span class="t">Us · same day</span></div>
+      <div><div class="n">3</div><h3 class="h3">Audit by written rules</h3><p>Ranges, paired comparisons on the same prompts, reliability, and a review of every prompt.</p><span class="t">Us · day one</span></div>
+      <div><div class="n">4</div><h3 class="h3">Your report, your brand</h3><p>A white-label PDF with your agency’s name on the cover, and a 20-minute walk-through.</p><span class="t">Within 48 hours</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="questions">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">05 — Six questions</p>
+      <h2 class="h2"><span class="line-mask"><span>Everything a client can</span></span><span class="line-mask"><span><em>challenge</em> you on.</span></span></h2>
+    </div>
+    <div class="g3">
+      <div class="card rv"><span class="k">Q.01</span><p class="q">Can we report this share?</p><p>The range the data support per engine, and a call: report the number, report the range, or directional only.</p></div>
+      <div class="card rv"><span class="k">Q.02</span><p class="q">Are we really ahead?</p><p>You against every competitor on the same prompts: a real lead, a real trail, level, or too early to tell.</p></div>
+      <div class="card rv"><span class="k">Q.03</span><p class="q">Did it really change?</p><p>Two periods in one export? We test whether last month’s rise or fall is real or noise.</p></div>
+      <div class="card rv"><span class="k">Q.04</span><p class="q">Can the ranking be trusted?</p><p>A reliability score for the whole ranking, where the variation comes from, and how many prompts make it dependable.</p></div>
+      <div class="card rv"><span class="k">Q.05</span><p class="q">Is our prompt set any good?</p><p>Every prompt judged by what it adds: keep, run more often, same as another, drop or check.</p></div>
+      <div class="card rv"><span class="k">Q.06</span><p class="q">Where are we missing?</p><p>Prompts where rivals are named and you never are: off-category ones to remove, real gaps to work on.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pledge">
+  <div class="wrap pledge">
+    <div>
+      <p class="sec-no rv">06 — Independence</p>
+      <p class="statement" style="margin-top:22px"><span class="line-mask"><span>We sell no tracking,</span></span><span class="line-mask"><span>no content and no ads.</span></span><span class="line-mask"><span>So we gain nothing from</span></span><span class="line-mask"><span>your numbers looking <em>good</em>.</span></span></p>
+    </div>
+    <div class="facts rv">
+      <div><b><span data-count="48">0</span></b><span>hours from export to report</span></div>
+      <div style="padding-left:24px"><b>0</b><span>engines blended into one score</span></div>
+      <div><b>$<span data-count="149">0</span></b><span>per client brand, white-label</span></div>
+      <div style="padding-left:24px"><b>$0</b><span>for the free check. It runs in your browser</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="paths" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no rv">07 — Where to start</p>
+      <h2 class="h2"><span class="line-mask"><span>Three ways in.</span></span></h2>
+    </div>
+    <div class="g3 paths">
+      <a class="card rv" href="/check/"><span class="go" aria-hidden="true">→</span><span class="k">Free · 2 minutes</span><p class="q">Run the free check</p><p>Drop a tracker export into your browser and see the ranges and verdicts. Nothing is uploaded.</p></a>
+      <a class="card rv" href="/agencies/#pilot"><span class="go" aria-hidden="true">→</span><span class="k">For agencies · first one free</span><p class="q">Get a pilot audit</p><p>Send one client’s export. Get the white-label decision report in 48 hours. Tell us if it was worth $149.</p></a>
+      <a class="card rv" href="/method/"><span class="go" aria-hidden="true">→</span><span class="k">For the sceptics</span><p class="q">Read the method</p><p>The written rules behind every verdict, and the limits we admit openly.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap cols">
+    <div class="span-4"><p class="sec-no rv">08 — Questions</p><h2 class="h2" style="margin-top:20px"><span class="line-mask"><span>Asked before</span></span><span class="line-mask"><span>every <em>first</em> audit.</span></span></h2></div>
+    <div class="span-8 faq">
+      <details><summary>Isn’t this what my tracker already shows?</summary><p>Your tracker reports what it measured. We tell you how much of that measurement you can trust: the range behind each number, which differences survive the noise, and how many prompts would make the ranking dependable.</p></details>
+      <details><summary>Do you need access to our tracker account?</summary><p>No. One CSV export is enough. You can rename the brands before sending, and we delete the file after the feedback call.</p></details>
+      <details><summary>Which trackers do you support?</summary><p>Any export with one row per answer: Peec AI, Otterly.AI, Profound and others, or your own spreadsheet. If your tool only exports totals, we tell you what those totals can and cannot support.</p></details>
+      <details><summary>Do you scrape ChatGPT or other apps?</summary><p>No. Direct Audits use the engines’ official APIs, every API figure is labelled as such, and the gap with the consumer apps is checked by a person on a sample of prompts.</p></details>
+      <details><summary>What if the data can’t support a verdict?</summary><p>Then the report says so, and says how many more prompts or runs would settle it. “Can’t tell yet” is an answer we give often, and it saves you from a claim your client could overturn.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <canvas data-cta-line aria-hidden="true"></canvas>
+      <div class="cta-in">
+        <p class="label" style="color:#e9a98c">First audit free for agencies</p>
+        <h2 class="h2" style="margin-top:20px">Find out which of your numbers are <em>real</em>.</h2>
+        <p class="lede">Send one client’s export. Get the decision report in 48 hours. Then tell us honestly whether it was worth $149.</p>
+        <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-acc" href="/agencies/#pilot">Get a free audit <span class="arr">→</span></a><a class="btn btn-line" href="/check/">Run the free check</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+        <p class="say">We sell no tracking, no content and no ads. <em>Only the truth about the numbers.</em></p>
+        <a class="tlink" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
+      </div>
+      <nav aria-label="Product"><h4>Product</h4><a href="/audit/">The Measurement Audit</a><a href="/check/">Free Reliability Check</a><a href="/sample-report/">Sample report</a><a href="/pricing/">Pricing</a></nav>
+      <nav aria-label="Trust"><h4>Trust</h4><a href="/method/">The method</a><a href="/method/#rules">The written rules</a><a href="/security/">Data handling</a><a href="/compare/">Auditor vs tracker</a></nav>
+      <nav aria-label="Company"><h4>Company</h4><a href="/agencies/">For agencies</a><a href="/about/">About</a><a href="mailto:neeraj@pulseai.page">Contact</a></nav>
+    </div>
+    <div class="foot-mega" aria-hidden="true">Pulse<em>AI</em></div>
+    <div class="foot-base"><span>© 2026 PulseAI · Nashik, India</span><span>Engines measured separately, never blended · A failed answer is never counted as a zero</span></div>
+  </div>
+</footer>
+<div class="cursor" aria-hidden="true"></div>
+</body>
+</html>
