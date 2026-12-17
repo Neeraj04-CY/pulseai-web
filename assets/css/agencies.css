@@ -134,3 +134,5 @@
 .pl-alt b{font-weight:600;color:var(--paper)}
 .pl-copy{height:32px;padding:0 14px;border-radius:999px;border:1px solid rgba(244,240,232,.3);background:transparent;color:var(--paper);font:600 13px/1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s}
 .pl-copy:hover{background:rgba(244,240,232,.08);border-color:var(--paper)}
+.pl-fields label[hidden]{display:none}
+.pl-steps p b{color:var(--ink);font-weight:600}

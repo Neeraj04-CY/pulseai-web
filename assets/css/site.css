@@ -14,7 +14,7 @@
   --accent:#e2531f;--accent-2:#c4410f;--accent-soft:#fbe4d8;--accent-line:#f0b59b;
   --good:#1c7a4c;--good-soft:#dcefe2;--warn:#9a6300;--warn-soft:#f6e6c6;--bad:#b42318;--bad-soft:#f7ddd9;
   --dot:#aaa294;--band:#f1cdb9;
-  --b1:#e2531f;--b2:#16140f;--b3:#c9932b;--b4:#5f7f5b;--b5:#8e5a7a;
+  --b1:#e2531f;--b2:#16140f;--b3:#c9932b;--b4:#5f7f5b;--b5:#7a3b1e;
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --mono:"Geist Mono",ui-monospace,"SF Mono",Consolas,monospace;
@@ -325,3 +325,8 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .cta:not(:has(canvas)){text-align:center}
 .cta:not(:has(canvas)) .h2,.cta:not(:has(canvas)) .lede{margin-left:auto;margin-right:auto}
 .cta:not(:has(canvas)) .actions{justify-content:center}
+/* v4: on narrow screens the sticky figure leads, so it stays on screen while the steps scroll under it */
+@media (max-width:960px){.scrolly .sticky{order:-1;background:var(--paper);padding-bottom:10px;margin-inline:-6px;padding-inline:6px}.band .scrolly .sticky{background:var(--paper-2)}.scrolly .steps{padding-top:2vh;padding-bottom:20vh;gap:48vh}}
+/* v4: mobile menu, CTA sits directly under the six links inside the panel */
+@media (max-width:1100px){.nav.open .links{padding-bottom:84px}.nav.open .nav-cta{top:calc(74px + 10px + 6 * 44px + 18px)}}
+@media (max-width:960px){.scrolly .sticky .fig-cap{display:none}.scrolly .stage3d{height:44vh}}

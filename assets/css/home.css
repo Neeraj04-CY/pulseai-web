@@ -65,3 +65,27 @@
 @media (max-width:900px){.sources{grid-template-columns:1fr}.sources>div{border-right:0;border-bottom:1px solid var(--line);padding:26px 0!important}}
 .paths a.card{min-height:250px;display:flex;flex-direction:column}
 .paths a.card p{margin-top:auto}
+/* v4: compact loop */
+.loop-sec{padding-top:clamp(70px,8vw,120px)}
+.loop4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);position:relative}
+.loop4 li{padding:26px 26px 28px 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.loop4 li+li{padding-left:26px;border-left:1px solid var(--line)}
+.loop4 li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper)}
+.loop4 li+li::before{left:-5px}
+.l-n{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.l-t{font:400 clamp(40px,4vw,58px)/.95 var(--serif);letter-spacing:-.02em}
+.l-d{font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.l-k{margin-top:auto;padding-top:14px;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.loop4 li:last-child .l-t{color:var(--accent)}
+@media (max-width:960px){.loop4{grid-template-columns:1fr 1fr}.loop4 li:nth-child(3){padding-left:0;border-left:0}.loop4 li:nth-child(n+3){border-top:1px solid var(--line)}.loop4 li:nth-child(3)::before{left:0}}
+@media (max-width:600px){.loop4{grid-template-columns:1fr}.loop4 li,.loop4 li+li{padding:22px 0 24px;border-left:0}.loop4 li+li{border-top:1px solid var(--line)}.loop4 li::before,.loop4 li+li::before{left:0}}
+.loop-go,.trk-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:40px}
+.trk-go .small{flex-basis:100%}
+@media (min-width:700px){.trk-go .small{flex-basis:auto}}
+#tracker .verdict-wrap{background:var(--card)}
+.paths .k{padding-right:44px;line-height:1.45;margin-bottom:18px}
+.paths a.card p{margin-top:0}
+.paths a.card .q{margin-top:auto;padding-top:26px;font-size:clamp(30px,2.6vw,38px)}
+.paths a.card.hot{background:var(--ink);color:var(--paper);border-color:var(--ink);--line-2:rgba(244,240,232,.3)}
+.paths a.card.hot p{color:#ddd6c7}.paths a.card.hot .q{color:var(--paper)}
+.paths a.card.hot .k{color:var(--accent-line)}

@@ -135,3 +135,6 @@
 .cta-sheet{position:absolute;right:-4%;top:14%;width:min(34%,400px);height:auto;border-radius:8px;transform:rotate(5deg);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.6);opacity:.96;pointer-events:none}
 @media (max-width:900px){.cta-sheet{display:none}}
+/* v4: entry line for teams that already track */
+.a-entry{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-top:18px;padding:12px 16px;border:1px solid var(--accent-line);border-radius:var(--r);background:var(--card);font-size:14.5px;color:var(--ink-2);max-width:560px;line-height:1.5}
+.a-entry .tlink{white-space:nowrap}

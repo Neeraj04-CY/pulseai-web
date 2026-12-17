@@ -26,14 +26,14 @@
   <div class="wrap nav-in">
     <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
     <nav class="links" aria-label="Main">
-      <a href="/audit/" data-nav="/audit/">The Audit</a>
-      <a href="/check/" data-nav="/check/">Free check</a>
-      <a href="/sample-report/" data-nav="/sample-report/">Sample report</a>
-      <a href="/method/" data-nav="/method/" aria-current="page">Method</a>
+      <a href="/program/" data-nav="/program/">Program</a>
       <a href="/agencies/" data-nav="/agencies/">Agencies</a>
+      <a href="/brands/" data-nav="/brands/">Brands</a>
+      <a href="/method/" data-nav="/method/" aria-current="page">Method</a>
       <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+      <a href="/check/" data-nav="/check/">Free check</a>
     </nav>
-    <div class="nav-cta"><a class="btn btn-ink sm" href="/agencies/#pilot" data-magnet>First audit free <span class="arr">→</span></a></div>
+    <div class="nav-cta"><a class="btn btn-ink sm" href="/agencies/#pilot" data-magnet>Book a pilot <span class="arr">→</span></a></div>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span></button>
   </div>
 </header>
@@ -163,7 +163,7 @@
       <li class="rv"><div><h3 class="h3">The prompt set is reviewed by rule.</h3><p>In this order: <b>Check</b> if under half its answers came back. <b>Drop or rewrite</b> if no tracked brand is ever named. <b>Same as another</b> if its brand pattern correlates at 0.95 or more with a prompt that separates brands better (keep one unless both are buyer questions you report on). <b>Run more often</b> if your brand flips between runs (flip score 0.60 or more, where 0 is always the same and 1 is a coin toss). <b>Keep: strong</b> if it is in the top quarter for separating brands. Otherwise <b>Keep</b>.</p></div></li>
       <li class="rv"><div><h3 class="h3">A failed answer is excluded, never counted as a zero.</h3><p>A timeout, refusal or blank is not "not mentioned". It is left out of every rate. If an export cannot tell a failed answer from one that named no brand, we stop and ask.</p></div></li>
       <li class="rv"><div><h3 class="h3">Engines are never blended.</h3><p>Every share, comparison, change and ranking is computed per engine. We never average ChatGPT, Gemini and Perplexity into one score.</p></div></li>
-      <li class="rv"><div><h3 class="h3">API figures are labelled "API surface".</h3><p>In Direct Audits we collect answers through official APIs only and label every figure "API surface". A person checks a hand-collected sample of prompts in the consumer apps: 10 prompts in a Direct Audit, 20 in a Decision-grade Audit. We do not scrape consumer apps.</p></div></li>
+      <li class="rv"><div><h3 class="h3">API figures are labelled "API surface".</h3><p>In the Program and in Direct Audits we collect answers through official APIs only and label every figure "API surface". In Direct Audits a person also checks a hand-collected sample of prompts in the consumer apps (10 prompts). We do not scrape consumer apps.</p></div></li>
     </ol>
   </div>
 </section>
@@ -179,7 +179,7 @@
       <div class="rv"><p class="label acc">L1</p><h3 class="h3">We measure the data you give us.</h3><p>A reliable number about the wrong prompts is still about the wrong prompts. We review the panel by rule, but you know your buyers' questions better than any rule does.</p></div>
       <div class="rv"><p class="label acc">L2</p><h3 class="h3">API answers can differ from the apps.</h3><p>What an engine says through its API is not always what a person sees in the app. We label API figures and check a sample by hand; we never present one as the other.</p></div>
       <div class="rv"><p class="label acc">L3</p><h3 class="h3">No revenue attribution.</h3><p>We never claim that visibility in AI answers caused traffic, leads or revenue. Our verdicts are about the measurement, not its business effect.</p></div>
-      <div class="rv"><p class="label acc">L4</p><h3 class="h3">No ranking guarantees.</h3><p>We do not promise to raise a brand's visibility, and we sell nothing that would. An audit can tell you a number is weak; it cannot make it stronger.</p></div>
+      <div class="rv"><p class="label acc">L4</p><h3 class="h3">No ranking guarantees.</h3><p>We do not promise to raise a brand's visibility. We brief fixes and test them against control prompts; the verdict can be a real fall or "Can't tell yet", and we report it as plainly as a rise.</p></div>
     </div>
   </div>
 </section>
@@ -209,15 +209,15 @@
     <div class="foot-top">
       <div>
         <a class="brand" href="/"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-        <p class="say">We sell no tracking, no content and no ads. <em>Only the truth about the numbers.</em></p>
+        <p class="say">We don’t write your content or sell ads. <em>So our proof stays honest.</em></p>
         <a class="tlink" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
       </div>
-      <nav aria-label="Product"><h4>Product</h4><a href="/audit/">The Measurement Audit</a><a href="/check/">Free Reliability Check</a><a href="/sample-report/">Sample report</a><a href="/pricing/">Pricing</a></nav>
-      <nav aria-label="Trust"><h4>Trust</h4><a href="/method/">The method</a><a href="/method/#rules">The written rules</a><a href="/security/">Data handling</a><a href="/compare/">Auditor vs tracker</a></nav>
-      <nav aria-label="Company"><h4>Company</h4><a href="/agencies/">For agencies</a><a href="/about/">About</a><a href="mailto:neeraj@pulseai.page">Contact</a></nav>
+      <nav aria-label="Product"><h4>Product</h4><a href="/program/">The Program</a><a href="/audit/">Export Audit</a><a href="/check/">Free Reliability Check</a><a href="/sample-report/">Sample report</a><a href="/pricing/">Pricing</a></nav>
+      <nav aria-label="Who it is for"><h4>Who it’s for</h4><a href="/agencies/">For agencies</a><a href="/brands/">For in-house teams</a><a href="/agencies/#pilot">Book a pilot</a><a href="/compare/">PulseAI vs a tracker</a></nav>
+      <nav aria-label="Trust"><h4>Trust</h4><a href="/method/">The method</a><a href="/method/#rules">The written rules</a><a href="/security/">Data handling</a><a href="/about/">About</a><a href="mailto:neeraj@pulseai.page">Contact</a></nav>
     </div>
     <div class="foot-mega" aria-hidden="true">Pulse<em>AI</em></div>
-    <div class="foot-base"><span>© 2026 PulseAI · Nashik, India</span><span>Engines measured separately, never blended · A failed answer is never counted as a zero</span></div>
+    <div class="foot-base"><span>© 2026 PulseAI · Nashik, India</span><span>Engines measured separately, never blended · API figures labelled “API surface” · A failed answer is never counted as a zero</span></div>
   </div>
 </footer>
 <div class="cursor" aria-hidden="true"></div>
