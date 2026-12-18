@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · PulseAI</title>
+<meta name="description" content="Sign in to your PulseAI client portal.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="canonical" href="https://pulseai.page/login/">
+<meta property="og:site_name" content="PulseAI">
+<meta property="og:title" content="Sign in · PulseAI">
+<meta property="og:description" content="Sign in to your PulseAI client portal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulseai.page/login/">
+<meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign in · PulseAI">
+<meta name="twitter:description" content="Sign in to your PulseAI client portal.">
+<meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/auth.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<script type="module" src="/assets/js/auth.js"></script>
+</head>
+<body class="auth-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth">
+<aside class="auth-aside" data-photo="auth" aria-label="PulseAI">
+ <div class="auth-aside-in">
+  <a class="auth-brand" href="/"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+  <div class="auth-claim">
+    <p class="auth-quote">Report the numbers that hold. Drop the ones that don’t.</p>
+  </div>
+  <ul class="auth-facts">
+    <li>Official APIs only, every figure labelled “API surface”</li>
+    <li>Engines are never blended into one score</li>
+    <li>A failed answer is never counted as “not mentioned”</li>
+  </ul>
+ </div>
+</aside>
+<div class="auth-main">
+  <div class="auth-top"><a href="/">Back to pulseai.page</a><span><span class="hide-sm">New to PulseAI? </span><a class="u" href="/signup/">Create an account</a></span></div>
+  <main id="main" class="auth-box" tabindex="-1">
+    <header><h1 class="auth-h">Sign in</h1></header>
+    <p class="auth-sub">Your weekly verdicts, fix log and reports.</p>
+    <p class="status" data-flash role="status" aria-live="polite"></p>
+    <section class="pilot" data-off aria-labelledby="pilot-h">
+      <h2 class="pilot-h" id="pilot-h">Accounts open with your pilot</h2>
+      <p class="pilot-p">Sign-in is not switched on yet, so nothing below will pretend to log you in. Leave your work email and we create your account when your first audit starts.</p>
+      <form class="lead" data-lead="waitlist" novalidate>
+        <div class="two">
+          <div class="field"><label for="wl-name">Name</label><input id="wl-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="wl-company">Company <span class="hint">(optional)</span></label><input id="wl-company" name="company" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="field"><label for="wl-email">Work email</label><input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="hp" aria-hidden="true"><label for="wl-website">Leave this empty</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-ink block" type="submit">Request access</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <div class="fallback" data-fallback hidden>
+          <label class="lab" for="wl-fb">Your message, ready to send by email</label>
+          <textarea id="wl-fb" readonly data-fallback-text rows="6"></textarea>
+          <div class="fb-row"><button type="button" class="btn btn-line sm" data-fallback-copy>Copy text</button><a class="btn btn-line sm" data-fallback-mailto href="mailto:neeraj@pulseai.page">Open in email app</a><span class="fb-addr">or write to <b data-fallback-addr>neeraj@pulseai.page</b></span></div>
+        </div>
+      </form>
+      <p class="pilot-alt">Want to look around first? <a href="/app/">Open the demo portal</a>. It runs on example data for a fictional brand.</p>
+    </section>
+    <p class="preview-cap" data-off>The sign-in form switches on with accounts</p>
+    <form id="login-form" novalidate data-auth-form="login">
+      <fieldset class="af" disabled data-auth-fields>
+        <legend class="sr">Sign in with email</legend>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username email" inputmode="email" required></div>
+        <div class="field"><div class="lab-row"><label for="password">Password</label><a href="/forgot-password/">Forgot password?</a></div>
+          <div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" required minlength="8"><button type="button" class="reveal" data-reveal aria-controls="password" aria-pressed="false"><span class="sr">Show password</span></button></div></div>
+        <button class="btn btn-ink block" type="submit">Sign in</button>
+        <p class="or" data-google-or>or</p>
+      <button type="button" class="btn-google" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
+      <p class="g-note" data-off>Available when accounts open</p>
+      </fieldset>
+    </form>
+    <p class="switch">No account yet? <a href="/signup/">Create one</a></p>
+  </main>
+  <footer class="auth-legal"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/contact/">Contact</a><p class="credit">Wave traces: lantern slide by Clement Wragge, 1905, Auckland War Memorial Museum, <a href="https://unsplash.com/photos/five-wavy-lines-on-a-dark-background-c7izR0O9cOE" rel="noopener">via Unsplash</a></p></footer>
+</div>
+</div>
+
+</body>
+</html>

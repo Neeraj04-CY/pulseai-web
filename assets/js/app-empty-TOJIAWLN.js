@@ -1,0 +1,1 @@
+import{a as e,d as n,e as o,f as r}from"./chunk-SCDXAYBI.js";var s={drawer:n,loupe:e,basket:o,settle:r};function c(i,u,l){let t=s[u];return t?t(i,{label:l,intensity:.45,theme:"light"}):null}export{c as mountFigure};

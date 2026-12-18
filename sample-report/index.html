@@ -1,40 +1,59 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en-IN" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sample report · PulseAI</title>
 <meta name="description" content="A real PulseAI Export Audit on public data: HubSpot against 9 SaaS brands, 50 prompts, 3 engines, 728 answers. Read it in full or download the PDF.">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f4f0e8">
+<link rel="canonical" href="https://pulseai.page/sample-report/">
+<meta property="og:site_name" content="PulseAI">
 <meta property="og:title" content="Sample report · PulseAI">
 <meta property="og:description" content="A real PulseAI Export Audit on public data: HubSpot against 9 SaaS brands, 50 prompts, 3 engines, 728 answers. Read it in full or download the PDF.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/sample-report/">
-<link rel="canonical" href="https://pulseai.page/sample-report/">
+<meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sample report · PulseAI">
+<meta name="twitter:description" content="A real PulseAI Export Audit on public data: HubSpot against 9 SaaS brands, 50 prompts, 3 engines, 728 answers. Read it in full or download the PDF.">
+<meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
 <link rel="stylesheet" href="/assets/css/sample.css">
 <script>document.documentElement.classList.replace("no-js","js")</script>
 <script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/chrome.js"></script>
 <script type="module" src="/assets/js/sample.js"></script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
-  <div class="wrap nav-in">
+  <div class="wrap nav-bar">
     <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-    <nav class="links" aria-label="Main">
-      <a href="/program/" data-nav="/program/">Program</a>
-      <a href="/agencies/" data-nav="/agencies/">Agencies</a>
-      <a href="/brands/" data-nav="/brands/">Brands</a>
-      <a href="/method/" data-nav="/method/">Method</a>
-      <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-      <a href="/check/" data-nav="/check/">Free check</a>
-    </nav>
-    <div class="nav-cta"><a class="btn btn-ink sm" href="/agencies/#pilot" data-magnet>Book a pilot <span class="arr">→</span></a></div>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" data-menu><span></span><span></span></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle><span class="nav-toggle-t">Menu</span><span class="nav-toggle-i" aria-hidden="true"><span></span><span></span></span></button>
+    <div class="nav-panel" id="nav-panel" data-nav-panel>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/program/" data-nav="/program/">Program</a>
+        <a href="/agencies/" data-nav="/agencies/">Agencies</a>
+        <a href="/brands/" data-nav="/brands/">Brands</a>
+        <a href="/method/" data-nav="/method/">Method</a>
+        <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+        <a href="/check/" data-nav="/check/">Free check</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-login" href="/login/" data-nav="/login/">Log in</a>
+        <a class="btn btn-ink sm nav-cta-btn" href="/agencies/#pilot">Book a pilot <svg class="arr-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      </div>
+      <p class="nav-panel-foot">Questions first? <a href="/contact/">Write to us</a>. A person replies within 2 working days, India time.</p>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -42,12 +61,12 @@
   <div class="wrap hero-grid">
     <div>
       <p class="crumbs"><a href="/">PulseAI</a> / <a href="/audit/">The Audit</a> / Sample report</p>
-      <h1 class="h1"><span class="line-mask"><span>A real report,</span></span><span class="line-mask"><span>on <em>public</em> data.</span></span></h1>
+      <h1 class="h1">A real report, on public data.</h1>
       <p class="lede rv">This is the Export Audit run on HubSpot against 9 other SaaS brands: 50 prompts, 3 engines, 728 answers. Nothing is mocked up. The data is a public dataset, credited on every page.</p>
       <p class="s-aside rv">Prompts appear by their IDs as published in the dataset (<span class="mono">saas_0</span> to <span class="mono">saas_49</span>). A client's report shows their own prompt text, under your agency's name.</p>
       <div class="s-actions rv">
         <a class="btn btn-ink" href="/assets/files/PulseAI_Sample_Export_Audit.pdf" download>Download the PDF <span class="arr">↓</span></a>
-        <a class="btn btn-line" href="#full">Read it here <span class="arr">→</span></a>
+        <a class="btn btn-line" href="#full">Read it here</a>
       </div>
     </div>
     <aside class="sheet s-about rv" aria-label="About this sample">
@@ -67,14 +86,13 @@
 <section class="sec tight" id="verdict">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">01 — The verdict</p>
-      <h2 class="h2"><span class="line-mask"><span>Page one,</span></span><span class="line-mask"><span><em>as it reads</em>.</span></span></h2>
+      <h2 class="h2">Page one, as it reads.</h2>
       <p class="lede rv">The report opens with three lists in plain words. Everything after them is the evidence.</p>
     </div>
     <figure class="fig rv">
       <p class="fig-tag"><b>Fig. 01</b> The verdict, reproduced from the report</p>
       <div class="sheet corner">
-        <div class="sheet-head"><p class="t">HubSpot <span class="muted">(sample on public data)</span></p><span class="label">Report · page 1</span></div>
+        <div class="sheet-head"><p class="t">HubSpot <span class="muted">(sample on public data)</span></p><span class="label">Report, page 1</span></div>
         <div class="vsheet">
           <div class="ok">
             <h4>You can tell your client</h4>
@@ -113,8 +131,7 @@
 <section class="sec tight band" id="full">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">02 — The full report</p>
-      <h2 class="h2"><span class="line-mask"><span>Every page,</span></span><span class="line-mask"><span><em>in place</em>.</span></span></h2>
+      <h2 class="h2">Every page, in place.</h2>
       <p class="lede rv">Scroll inside the frame, open it in a tab, or take the PDF. It is the same file an agency receives, with “Your Agency” where your name goes.</p>
     </div>
     <figure class="fig rv">
@@ -136,13 +153,12 @@
 <section class="sec" id="read">
   <div class="wrap">
     <div class="sec-head">
-      <p class="sec-no">03 — How to read it</p>
-      <h2 class="h2"><span class="line-mask"><span>Four things</span></span><span class="line-mask"><span>to <em>look for</em>.</span></span></h2>
+      <h2 class="h2">Four things to look for.</h2>
     </div>
     <div class="cols s-read">
       <div class="span-5 s-notes">
         <div class="note rv"><span class="label acc">Report section 2</span><b>A range, not a number.</b> HubSpot is named in 36% of Gemini answers, but the data only support 25–50%. “Directional only” means: don't put 36% in the client deck.</div>
-        <div class="note rv"><span class="label acc">Report section 3 · Fig. 03</span><b>Gaps are judged on the same prompts.</b> On ChatGPT, HubSpot leads Miro by 32 points and the whole 95% interval sits above zero: a real gap. It leads Asana by 20, but that interval crosses zero: can't tell yet.</div>
+        <div class="note rv"><span class="label acc">Report section 3, Fig. 03</span><b>Gaps are judged on the same prompts.</b> On ChatGPT, HubSpot leads Miro by 32 points and the whole 95% interval sits above zero: a real gap. It leads Asana by 20, but that interval crosses zero: can't tell yet.</div>
         <div class="note rv"><span class="label acc">Report section 4</span><b>The prompt list drives the ranking.</b> 83–86% of the variation in which brands get named came from which prompt was asked; 1–4% from the brands themselves. Gemini's ranking reliability is 0.44; about 283 prompts would make it dependable.</div>
         <div class="note rv"><span class="label acc">Report sections 5–6</span><b>Some gaps are not gaps.</b> 25 prompts name rivals but never HubSpot. This slice mixes CRM, project-management and SEO tools, so many are simply off-category. Those leave the panel; they do not belong in a content plan.</div>
       </div>
@@ -176,10 +192,10 @@
       <img class="cta-sheet" src="/assets/img/report/page-2.webp" width="1100" height="1556" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="cta-in">
         <p class="label">Pilot for agencies</p>
-        <h2 class="h2"><span class="line-mask"><span>Get one for</span></span><span class="line-mask"><span><em>your client</em>.</span></span></h2>
+        <h2 class="h2">Get one for your client.</h2>
         <p class="lede">Send one export from your tracker. Your first audit is free and arrives within 48 hours: white-label, with your client's own prompts. In return, a 20-minute feedback call.</p>
         <div class="s-actions">
-          <a class="btn btn-acc" href="/agencies/#pilot">Get a free audit <span class="arr">→</span></a>
+          <a class="btn btn-acc" href="/agencies/#pilot">Get a free audit</a>
           <a class="btn btn-line" href="/program/">Or see the Program</a>
         </div>
       </div>
@@ -190,20 +206,32 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <a class="brand" href="/"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-        <p class="say">We don’t write your content or sell ads. <em>So our proof stays honest.</em></p>
-        <a class="tlink" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
+    <div class="ft-lead">
+      <div class="ft-id">
+        <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+        <p class="ft-say">We don’t write your content or sell ads, so our proof stays honest.</p>
       </div>
-      <nav aria-label="Product"><h4>Product</h4><a href="/program/">The Program</a><a href="/audit/">Export Audit</a><a href="/check/">Free Reliability Check</a><a href="/sample-report/">Sample report</a><a href="/pricing/">Pricing</a></nav>
-      <nav aria-label="Who it is for"><h4>Who it’s for</h4><a href="/agencies/">For agencies</a><a href="/brands/">For in-house teams</a><a href="/agencies/#pilot">Book a pilot</a><a href="/compare/">PulseAI vs a tracker</a></nav>
-      <nav aria-label="Trust"><h4>Trust</h4><a href="/method/">The method</a><a href="/method/#rules">The written rules</a><a href="/security/">Data handling</a><a href="/about/">About</a><a href="mailto:neeraj@pulseai.page">Contact</a></nav>
+      <div class="ft-reach">
+        <a class="ft-mail" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
+        <ul class="ft-acct"><li><a href="/contact/">Contact</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Sign up</a></li></ul>
+      </div>
     </div>
-    <div class="foot-mega" aria-hidden="true">Pulse<em>AI</em></div>
-    <div class="foot-base"><span>© 2026 PulseAI · Nashik, India</span><span>Engines measured separately, never blended · API figures labelled “API surface” · A failed answer is never counted as a zero</span></div>
+    <div class="ft-cols">
+      <nav aria-labelledby="ft-h-product"><h2 class="ft-h" id="ft-h-product">Product</h2><ul>
+        <li><a href="/program/">The Program</a></li><li><a href="/audit/">Export Audit</a></li><li><a href="/check/">Free check</a></li><li><a href="/sample-report/">Sample report</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/docs/">Docs and help</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-who"><h2 class="ft-h" id="ft-h-who">Who it’s for</h2><ul>
+        <li><a href="/agencies/">Agencies</a></li><li><a href="/brands/">In-house teams</a></li><li><a href="/agencies/#pilot">Book a pilot</a></li><li><a href="/compare/">PulseAI vs a tracker</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-co"><h2 class="ft-h" id="ft-h-co">Company</h2><ul>
+        <li><a href="/method/">The method</a></li><li><a href="/security/">Data handling</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/status/">Status</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-legal"><h2 class="ft-h" id="ft-h-legal">Legal</h2><ul>
+        <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
+    </div>
+    <div class="ft-base">
+      <p>© 2026 PulseAI, Nashik, Maharashtra, India</p>
+      <ul class="ft-rules" aria-label="How we measure"><li>Official APIs only</li><li>Figures labelled API surface</li><li>Method under peer review</li></ul>
+    </div>
   </div>
+  <div class="ft-mark" aria-hidden="true"><span>PulseAI</span></div>
 </footer>
-<div class="cursor" aria-hidden="true"></div>
 </body>
 </html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confirm your email · PulseAI</title>
+<meta name="description" content="Confirm your email address to finish creating your PulseAI account.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="canonical" href="https://pulseai.page/verify-email/">
+<meta property="og:site_name" content="PulseAI">
+<meta property="og:title" content="Confirm your email · PulseAI">
+<meta property="og:description" content="Confirm your email address to finish creating your PulseAI account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulseai.page/verify-email/">
+<meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Confirm your email · PulseAI">
+<meta name="twitter:description" content="Confirm your email address to finish creating your PulseAI account.">
+<meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/auth.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<script type="module" src="/assets/js/auth.js"></script>
+</head>
+<body class="auth-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth">
+<aside class="auth-aside" data-photo="auth" aria-label="PulseAI">
+ <div class="auth-aside-in">
+  <a class="auth-brand" href="/"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+  <div class="auth-claim">
+    <p class="auth-quote">Engines are never blended into one score.</p>
+  </div>
+  <ul class="auth-facts">
+    <li>Official APIs only, every figure labelled “API surface”</li>
+    <li>Engines are never blended into one score</li>
+    <li>A failed answer is never counted as “not mentioned”</li>
+  </ul>
+ </div>
+</aside>
+<div class="auth-main">
+  <div class="auth-top"><a href="/">Back to pulseai.page</a><span><a class="u" href="/login/">Sign in</a></span></div>
+  <main id="main" class="auth-box" tabindex="-1">
+    <section class="notice" aria-labelledby="v-h">
+      <span class="big-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.5"/><path d="M2.2 4.2L8 8.8l5.8-4.6"/></svg></span>
+      <h1 class="auth-h" id="v-h">Confirm your email</h1>
+      <p data-on hidden>We sent a confirmation link to <b data-email>your email address</b>. Click it to finish creating your account; it signs you in and opens your portal.</p>
+    </section>
+    <section class="pilot" data-off aria-labelledby="pilot-h">
+      <h2 class="pilot-h" id="pilot-h">Accounts open with your pilot</h2>
+      <p class="pilot-p">Email confirmation switches on with accounts. Leave your work email and we set up your account with your first audit.</p>
+      <form class="lead" data-lead="waitlist" novalidate>
+        <div class="two">
+          <div class="field"><label for="wl-name">Name</label><input id="wl-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="wl-company">Company <span class="hint">(optional)</span></label><input id="wl-company" name="company" type="text" autocomplete="organization"></div>
+        </div>
+        <div class="field"><label for="wl-email">Work email</label><input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="hp" aria-hidden="true"><label for="wl-website">Leave this empty</label><input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn-ink block" type="submit">Request access</button>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <div class="fallback" data-fallback hidden>
+          <label class="lab" for="wl-fb">Your message, ready to send by email</label>
+          <textarea id="wl-fb" readonly data-fallback-text rows="6"></textarea>
+          <div class="fb-row"><button type="button" class="btn btn-line sm" data-fallback-copy>Copy text</button><a class="btn btn-line sm" data-fallback-mailto href="mailto:neeraj@pulseai.page">Open in email app</a><span class="fb-addr">or write to <b data-fallback-addr>neeraj@pulseai.page</b></span></div>
+        </div>
+      </form>
+      <p class="pilot-alt">Want to look around first? <a href="/app/">Open the demo portal</a>. It runs on example data for a fictional brand.</p>
+    </section>
+    <form id="resend-form" novalidate data-auth-form="resend">
+      <fieldset class="af" disabled data-auth-fields>
+        <legend class="sr">Resend the confirmation email</legend>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="row-btns"><button class="btn btn-line" type="submit">Resend the link</button><span class="cooldown" data-cooldown aria-live="polite"></span></div>
+      </fieldset>
+    </form>
+    <ol class="tips" data-on hidden>
+      <li>The email comes from our sign-in service and can take a minute or two.</li>
+      <li>Not there? Check spam or promotions, then resend (once a minute at most).</li>
+      <li>Wrong address? <a class="tlink" href="/signup/">Sign up again</a> with the right one.</li>
+    </ol>
+  </main>
+  <footer class="auth-legal"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/contact/">Contact</a><p class="credit">Wave traces: lantern slide by Clement Wragge, 1905, Auckland War Memorial Museum, <a href="https://unsplash.com/photos/five-wavy-lines-on-a-dark-background-c7izR0O9cOE" rel="noopener">via Unsplash</a></p></footer>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /account/
+Disallow: /settings/
+Disallow: /auth/
+Disallow: /reset-password/
+Disallow: /verify-email/
+Disallow: /forgot-password/
+
+Sitemap: https://pulseai.page/sitemap.xml

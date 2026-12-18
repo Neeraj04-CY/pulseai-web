@@ -6,10 +6,10 @@
 .tblwrap{padding:8px 26px 10px}
 .jobs th[scope=row]{font:500 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);width:46%}
 .jobs thead th:nth-child(2),.jobs thead th:nth-child(3){width:27%}
-.jobs thead th:nth-child(3){color:var(--accent)}
+.jobs thead th:nth-child(3){color:var(--accent-text)}
 .jobs td{color:var(--ink-2)}
 .jobs td:last-child{background:rgba(226,83,31,.045)}
-.jobs .grp th{padding:26px 14px 10px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--accent);border-bottom:1px solid var(--line-2)}
+.jobs .grp th{padding:26px 14px 10px;font:500 12.5px/1 var(--mono);letter-spacing:0;color:var(--accent-text);border-bottom:1px solid var(--line-2)}
 .jobs tbody tr:first-child th{padding-top:14px}
 .jobs td.yes{position:relative;padding-left:34px}
 .jobs td.yes::before{content:"";position:absolute;left:14px;top:21px;width:10px;height:5px;border-left:1.6px solid var(--good);border-bottom:1.6px solid var(--good);transform:rotate(-45deg)}
@@ -23,9 +23,9 @@
   .jobs .grp th{padding:0 0 4px;border-bottom:0}
   .jobs th[scope=row]{padding:0 0 8px;border:0}
   .jobs td{border:0;padding:4px 0 4px 96px;position:relative;background:none!important;font-size:14.5px}
-  .jobs td::after{position:absolute;left:0;top:7px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .jobs td::after{position:absolute;left:0;top:7px;font:500 12.5px/1 var(--sans);color:var(--ink-3)}
   .jobs td:nth-of-type(1)::after{content:"Tracker"}
-  .jobs td:nth-of-type(2)::after{content:"PulseAI";color:var(--accent)}
+  .jobs td:nth-of-type(2)::after{content:"PulseAI";color:var(--accent-text)}
   .jobs td.yes{padding-left:96px}
   .jobs td.yes::before{left:76px;top:10px}
 }
@@ -36,7 +36,7 @@
 .mfacts>div+div{padding-left:28px;border-left:1px solid var(--line)}
 .mfacts b{font:400 clamp(48px,5vw,68px)/1 var(--serif);letter-spacing:-.02em;font-weight:400}
 .mfacts p{color:var(--ink-2);font-size:15.5px}
-.mfacts .src{margin-top:auto;font:500 12px/1.45 var(--mono);color:var(--muted);letter-spacing:.02em;border-bottom:1px solid var(--accent-line);align-self:flex-start;padding-bottom:2px}
+.mfacts .src{margin-top:auto;font:500 12.5px/1.45 var(--mono);color:var(--muted);letter-spacing:.02em;border-bottom:1px solid var(--accent-line);align-self:flex-start;padding-bottom:2px}
 .mfacts .src:hover{color:var(--accent);border-color:var(--accent)}
 @media (max-width:900px){.mfacts{grid-template-columns:1fr}.mfacts>div,.mfacts>div+div{padding:26px 0;border-left:0;border-bottom:1px solid var(--line)}}
 

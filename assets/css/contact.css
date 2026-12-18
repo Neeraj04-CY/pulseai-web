@@ -1,0 +1,48 @@
+/* Hallmark · custom (house system: tokens.css) · genre editorial · shape: split, facts as a ruled list left, the one raised object (the form) right */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P; "write to a person, not a queue" plus no phone line is the stance */
+/* Contact page (Package C). Tokens only. */
+.ct{padding:clamp(var(--s-6),7vw,var(--s-8)) 0 var(--sec-y)}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(var(--s-6),6vw,var(--s-8));align-items:start}
+.ct-intro .crumbs{margin-bottom:var(--s-4)}
+.ct-intro .h1{max-width:12ch}
+.ct-intro .lede{margin-top:var(--s-3)}
+.ct-facts{margin:var(--s-5) 0 0;padding:0;border-top:2px solid var(--ink)}
+.ct-facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s-3);padding:var(--s-3) 0;border-bottom:1px solid var(--line-2)}
+.ct-facts dt{font:600 13px/1.5 var(--sans);color:var(--ink-3)}
+.ct-facts dd{margin:0;color:var(--ink);font-size:16px}
+.ct-facts a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.ct-routes{margin-top:var(--s-6)}
+.ct-sub{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.ct-routes ul{list-style:none;margin:var(--s-2) 0 0;padding:0}
+.ct-routes li{display:grid;gap:var(--s-1);padding:var(--s-2) 0}
+.ct-routes a{font:400 22px/1.2 var(--serif);color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px;width:fit-content}
+.ct-routes a:hover{text-decoration-color:var(--accent)}
+.ct-routes span{font-size:14.5px;color:var(--ink-3)}
+
+.ct-form{display:grid;gap:var(--s-4);background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r-2);padding:clamp(var(--s-4),3vw,var(--s-6));box-shadow:var(--elev-1)}
+.ct-h{font:400 clamp(28px,2.6vw,34px)/1.1 var(--serif);color:var(--ink)}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.ct-form .opt{font-weight:400;color:var(--ink-3)}
+.ct-form textarea{resize:vertical;min-height:140px;line-height:1.5}
+.ct-form ::placeholder{color:var(--placeholder);opacity:1}
+.ct-form select{appearance:none;-webkit-appearance:none;padding-right:var(--s-6);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2316140f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+.ct-form [aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct-note{font-size:14px;line-height:1.5;color:var(--ink-3)}
+.ct-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ct-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
+.ct-status{font:500 15px/1.4 var(--sans);color:var(--ink-2);min-height:1.4em}
+.ct-form[data-state=sending] button[type=submit]{opacity:.6;pointer-events:none}
+.ct-form[data-state=sent] .ct-status{color:var(--good)}
+.ct-form[data-state=error] .ct-status{color:var(--bad)}
+.ct-fallback{display:grid;gap:var(--s-2);padding:var(--s-3);border:1px solid var(--warn);border-radius:var(--r-1);background:var(--warn-soft)}
+.ct-fallback[hidden]{display:none}
+.ct-fb-h{font:600 15px/1.3 var(--sans);color:var(--ink)}
+.ct-fallback textarea{font:400 14px/1.5 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--field-border);border-radius:var(--r-1);padding:var(--s-2) calc(var(--s-2) + var(--s-1));width:100%}
+.ct-fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-size:14px;color:var(--ink-2)}
+.ct-fb-actions a:not(.btn){color:var(--ink);text-decoration:underline}
+@media (max-width:960px){.ct-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.ct-row{grid-template-columns:1fr}.ct-facts div{grid-template-columns:1fr;gap:var(--s-1)}.ct-actions .btn{width:100%;justify-content:space-between}}
+.ct-fb-actions .btn.sm{height:44px}

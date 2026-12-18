@@ -8,7 +8,7 @@
 .s-about dl{margin:0;padding:6px 26px 14px}
 .s-about dl>div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
 .s-about dl>div:last-child{border-bottom:0}
-.s-about dt{font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
+.s-about dt{font:500 12.5px/1.5 var(--sans);color:var(--ink-3);padding-top:2px}
 .s-about dd{margin:0;font-size:15px;color:var(--ink-2);line-height:1.5}
 .s-about div:first-child dd{font:400 26px/1.1 var(--serif);color:var(--ink)}
 @media (max-width:480px){.s-about dl{padding:4px 18px 10px}.s-about dl>div{grid-template-columns:1fr;gap:4px}.s-about .sheet-head{padding:18px}}
@@ -30,14 +30,14 @@
 .s-read{align-items:start}
 .s-notes{display:grid;gap:30px}
 .s-notes .note{font-size:15.5px;line-height:1.55}
-.s-notes .note .label{display:block;margin-bottom:10px;font-size:11px}
+.s-notes .note .label{display:block;margin-bottom:10px;font-size:12.5px}
 .s-notes .note b{display:block;font:400 25px/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:6px;font-weight:400}
 .s-forestfig{position:sticky;top:110px}
 @media (max-width:960px){.s-forestfig{position:static;margin-top:20px}}
 .s-fhead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .s-fhead .fig-tag{margin:0}
 .s-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--card)}
-.s-seg button{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:0;border-radius:999px;
+.s-seg button{font:500 12.5px/1 var(--sans);color:var(--muted);background:none;border:0;border-radius:999px;
   padding:9px 13px;cursor:pointer;transition:background .25s,color .25s}
 .s-seg button:hover{color:var(--ink)}
 .s-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -46,7 +46,7 @@
 @media (max-width:640px){.forest.f-wide{display:none}.forest.f-narrow{display:block}}
 .forest[hidden]{display:none!important}
 .forest text{font-family:var(--sans);fill:var(--ink-2)}
-.forest .ax{font:500 11px var(--mono);fill:var(--faint);letter-spacing:.04em}
+.forest .ax{font:500 12.5px var(--mono);fill:var(--ink-3);letter-spacing:0}
 .forest .band-l{text-anchor:start}
 .forest .nm{font-size:14px;fill:var(--ink)}
 .forest .vd{font-size:13px;fill:var(--muted)}
@@ -68,4 +68,4 @@
 .cta-sheet{position:absolute;right:-4%;top:14%;width:min(34%,400px);height:auto;border-radius:8px;transform:rotate(5deg);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.6);opacity:.96;pointer-events:none}
 @media (max-width:900px){.cta-sheet{display:none}}
-.forest.f-narrow .nm{font-size:13px}.forest.f-narrow .vd{font-size:12px}.forest.f-narrow .vd .n{font-size:12px}
+.forest.f-narrow .nm{font-size:13px}.forest.f-narrow .vd{font-size:12.5px}.forest.f-narrow .vd .n{font-size:12.5px}

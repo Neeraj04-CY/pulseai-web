@@ -1,6 +1,6 @@
 /* /brands/ — additions to agencies.css. Site variables only. */
-.ex-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed var(--accent-line);color:var(--accent-2);font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--card)}
+.ex-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px dashed var(--accent-line);color:var(--accent-2);font:500 12.5px/1 var(--sans);background:var(--card)}
 .br-month .sheet-head{border-bottom:0;flex-wrap:wrap}
-.br-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+.br-meta{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 12.5px/1 var(--sans);color:var(--ink-3);}
 .ag-cards .card{min-height:330px}
 @media (max-width:1000px){.ag-cards .card{min-height:0}}

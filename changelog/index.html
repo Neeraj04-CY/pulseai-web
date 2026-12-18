@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · PulseAI</title>
+<meta name="description" content="Dated changes to the PulseAI method, engine and website. Only real releases; nothing backfilled.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="canonical" href="https://pulseai.page/changelog/">
+<meta property="og:site_name" content="PulseAI">
+<meta property="og:title" content="Changelog · PulseAI">
+<meta property="og:description" content="Dated changes to the PulseAI method, engine and website. Only real releases; nothing backfilled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pulseai.page/changelog/">
+<meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog · PulseAI">
+<meta name="twitter:description" content="Dated changes to the PulseAI method, engine and website. Only real releases; nothing backfilled.">
+<meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/legal.css">
+<script>document.documentElement.classList.replace("no-js","js")</script>
+<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/chrome.js"></script>
+<script type="module" src="/assets/js/trust.js"></script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-bar">
+    <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle><span class="nav-toggle-t">Menu</span><span class="nav-toggle-i" aria-hidden="true"><span></span><span></span></span></button>
+    <div class="nav-panel" id="nav-panel" data-nav-panel>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/program/" data-nav="/program/">Program</a>
+        <a href="/agencies/" data-nav="/agencies/">Agencies</a>
+        <a href="/brands/" data-nav="/brands/">Brands</a>
+        <a href="/method/" data-nav="/method/">Method</a>
+        <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+        <a href="/check/" data-nav="/check/">Free check</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-login" href="/login/" data-nav="/login/">Log in</a>
+        <a class="btn btn-ink sm nav-cta-btn" href="/agencies/#pilot">Book a pilot <svg class="arr-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      </div>
+      <p class="nav-panel-foot">Questions first? <a href="/contact/">Write to us</a>. A person replies within 2 working days, India time.</p>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="tp-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">PulseAI</a> / Changelog</p>
+    <h1 class="h1">Changelog</h1>
+    <p class="lede">What changed, and when. Method changes that could move a verdict are listed here first, before any report uses them.</p>
+  </div>
+</section>
+
+<section class="tp-body">
+  <div class="wrap">
+    <ol class="cl" reversed>
+      <li>
+        <div><time datetime="2026-12-17">17 Dec 2026</time><span class="cl-k">Website and accounts</span></div>
+        <div>
+          <h2>Accounts, contact, and the trust pages</h2>
+          <ul>
+            <li>Client accounts: sign-up with email confirmation, Google sign-in, account and settings pages. Until accounts are switched on, the pages say so plainly; nothing fakes a login.</li>
+            <li>Forms now send through one path with a copy-and-email fallback, so a request never gets lost.</li>
+            <li>New: <a href="/contact/">contact</a>, <a href="/privacy/">privacy notice</a>, <a href="/terms/">terms</a>, <a href="/cookies/">cookie note</a>, <a href="/docs/">docs</a>, <a href="/status/">status</a>, <a href="/credits/">credits</a> and this changelog.</li>
+            <li>Site redesign: higher-contrast text throughout, a simpler navigation with “Log in”, and a real 404 page.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><time datetime="2026-12-16">16 Dec 2026</time><span class="cl-k">Engine and method</span></div>
+        <div>
+          <h2>The weekly loop: track, diagnose, prove</h2>
+          <ul>
+            <li>Weekly collection through official APIs (OpenAI and Anthropic with web search, Perplexity Sonar, Gemini), each answer stored with its status. Failed answers are excluded, never counted as “not mentioned”.</li>
+            <li>Diagnosis of the prompts rivals win, with the sources the engines cite; ranked fix briefs.</li>
+            <li>Proof of each shipped fix against untouched control prompts on the same engine.</li>
+            <li>Method decision: a fix needs at least 5 target prompts. With 3, simulation gave 7 to 8% false “real” results under engine-wide drift; 5 holds about 5%.</li>
+            <li>Method decision: alerts apply a Bonferroni check across each week’s comparisons. Without it, 41% of noise-only client-weeks raised a false alert in simulation; with it, 1 in 39.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><time datetime="2026-12-15">15 Dec 2026</time><span class="cl-k">Product and website</span></div>
+        <div>
+          <h2>The Program becomes the main product</h2>
+          <ul>
+            <li>PulseAI runs the full loop, track, diagnose, fix and prove, as a done-for-you weekly program. Auditing a tracker export stays as the way in.</li>
+            <li>We prescribe fixes and test them; we don’t write or publish content, so the test stays independent.</li>
+            <li>Website rebuilt as separate pages, with the sample report and the free check.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><time datetime="2026-12-14">14 Dec 2026</time><span class="cl-k">Engine</span></div>
+        <div>
+          <h2>Export Audit v1: the decision report</h2>
+          <ul>
+            <li>Turns one tracker export into decisions, each by a written rule: how to report a share (number, range or directional), you against each rival, real change between two periods, and ranking reliability (decision-grade at 0.80).</li>
+            <li>A prompt-by-prompt review, how many prompts to add, and the prompts where rivals are named and you never are.</li>
+            <li>White-label HTML and A4 PDF report.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div><time datetime="2026-12-07">7 Dec 2026</time><span class="cl-k">Free tool</span></div>
+        <div>
+          <h2>The free Reliability Check</h2>
+          <ul>
+            <li>Load a tracker export and see which shares, gaps and rankings it can support. Runs in your browser; nothing is uploaded.</li>
+            <li>Export guides for the main trackers, from their own public help pages.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+    <p class="cl-foot">Entries are dated from our own build records. Earlier research versions of the method are described in the paper, which is under peer review.</p>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="ft-lead">
+      <div class="ft-id">
+        <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
+        <p class="ft-say">We don’t write your content or sell ads, so our proof stays honest.</p>
+      </div>
+      <div class="ft-reach">
+        <a class="ft-mail" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
+        <ul class="ft-acct"><li><a href="/contact/">Contact</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Sign up</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-cols">
+      <nav aria-labelledby="ft-h-product"><h2 class="ft-h" id="ft-h-product">Product</h2><ul>
+        <li><a href="/program/">The Program</a></li><li><a href="/audit/">Export Audit</a></li><li><a href="/check/">Free check</a></li><li><a href="/sample-report/">Sample report</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/docs/">Docs and help</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-who"><h2 class="ft-h" id="ft-h-who">Who it’s for</h2><ul>
+        <li><a href="/agencies/">Agencies</a></li><li><a href="/brands/">In-house teams</a></li><li><a href="/agencies/#pilot">Book a pilot</a></li><li><a href="/compare/">PulseAI vs a tracker</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-co"><h2 class="ft-h" id="ft-h-co">Company</h2><ul>
+        <li><a href="/method/">The method</a></li><li><a href="/security/">Data handling</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/status/">Status</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+      <nav aria-labelledby="ft-h-legal"><h2 class="ft-h" id="ft-h-legal">Legal</h2><ul>
+        <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
+    </div>
+    <div class="ft-base">
+      <p>© 2026 PulseAI, Nashik, Maharashtra, India</p>
+      <ul class="ft-rules" aria-label="How we measure"><li>Official APIs only</li><li>Figures labelled API surface</li><li>Method under peer review</li></ul>
+    </div>
+  </div>
+  <div class="ft-mark" aria-hidden="true"><span>PulseAI</span></div>
+</footer>
+</body>
+</html>
