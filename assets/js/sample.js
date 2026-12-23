@@ -1,1 +1,0 @@
-var a=document.querySelectorAll("[data-eng]"),r=document.querySelectorAll(".forest[data-engine]");a.forEach(t=>t.addEventListener("click",()=>{a.forEach(e=>e.setAttribute("aria-pressed",String(e===t))),r.forEach(e=>e.toggleAttribute("hidden",e.dataset.engine!==t.dataset.eng))}));

@@ -1,28 +1,16 @@
-/* PulseAI v5 shared tokens. Owned by Package A. Every package builds against these; no hard-coded hex in page CSS. */
+/* PulseAI tokens, v6 (23 Dec 2026). The palette is a set of highlighters on white paper, and each colour has one job:
+   yellow = an answer named you. coral = it named a rival, or a result went against you. green = proven. grey = nothing to see. */
+@font-face{font-family:"Schibsted Grotesk";src:url("/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";src:url("/assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F}
 :root{
-  /* surfaces */
-  --paper:#f4f0e8; --paper-2:#ebe5d8; --panel:#fbf9f4; --panel-2:#f1ece1; --ink-bg:#16140f; --ink-bg-2:#211e18;
-  /* text */
-  --ink:#16140f; --ink-2:#3a362d; --ink-3:#5c564a; --ink-4:#8c8578; /* ink-4 = non-text only */
-  --placeholder:#756e61;
-  --on-dark:#ece6d8; --on-dark-2:#c9c2b3; --on-dark-3:#a39c8d;
-  /* brand */
-  --accent:#e2531f; --accent-text:#b53a0b; --accent-hover:#c9440f; --accent-soft:#fbe4d8; --accent-line:#f0b59b; --accent-on-dark:#f08a5e;
-  /* verdicts (text colours pass AA on their softs) */
-  --good:#17683f; --good-soft:#dcefe2; --warn:#8a5800; --warn-soft:#f6e6c6; --bad:#b42318; --bad-soft:#f7ddd9; --flat:#5c564a; --flat-soft:#e9e5dd;
-  /* lines */
-  --line:rgba(22,20,15,.12); --line-2:rgba(22,20,15,.24); --field-border:#8c8578; --line-dark:rgba(236,230,216,.16);
-  /* type */
-  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif; --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
-  --fs-display:clamp(56px,7.4vw,108px); --fs-h1:clamp(44px,5.2vw,76px); --fs-h2:clamp(34px,3.6vw,52px);
-  --fs-h3:24px; --fs-lede:clamp(18px,1.4vw,21px); --fs-body:16px; --fs-small:14px; --fs-micro:12.5px; --fs-stat:clamp(72px,12vw,200px);
-  /* space (8px base) */
-  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:72px; --s-8:112px;
-  --sec-y:clamp(72px,9vw,144px);
-  /* shape & elevation */
-  --r-1:4px; --r-2:10px; --r-pill:999px;
-  --elev-0:none; --elev-1:0 1px 0 var(--line-2),0 18px 36px -22px rgba(22,20,15,.35);
-  /* layout & motion */
-  --wrap:1280px; --gutter:24px; --nav-h:64px;
-  --ease:cubic-bezier(.2,.75,.1,1); --dur-1:160ms; --dur-2:320ms; --dur-3:600ms;
+  --you:#ffe03a; --them:#ff9c87; --proof:#8fe5a8; --none:#e3e6e4; --you-soft:#fff6bf; --them-soft:#ffe2db; --proof-soft:#d8f6e0;
+  --ink:#121413; --ink-2:#3b403d; --ink-3:#5b615e; --ink-4:#8b918e; --line:#dfe2e0; --line-2:#b9bfbc; --page:#fff; --desk:#f1f3f2; --night:#101211; --night-2:#1a1d1b; --on-night:#f4f6f5; --on-night-2:#b4bab7;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif; --r:10px; --r-s:6px; --wrap:1240px; --gutter:24px; --ease:cubic-bezier(.2,.75,.1,1);
+  --shadow:0 1px 2px rgba(18,20,19,.08),0 16px 40px -20px rgba(18,20,19,.28);
+  /* names older pages still use */
+  --paper:var(--page); --paper-2:var(--desk); --panel:#fff; --panel-2:var(--desk); --ink-bg:var(--night); --ink-bg-2:var(--night-2); --placeholder:#6b716e; --on-dark:var(--on-night); --on-dark-2:#d3d8d5; --on-dark-3:var(--on-night-2);
+  --accent:var(--you); --accent-text:var(--ink); --accent-hover:#f5d31c; --accent-soft:var(--you-soft); --accent-line:#e3c51f; --accent-on-dark:var(--you);
+  --good:#0f5a2b; --good-soft:var(--proof-soft); --warn:#5f4a00; --warn-soft:var(--you-soft); --bad:#96281a; --bad-soft:var(--them-soft); --flat:var(--ink-3); --flat-soft:var(--none); --field-border:#8b918e; --line-dark:rgba(255,255,255,.16);
+  --serif:var(--sans); --mono:var(--sans); --fs-display:clamp(44px,6vw,88px); --fs-h1:clamp(38px,4.6vw,64px); --fs-h2:clamp(28px,3vw,42px); --fs-h3:22px; --fs-lede:clamp(18px,1.4vw,20px); --fs-body:16px; --fs-small:14px; --fs-micro:13px; --fs-stat:clamp(64px,10vw,160px);
+  --s-1:4px; --s-2:8px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:72px; --s-8:112px; --sec-y:clamp(72px,9vw,136px); --r-1:4px; --r-2:10px; --r-pill:8px; --elev-0:none; --elev-1:var(--shadow); --nav-h:64px; --dur-1:160ms; --dur-2:280ms; --dur-3:500ms;
 }

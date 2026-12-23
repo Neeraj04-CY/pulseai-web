@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs and help · PulseAI</title>
-<meta name="description" content="How to export from Peec AI, Otterly.AI, Profound or a spreadsheet, what every PulseAI verdict means, what “API surface” means, and how the weekly Program runs.">
+<title>PulseAI help: get started, export from your tracker, read a verdict</title>
+<meta name="description" content="How to start a project, connect your AI keys, open an export from Peec AI, Otterly.AI, AthenaHQ or Profound, and what each verdict means.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f4f0e8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pulseai.page/docs/">
 <meta property="og:site_name" content="PulseAI">
-<meta property="og:title" content="Docs and help · PulseAI">
-<meta property="og:description" content="How to export from Peec AI, Otterly.AI, Profound or a spreadsheet, what every PulseAI verdict means, what “API surface” means, and how the weekly Program runs.">
+<meta property="og:title" content="PulseAI help: get started, export from your tracker, read a verdict">
+<meta property="og:description" content="How to start a project, connect your AI keys, open an export from Peec AI, Otterly.AI, AthenaHQ or Profound, and what each verdict means.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/docs/">
 <meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
@@ -18,196 +18,54 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Docs and help · PulseAI">
-<meta name="twitter:description" content="How to export from Peec AI, Otterly.AI, Profound or a spreadsheet, what every PulseAI verdict means, what “API surface” means, and how the weekly Program runs.">
+<meta name="twitter:title" content="PulseAI help: get started, export from your tracker, read a verdict">
+<meta name="twitter:description" content="How to start a project, connect your AI keys, open an export from Peec AI, Otterly.AI, AthenaHQ or Profound, and what each verdict means.">
 <meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/chrome.css">
-<link rel="stylesheet" href="/assets/css/legal.css">
-<link rel="stylesheet" href="/assets/css/docs.css">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/kit.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/page.css?v=my0b8ou4">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/main.js"></script>
-<script type="module" src="/assets/js/chrome.js"></script>
-<script type="module" src="/assets/js/trust.js"></script>
+<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
+
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
-    <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle><span class="nav-toggle-t">Menu</span><span class="nav-toggle-i" aria-hidden="true"><span></span><span></span></span></button>
+    <a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
-        <a href="/program/" data-nav="/program/">Program</a>
-        <a href="/agencies/" data-nav="/agencies/">Agencies</a>
-        <a href="/brands/" data-nav="/brands/">Brands</a>
+        <a href="/agencies/" data-nav="/agencies/">For agencies</a>
         <a href="/method/" data-nav="/method/">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/check/" data-nav="/check/">Free check</a>
+        <a href="/docs/" data-nav="/docs/" aria-current="page">Help</a>
       </nav>
-      <div class="nav-right">
-        <a class="nav-login" href="/login/" data-nav="/login/">Log in</a>
-        <a class="btn btn-ink sm nav-cta-btn" href="/agencies/#pilot">Book a pilot <svg class="arr-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-      </div>
-      <p class="nav-panel-foot">Questions first? <a href="/contact/">Write to us</a>. A person replies within 2 working days, India time.</p>
+      <a class="btn sm" href="/app/">Open the app</a>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="tp-hero dc-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="/">PulseAI</a> / Docs</p>
-    <h1 class="h1">Docs and help</h1>
-    <p class="lede">Getting your export out of a tracker, reading a verdict, and what happens each week of the Program. Short answers, kept up to date.</p>
-    <ul class="dc-jump">
-      <li><a href="#export"><b>Export your data</b><span>Peec AI, Otterly.AI, Profound, a spreadsheet</span></a></li>
-      <li><a href="#verdicts"><b>Read a verdict</b><span>Every word in a report, defined</span></a></li>
-      <li><a href="#api-surface"><b>API surface</b><span>What the label means, and its limits</span></a></li>
-      <li><a href="#weeks"><b>The Program, week by week</b><span>From panel design to proof</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="tp-body">
-  <div class="wrap tp-grid">
-    <nav class="tp-toc" aria-label="On this page">
-      <p>On this page</p>
-      <a href="#export">Export your data</a>
-      <a href="#verdicts">Verdicts, defined</a>
-      <a href="#api-surface">What “API surface” means</a>
-      <a href="#weeks">How the Program runs</a>
-      <a href="#faq">Questions</a>
-      <a href="#help">Still stuck?</a>
-    </nav>
-    <article class="prose">
-      <h2 id="export">Export your data</h2>
-      <p>The free check and the Export Audit need <strong>one row per answer</strong> (or one row per answer and brand). Totals per prompt or per day are not enough: they hide the run-to-run variation we measure. Each row needs the prompt and the AI engine; a run or date column helps, and is needed for “did it change?” verdicts.</p>
-
-      <div class="dc-steps">
-        <section aria-labelledby="ex-peec">
-          <h3 id="ex-peec">Peec AI <span class="dc-fit">CSV download</span></h3>
-          <ol><li>Open the Project tab.</li><li>Export all chats as CSV.</li><li>Load the file in the <a href="/check/">free check</a>, or reply to our audit email with it.</li></ol>
-          <p class="note">Peec AI does not publish the column names of the chat export, so we match columns automatically and ask only if something is unclear. On Pro plans and up, the API also returns each chat with its date and the brands mentioned.</p>
-        </section>
-        <section aria-labelledby="ex-otterly">
-          <h3 id="ex-otterly">Otterly.AI <span class="dc-fit">CSV download</span></h3>
-          <ol><li>Open a prompt, then its Responses.</li><li>Click Export (above the Run Date column) and choose CSV.</li><li>Repeat for each prompt. Load all the files together; they share the same columns.</li></ol>
-          <p class="note">Raw-response exports are available on all plans, one file per prompt. Don’t use the Citations report: rebuilding answers from citations drops every answer that cited nothing.</p>
-        </section>
-        <section aria-labelledby="ex-profound">
-          <h3 id="ex-profound">Profound <span class="dc-fit">API route</span></h3>
-          <ol><li>Answer-level rows come from the REST API (Enterprise plan): prompt answers with prompt, model, date, response and the brands mentioned.</li><li>Save those rows as a CSV, one row per answer.</li><li>Load it in the free check, or send it for an audit.</li></ol>
-          <p class="note">The in-app export covers prompt and topic totals only, which is not enough for a check.</p>
-        </section>
-        <section aria-labelledby="ex-sheet">
-          <h3 id="ex-sheet">Your own spreadsheet <span class="dc-fit">Any answer-level CSV</span></h3>
-          <ol><li>One row per answer, or one row per answer and brand.</li><li>Columns: the prompt, the AI engine, and either the brands named, the answer text, or a yes/no “mentioned” column per brand. Add a run or date column if you have one.</li><li>Save as CSV and load it.</li></ol>
-          <p class="note">A minimal file looks like this:</p>
-          <pre class="dc-csv"><code>prompt,engine,run,brands_named
-best crm for a 10-person team,ChatGPT,2026-12-01,"Northwind CRM; Contoso Sales"
-best crm for a 10-person team,ChatGPT,2026-12-08,"Contoso Sales"
-best crm for a 10-person team,Gemini,2026-12-01,""</code></pre>
-        </section>
-      </div>
-      <p>AthenaHQ, Scrunch, Ahrefs Brand Radar and Semrush have their own notes inside the <a href="/check/">free check</a>: pick your tracker there and the steps appear next to the file picker.</p>
-      <p class="note">If an answer failed to come back, keep the row and mark it failed (or leave the brand columns empty with a status column). We never count a failed answer as “not mentioned”.</p>
-
-      <h2 id="verdicts">Verdicts, defined</h2>
-      <p>Every call in a PulseAI report is one of a few fixed words, each set by a written rule on the <a href="/method/">method page</a>. Ranges are 95% ranges. The “meaningful band” is the smallest gap worth acting on: 10 points unless we agree another with you.</p>
-
-      <h3>How to report a share</h3>
-      <dl class="dc-gloss">
-        <div><dt>Number</dt><dd>Report the number. The 95% range is within about ±5 points, so one figure is honest.</dd></div>
-        <div><dt>Range</dt><dd>Report the range, not a single figure. The 95% range is within about ±10 points.</dd></div>
-        <div><dt>Directional</dt><dd>Use it as a direction only. The range is wider than ±10 points, the share is under 10% or over 90%, or there are fewer than 20 prompts.</dd></div>
-      </dl>
-
-      <h3>You against a rival</h3>
-      <dl class="dc-gloss">
-        <div><dt>You lead</dt><dd>On the same prompts and engine, the 95% interval of the per-prompt difference sits above zero.</dd></div>
-        <div><dt>Rival leads</dt><dd>The interval sits below zero.</dd></div>
-        <div><dt>Level</dt><dd>The whole interval sits inside the meaningful band: any gap is too small to act on.</dd></div>
-        <div><dt>Can’t tell yet</dt><dd>None of the above. More prompts or more weeks are needed before anyone claims a lead.</dd></div>
-      </dl>
-
-      <h3>Did something really change?</h3>
-      <dl class="dc-gloss">
-        <div><dt><span class="chip c-good">Real rise</span></dt><dd>The 95% range of the change sits above zero. For a fix, the change is measured against untouched control prompts on the same engine, so an engine-wide swing can’t pass for a win.</dd></div>
-        <div><dt><span class="chip c-bad">Real fall</span></dt><dd>The range sits below zero. We report it as plainly as a rise.</dd></div>
-        <div><dt><span class="chip c-flat">No real change</span></dt><dd>The range sits inside the meaningful band. A wobble, not news, so no alert is sent.</dd></div>
-        <div><dt><span class="chip c-warn">Can’t tell yet</span></dt><dd>Neither. It is a real answer, not a failure: more weeks of runs are needed.</dd></div>
-      </dl>
-
-      <h3>Other words you will see</h3>
-      <dl class="dc-gloss">
-        <div><dt>Reliability</dt><dd>How far the brand ranking would hold if the same questions were asked with different prompts (a generalizability coefficient). 0.80 is decision-grade; the report says how many prompts would get you there.</dd></div>
-        <div><dt>Prompt review</dt><dd>Each prompt gets one call: <strong>Keep: strong</strong>, <strong>Keep</strong>, <strong>Run more often</strong> (the brand flips between runs), <strong>Same as another</strong> (identical brand pattern; keep one unless both are buyer questions you report on), <strong>Drop or rewrite</strong> (no tracked brand is ever named) or <strong>Check</strong> (under half the answers came back).</dd></div>
-        <div><dt>Control prompts</dt><dd>Similar prompts that a fix did not target. They show what the engine did on its own.</dd></div>
-      </dl>
-
-      <h2 id="api-surface">What “API surface” means</h2>
-      <p>When we collect answers ourselves (Direct Audits and the Program), we use each engine’s <strong>official API</strong>: OpenAI and Anthropic with web search, Perplexity Sonar (pinned) and Gemini. We do not scrape the consumer apps.</p>
-      <p>Answers from an API can differ from what a person sees in the ChatGPT or Gemini app: the app may use a different model version, location, memory or search settings. So every figure collected this way is labelled <strong>API surface</strong>, and engines are never averaged into one score.</p>
-      <p>To show how far the two differ for you, a person checks a sample by hand in the consumer apps: 10 prompts in a Direct Audit, 20 in a Decision-grade Audit. The report says where they disagree.</p>
-
-      <h2 id="weeks">How the Program runs</h2>
-      <ol class="dc-weeks">
-        <li><b>Panel design<small>Week 0</small></b><span>Your buyers’ questions, your rivals, your engines. We size the prompt panel to settle the questions you care about, and pick the control prompts.</span></li>
-        <li><b>Baseline<small>Week 1</small></b><span>The first runs on every engine. Each share gets its range and each rival gap a verdict. Every fix is measured from this line.</span></li>
-        <li><b>Diagnose and brief<small>Week 2 onward</small></b><span>The prompts rivals win and you never do, the sources the engines cite, and a ranked fix list with briefs. Your team or agency ships the work; we don’t write content.</span></li>
-        <li><b>Track and prove<small>Every week</small></b><span>Weekly runs, an alert only when something really changes, a monthly report, and a before/after verdict on every shipped fix.</span></li>
-      </ol>
-      <p>A fix is judged on at least 5 target prompts, against control prompts on the same engine. By default we compare the 2 weeks before shipping with the weeks after, starting 7 days after it shipped.</p>
-
-      <h2 id="faq">Questions</h2>
-      <div class="faq dc-faq">
-        <details><summary>Is my file uploaded when I use the free check?</summary><p>No. It is read inside your browser tab and never sent to us. Close the tab and it is gone.</p></details>
-        <details><summary>Can I rename brands before I send an export?</summary><p>Yes. Rename them A, B, C if you prefer; tell us which one is your client. The verdicts don’t depend on the names.</p></details>
-        <details><summary>What happens to my export after an audit?</summary><p>We use it only for your report and delete it after the feedback call.</p></details>
-        <details><summary>Why “Can’t tell yet” instead of a number?</summary><p>Because the data doesn’t support a call yet. Reporting a lead that might be noise is how agencies lose a client’s trust. The report says what would settle it: more prompts, more runs or more weeks.</p></details>
-        <details><summary>Do you blend engines into one visibility score?</summary><p>Never. Each engine is measured and reported on its own; one fix can work on one engine and not another.</p></details>
-        <details><summary>Do you write the content that fixes a gap?</summary><p>No. We brief it; your team or agency ships it. If we wrote the page, we would be grading our own work when the proof comes in.</p></details>
-      </div>
-
-      <h2 id="help">Still stuck?</h2>
-      <p>Write to <a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a> or use the <a href="/contact/">contact form</a>. A person replies within 2 working days, India time. If an export won’t load, say which tracker it came from and paste the header row (not the data).</p>
-    </article>
-  </div>
-</section>
+<section class="ph" style="padding-bottom:36px"><div class="wrap"><h1>Help</h1><p class="lede" style="margin-bottom:18px">Start a project, open an export, read a verdict.</p><p class="toc"><a href="#start">Start a project</a><a href="#keys">Connect your keys</a><a href="#export">Open a tracker export</a><a href="#words">What the verdicts mean</a><a href="#fix">Test a fix</a></p></div></section>
+<section class="sec" id="start" style="padding-top:20px"><div class="wrap split"><h2>Start a project</h2><ol class="steps-l"><li><h3>Name your brand and rivals</h3><p>Add other spellings after a bar, like <b>Monday.com | monday</b>, so every mention is caught.</p></li><li><h3>Write the questions buyers ask</h3><p>“Suggest questions” gives you a first list. Aim for 50. Leave your own name out of most of them, or you’ll measure people who already know you.</p></li><li><h3>Collect once a week</h3><p>Same questions, same day. Three answers per question is a fair start.</p></li></ol></div></section>
+<section class="sec desk" id="keys"><div class="wrap split"><h2>Connect your keys</h2><div><p class="sub" style="margin-top:0"><b>OpenRouter</b> is the quick way: one sign-in covers all four engines. Set a spending limit when you approve the key. Your questions then pass through OpenRouter to each AI company.</p><p class="sub"><b>Your own keys</b> go straight to OpenAI, Anthropic, Perplexity and Google. Create a separate key for this, with a limit, so you can cancel it any time.</p><p class="sub">Keys stay in your browser’s memory and are gone when you reload, unless you tick “Remember keys until I close this tab”. An OpenRouter sign-in lasts until you close the tab. Don’t use a shared computer.</p></div></div></section>
+<section class="sec" id="export"><div class="wrap split"><div><h2>Open a tracker export</h2><p class="sub">The file needs one row per answer. Totals per question hide the run-to-run changes we need. Vendor steps checked December 2026.</p><p style="margin-top:24px"><a class="btn" href="/app/#import">Open a file</a></p></div><ul class="steps-l"><li><h3>Peec AI</h3>Project tab, then export all chats as CSV.</li><li><h3>Otterly.AI</h3>Open a prompt, then Responses, then Export above the Run Date column. You get one file per prompt; drop them all in together. Skip the Citations report: it drops answers that cited nothing.</li><li><h3>AthenaHQ</h3>Responses page, Export as CSV, Export all. On paid plans.</li><li><h3>Profound, Scrunch, Ahrefs Brand Radar</h3>Single answers come through their API. Save them as a CSV with one row per answer.</li><li><h3>Your own sheet</h3>Columns for the question, the engine, a run or date, and the brands named or the full answer text.</li></ul></div></section>
+<section class="sec desk" id="words"><div class="wrap split"><h2>What the verdicts mean</h2><dl class="defs" style="margin-top:0"><dt><span class="chip number">Quote the number</span></dt><dd>The range is within 5 points either side.</dd><dt><span class="chip range">Quote the range</span></dt><dd>Within 10 points either side. A single figure would mislead.</dd><dt><span class="chip directional">Don’t quote it yet</span></dt><dd>Too wide, too few questions, or a share near 0 or 100%.</dd><dt><span class="chip number">Real rise</span></dt><dd>The whole range is above zero.</dd><dt><span class="chip bad">Real fall</span></dt><dd>The whole range is below zero.</dd><dt><span class="chip directional">No real change</span></dt><dd>Any change is too small to act on.</dd><dt><span class="chip range">Can’t tell yet</span></dt><dd>None of the above. It’s a real answer: you need more questions or more weeks.</dd></dl></div></section>
+<section class="sec" id="fix"><div class="wrap split"><h2>Test a fix</h2><ol class="steps-l"><li><h3>Check the test before you do the work</h3><p>Under Fix, the planner tells you how small a change it could spot. If that’s bigger than you expect to get, add related questions first.</p></li><li><h3>Collect for two weeks, then ship</h3><p>Those weeks are the “before”. Log the date it goes live.</p></li><li><h3>Keep collecting</h3><p>Results count from day seven. Most verdicts need about four weeks. Don’t change the questions while a test is running.</p></li></ol></div></section>
 
 </main>
 <footer class="foot">
-  <div class="wrap">
-    <div class="ft-lead">
-      <div class="ft-id">
-        <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-        <p class="ft-say">We don’t write your content or sell ads, so our proof stays honest.</p>
-      </div>
-      <div class="ft-reach">
-        <a class="ft-mail" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
-        <ul class="ft-acct"><li><a href="/contact/">Contact</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Sign up</a></li></ul>
-      </div>
-    </div>
-    <div class="ft-cols">
-      <nav aria-labelledby="ft-h-product"><h2 class="ft-h" id="ft-h-product">Product</h2><ul>
-        <li><a href="/program/">The Program</a></li><li><a href="/audit/">Export Audit</a></li><li><a href="/check/">Free check</a></li><li><a href="/sample-report/">Sample report</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/docs/">Docs and help</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-who"><h2 class="ft-h" id="ft-h-who">Who it’s for</h2><ul>
-        <li><a href="/agencies/">Agencies</a></li><li><a href="/brands/">In-house teams</a></li><li><a href="/agencies/#pilot">Book a pilot</a></li><li><a href="/compare/">PulseAI vs a tracker</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-co"><h2 class="ft-h" id="ft-h-co">Company</h2><ul>
-        <li><a href="/method/">The method</a></li><li><a href="/security/">Data handling</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/status/">Status</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-legal"><h2 class="ft-h" id="ft-h-legal">Legal</h2><ul>
-        <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
-    </div>
-    <div class="ft-base">
-      <p>© 2026 PulseAI, Nashik, Maharashtra, India</p>
-      <ul class="ft-rules" aria-label="How we measure"><li>Official APIs only</li><li>Figures labelled API surface</li><li>Method under peer review</li></ul>
-    </div>
+  <div class="wrap foot-in">
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="ft-mark" aria-hidden="true"><span>PulseAI</span></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
 </footer>
 </body>
 </html>

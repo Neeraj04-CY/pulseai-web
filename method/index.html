@@ -3,254 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The PulseAI Measurement Standard · PulseAI</title>
-<meta name="description" content="The open, written method behind every PulseAI verdict: prompt-weighted shares, prompt-clustered 95% ranges, paired comparisons and ranking reliability.">
+<title>How PulseAI decides what's real</title>
+<meta name="description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f4f0e8">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pulseai.page/method/">
 <meta property="og:site_name" content="PulseAI">
-<meta property="og:title" content="The PulseAI Measurement Standard · PulseAI">
-<meta property="og:description" content="The open, written method behind every PulseAI verdict: prompt-weighted shares, prompt-clustered 95% ranges, paired comparisons and ranking reliability.">
+<meta property="og:title" content="How PulseAI decides what's real">
+<meta property="og:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/method/">
-<meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta property="og:image" content="https://pulseai.page/assets/img/og/method.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The PulseAI Measurement Standard · PulseAI">
-<meta name="twitter:description" content="The open, written method behind every PulseAI verdict: prompt-weighted shares, prompt-clustered 95% ranges, paired comparisons and ranking reliability.">
-<meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
+<meta name="twitter:title" content="How PulseAI decides what's real">
+<meta name="twitter:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
+<meta name="twitter:image" content="https://pulseai.page/assets/img/og/method.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/chrome.css">
-<link rel="stylesheet" href="/assets/css/method.css">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/kit.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/page.css?v=my0b8ou4">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/main.js"></script>
-<script type="module" src="/assets/js/chrome.js"></script>
-<script type="module" src="/assets/js/method.js"></script>
-<script type="module" src="/assets/js/line-figure.js"></script>
+<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
+
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
-    <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle><span class="nav-toggle-t">Menu</span><span class="nav-toggle-i" aria-hidden="true"><span></span><span></span></span></button>
+    <a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
-        <a href="/program/" data-nav="/program/">Program</a>
-        <a href="/agencies/" data-nav="/agencies/">Agencies</a>
-        <a href="/brands/" data-nav="/brands/">Brands</a>
+        <a href="/agencies/" data-nav="/agencies/">For agencies</a>
         <a href="/method/" data-nav="/method/" aria-current="page">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/check/" data-nav="/check/">Free check</a>
+        <a href="/docs/" data-nav="/docs/">Help</a>
       </nav>
-      <div class="nav-right">
-        <a class="nav-login" href="/login/" data-nav="/login/">Log in</a>
-        <a class="btn btn-ink sm nav-cta-btn" href="/agencies/#pilot">Book a pilot <svg class="arr-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-      </div>
-      <p class="nav-panel-foot">Questions first? <a href="/contact/">Write to us</a>. A person replies within 2 working days, India time.</p>
+      <a class="btn sm" href="/app/">Open the app</a>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="phero">
-  <div class="wrap ph-grid"><div class="ph-copy">
-    <p class="crumbs"><a href="/">PulseAI</a> / Method</p>
-    <h1 class="h1">A number is only as good as its method.</h1>
-    <p class="lede rv">This is the PulseAI Measurement Standard: the written method behind every verdict we give. It is open, so you can check our work, argue with it, or apply it yourself. Two analysts who follow it on the same data reach the same report.</p>
-    <dl class="docmeta rv">
-      <div><dt>Document</dt><dd>The PulseAI Measurement Standard</dd></div>
-      <div><dt>Statistics</dt><dd>Spec v0.2</dd></div>
-      <div><dt>Status</dt><dd>Method under peer review</dd></div>
-      <div><dt>Revised</dt><dd>December 2026</dd></div>
-    </dl>
-    <nav class="toc rv" aria-label="On this page">
-      <a href="#ideas"><span>§1</span>Three ideas</a>
-      <a href="#rules"><span>§2</span>The written rules</a>
-      <a href="#limits"><span>§3</span>What we refuse to claim</a>
-      <a href="#reading"><span>§4</span>Reading list</a>
-    </nav>
-  </div>
-    <div class="hl-fig" data-hairline="sieve" role="img" aria-label="Line drawing: three test sieves over a pan. Move the pointer to lift one."></div>
-  </div>
-</section>
-
-<section class="sec tight" id="ideas">
-  <div class="wrap">
-    <div class="ph-band" aria-hidden="true" style="--ph:url(/assets/img/photo/instrument-cabinet-duo-sm.webp);--ph-lg:url(/assets/img/photo/instrument-cabinet-duo.webp);--ph-pos:50% 55%"></div>
-    <div class="sec-head">
-      <h2 class="h2">The prompt is the unit of evidence.</h2>
-      <p class="lede">An AI-visibility share looks like one clean number. It is really an average over prompts, each asked a few times, on one engine. Three ideas follow from that, and every rule in §2 rests on them.</p>
-    </div>
-
-    <article class="idea">
-      <div class="idea-text rv">
-        <p class="label acc">Idea 1</p>
-        <h3 class="idea-h">A prompt asked five times does not count five times.</h3>
-        <p>Answers to the same prompt look alike, because the engine is answering the same question. So we first take each prompt's mention rate across its runs, then average over prompts. A brand's share is <b>prompt-weighted</b>.</p>
-        <p>The 95% range then reflects how much the share moves from prompt to prompt, not just how many answers were collected. Counting every answer as independent makes the range look far narrower than the data can support.</p>
-        <p class="note"><b>Move the slider.</b> At 40% with three runs per prompt, the honest range only gets within ±10 points at about 90 prompts. The naive one claims that at about 30.</p>
-      </div>
-      <figure class="fig rv" data-fig01>
-        <p class="fig-tag"><b>Fig. 01</b> Why one share is not one number</p>
-        <div class="sheet pad corner figbox">
-          <div class="ctrl-row">
-            <label for="f1n" class="label">Prompts in the panel</label>
-            <output class="ctrl-out serif" data-n for="f1n">40</output>
-          </div>
-          <input id="f1n" class="range" type="range" min="5" max="200" step="1" value="40">
-          <div class="plot" data-plot></div>
-          <div class="readouts">
-            <div><span class="key k-ink"></span><span class="label">Naive</span><b class="mono" data-naive>–</b></div>
-            <div><span class="key k-acc"></span><span class="label">By prompt</span><b class="mono" data-clus>–</b></div>
-            <div><span class="label">Call</span><span class="chip c-flat" data-call>–</span></div>
-          </div>
-          <p class="label plot-title">Half-width of the 95% range, in points</p>
-          <div class="plot" data-curve></div>
-        </div>
-        <figcaption class="fig-cap">Illustration, not client data. A 40% share, three runs per prompt, Wilson 95% interval. "By prompt" uses an effective sample size of answers ÷ 3 (a design effect of 3) to mimic how answers cluster within prompts. The shaded strip is under 20 prompts, where any share is directional only.</figcaption>
-      </figure>
-    </article>
-
-    <article class="idea">
-      <div class="idea-text rv">
-        <p class="label acc">Idea 2</p>
-        <h3 class="idea-h">Most of the variation is the prompt, not the brand.</h3>
-        <p>When we split the variation in which brands get named, the largest part comes from <b>which prompt was asked</b>: one wording favours one brand, another wording favours a different one. The brands' own differences are a small slice. Run-to-run chance is the rest.</p>
-        <p>This is why a ranking built on a few dozen prompts can flip when the prompt set changes, and why we compare brands on the same prompts, never across different ones.</p>
-      </div>
-      <figure class="fig rv" data-fig02>
-        <p class="fig-tag"><b>Fig. 02</b> Where the variation comes from</p>
-        <div class="sheet pad corner figbox">
-          <ul class="legend" aria-label="Legend">
-            <li><span class="key k-acc"></span>The brands themselves</li>
-            <li><span class="key k-ink2"></span>Which prompt was asked</li>
-            <li><span class="key k-gold"></span>Run-to-run chance</li>
-          </ul>
-          <div class="plot rel" data-plot><div class="tip" data-tip hidden></div></div>
-        </div>
-        <figcaption class="fig-cap">Public sample: Category Ownership Map v2.0 wave 1 (Żatuchin 2026, CC BY 4.0), SaaS slice, 50 prompts, 10 brands, 728 answers. Variance components from a brand × prompt generalizability study with repeated runs. "Which prompt was asked" is the brand × prompt component. Hover or tab to a segment for its value.</figcaption>
-      </figure>
-    </article>
-
-    <article class="idea">
-      <div class="idea-text rv">
-        <p class="label acc">Idea 3</p>
-        <h3 class="idea-h">A ranking has its own reliability, and it can be planned.</h3>
-        <p>Generalizability theory (Cronbach and colleagues; Brennan) measures how dependable a ranking is: the share of its variation that is real brand difference rather than prompt and run noise. We report it per engine as a coefficient from 0 to 1, and treat <b>0.80 as decision-grade</b>.</p>
-        <p>Because the noise shrinks as prompts are added, the same study tells you how many prompts the ranking needs. When brands differ clearly, a small panel is enough. When they differ little, it can take hundreds. In the public sample, Gemini's ranking reached 0.44 with 50 prompts; about 283 would be needed for 0.80.</p>
-      </div>
-      <figure class="fig rv" data-fig03>
-        <p class="fig-tag"><b>Fig. 03</b> How many prompts for a dependable ranking</p>
-        <div class="sheet pad corner figbox">
-          <div class="ctrl-row">
-            <label for="f3n" class="label">Prompts in the panel</label>
-            <output class="ctrl-out serif" data-n for="f3n">50</output>
-          </div>
-          <input id="f3n" class="range" type="range" min="5" max="400" step="5" value="50">
-          <div class="plot" data-plot></div>
-          <div class="readouts two">
-            <div data-r><span class="key k-acc"></span><span class="label">Brands differ clearly</span><b class="mono">–</b><span class="chip c-flat">–</span></div>
-            <div data-r><span class="key k-ink"></span><span class="label">Brands differ little</span><b class="mono">–</b><span class="chip c-flat">–</span></div>
-          </div>
-        </div>
-        <figcaption class="fig-cap">Illustration, not client data. Reliability = n ÷ (n + k), where k is prompt-and-run noise relative to real brand difference: k = 4 for the first curve, k = 70 for the second. The drop lines mark where each reaches 0.80.</figcaption>
-      </figure>
-    </article>
-  </div>
-</section>
-
-<section class="sec band" id="rules">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2">Every label follows a rule.</h2>
-      <p class="lede">These are the rules the report applies, in the order it applies them. Nothing in a PulseAI report is a judgement call made after seeing the numbers.</p>
-    </div>
-    <ol class="rules">
-      <li class="rv"><div><h3 class="h3">The prompt is the unit of evidence.</h3><p>A brand's share is the average, over prompts, of each prompt's mention rate across its runs. A prompt asked five times counts once.</p></div></li>
-      <li class="rv"><div><h3 class="h3">Every share carries a prompt-clustered 95% range.</h3><p>The range is a Wilson interval on an effective sample size taken from the spread of prompt-level rates. It sits between "one observation per prompt" and "every answer independent", whichever the data show.</p></div></li>
-      <li class="rv"><div><h3 class="h3">How a share may be reported.</h3><p>Within ±5 points: <span class="chip c-good">Report the number</span> Within ±10 points: <span class="chip c-warn">Report the range</span> Wider: <span class="chip c-bad">Directional only</span></p></div></li>
-      <li class="rv"><div><h3 class="h3">Some shares are always directional.</h3><p>A share under 10% or over 90%, or one built on fewer than 20 prompts, is directional only, whatever its range says. At those extremes the interval is less dependable.</p></div></li>
-      <li class="rv"><div><h3 class="h3">You and a rival are compared on the same prompts.</h3><p>For each prompt we take your rate minus the rival's, then a 95% interval for the mean of those differences. Excludes zero: <span class="chip c-good">You lead</span> or <span class="chip c-bad">Rival leads</span> Inside the meaningful band: <span class="chip c-flat">Level</span> Otherwise: <span class="chip c-warn">Can't tell yet</span></p></div></li>
-      <li class="rv"><div><h3 class="h3">The meaningful band is 10 points.</h3><p>A gap or change smaller than 10 points is treated as too small to act on. It is fixed before the analysis, never adjusted to fit a result.</p></div></li>
-      <li class="rv"><div><h3 class="h3">Change over time is tested prompt by prompt.</h3><p>When the export has dates, the same paired test runs on prompts answered in both periods: <span class="chip c-good">Real rise</span> <span class="chip c-bad">Real fall</span> <span class="chip c-flat">No meaningful change</span> <span class="chip c-warn">Can't tell yet</span></p></div></li>
-      <li class="rv"><div><h3 class="h3">Minimum evidence: 20 prompts and 80% completion.</h3><p>No lead, trail, level or change verdict is given from fewer than 20 prompts answered on both sides, or when under 80% of planned answers came back. The verdict is "Can't tell yet".</p></div></li>
-      <li class="rv"><div><h3 class="h3">A ranking is decision-grade at 0.80.</h3><p>Ranking reliability is the generalizability coefficient for a brand × prompt design with runs, at the prompts and runs in the data. Below 0.80 we say so, and the planner reports how many prompts would reach it.</p></div></li>
-      <li class="rv"><div><h3 class="h3">The prompt set is reviewed by rule.</h3><p>In this order: <b>Check</b> if under half its answers came back. <b>Drop or rewrite</b> if no tracked brand is ever named. <b>Same as another</b> if its brand pattern correlates at 0.95 or more with a prompt that separates brands better (keep one unless both are buyer questions you report on). <b>Run more often</b> if your brand flips between runs (flip score 0.60 or more, where 0 is always the same and 1 is a coin toss). <b>Keep: strong</b> if it is in the top quarter for separating brands. Otherwise <b>Keep</b>.</p></div></li>
-      <li class="rv"><div><h3 class="h3">A failed answer is excluded, never counted as a zero.</h3><p>A timeout, refusal or blank is not "not mentioned". It is left out of every rate. If an export cannot tell a failed answer from one that named no brand, we stop and ask.</p></div></li>
-      <li class="rv"><div><h3 class="h3">Engines are never blended.</h3><p>Every share, comparison, change and ranking is computed per engine. We never average ChatGPT, Gemini and Perplexity into one score.</p></div></li>
-      <li class="rv"><div><h3 class="h3">API figures are labelled "API surface".</h3><p>In the Program and in Direct Audits we collect answers through official APIs only and label every figure "API surface". In Direct Audits a person also checks a hand-collected sample of prompts in the consumer apps (10 prompts). We do not scrape consumer apps.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="limits">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2">What we refuse to claim.</h2>
-      <p class="lede">A method is also defined by what it will not say. Every report ends with its method and limits.</p>
-    </div>
-    <div class="limits">
-      <div class="rv"><p class="label acc">L1</p><h3 class="h3">We measure the data you give us.</h3><p>A reliable number about the wrong prompts is still about the wrong prompts. We review the panel by rule, but you know your buyers' questions better than any rule does.</p></div>
-      <div class="rv"><p class="label acc">L2</p><h3 class="h3">API answers can differ from the apps.</h3><p>What an engine says through its API is not always what a person sees in the app. We label API figures and check a sample by hand; we never present one as the other.</p></div>
-      <div class="rv"><p class="label acc">L3</p><h3 class="h3">No revenue attribution.</h3><p>We never claim that visibility in AI answers caused traffic, leads or revenue. Our verdicts are about the measurement, not its business effect.</p></div>
-      <div class="rv"><p class="label acc">L4</p><h3 class="h3">No ranking guarantees.</h3><p>We do not promise to raise a brand's visibility. We brief fixes and test them against control prompts; the verdict can be a real fall or "Can't tell yet", and we report it as plainly as a rise.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight" id="reading">
-  <div class="wrap reading reading-wrap">
-    <div class="sec-head">
-      <h2 class="h2">Where the method comes from.</h2>
-      <p class="lede">None of the statistics are new. What is new is applying them, by written rule, to AI-visibility data. Our paper describing that application is under peer review.</p>
-    </div>
-    <ol class="refs">
-      <li class="rv"><span>Cronbach, L. J., Gleser, G. C., Nanda, H., &amp; Rajaratnam, N. (1972). <i>The Dependability of Behavioral Measurements: Theory of Generalizability for Scores and Profiles.</i> New York: Wiley.</span></li>
-      <li class="rv"><span>Brennan, R. L. (2001). <i>Generalizability Theory.</i> New York: Springer.</span></li>
-      <li class="rv"><span>Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <i>Journal of the American Statistical Association</i>, 22(158), 209–212.</span></li>
-    </ol>
-    <div class="actions">
-      <a class="btn btn-acc" href="/check/">Run the free Reliability Check</a>
-      <a class="btn btn-line" href="/sample-report/">See the sample report</a>
-    </div>
-  </div>
-</section>
+<section class="ph"><div class="wrap"><h1>How we decide what’s real</h1><p class="lede">Six rules, fixed before we see your data. Two people who apply them to the same answers get the same report.</p></div></section>
+<section class="wrap"><ol class="rules" style="margin-top:0">
+<li><h3>The question is the unit, not the answer</h3><div><p>Ask one question five times and you have five answers but one piece of evidence, because they move together. We average each question’s answers first, then average the questions.</p><p>Counting every answer separately makes a number look far more exact than it is.</p></div></li>
+<li><h3>Every share has a range</h3><div><p>A 95% range (Wilson, widened for how much questions differ). Within 5 points either side, quote the number. Within 10, quote the range. Wider than that, or under 20 questions, don’t quote it yet.</p></div></li>
+<li><h3>Rivals are compared on the same questions</h3><div><p>For each question we take your rate minus theirs. You lead only if the whole range of that difference sits above zero. If the range fits inside 10 points either way, you’re level.</p></div></li>
+<li><h3>A fix is judged against what it didn’t touch</h3><div><p>We take the change on the questions you targeted, subtract the change on the ones you left alone, and give that difference a range (Welch, by question). It’s a real rise only if the whole range is above zero.</p><p>It needs at least five questions on each side, 80% of planned answers back, and results counted from seven days after the change went live. In simulation, three targeted questions gave a wrong “real” verdict 7 to 8% of the time; five brought that to about 5%.</p></div></li>
+<li><h3>A failed answer is missing, never a “no”</h3><div><p>If an engine returns nothing, that answer is left out of the sum and out of the total. Counting it as “not named” would push every share down for no reason.</p></div></li>
+<li><h3>Engines are never averaged together</h3><div><p>ChatGPT, Claude and Perplexity search the web before answering. Gemini, as we call it, answers from memory. One blended score would hide the difference that matters.</p></div></li>
+</ol></section>
+<section class="sec desk"><div class="wrap split"><div><h2>What we don’t know</h2><p class="sub">We call each company’s official API. The app on your phone can answer differently: other model versions, your location, your history. We label our figures as API results and don’t claim they show what every person sees.</p></div><div><p class="sub" style="margin-top:0">The fix test assumes your targeted questions would have moved like the others if you’d done nothing. If your change also lifted the others, we’ll understate your win. We’d rather miss one than invent one.</p><p class="sub">We don’t claim that being named more brings more revenue. We haven’t measured that.</p></div></div></section>
+<section class="sec"><div class="wrap split"><div><h2>Who else does this</h2></div><div><p class="sub" style="margin-top:0">Comparing with untouched questions isn’t our invention. <a href="https://www.get3rd.com/blog/prove-geo-change-moved-ai-visibility" rel="noopener">3RD</a> does it and counts a lift above five points. <a href="https://siftly.ai/features/experimentation" rel="noopener">Siftly</a> splits topics into test and control and lets you call the winner. <a href="https://www.searchpilot.com/ai" rel="noopener">SearchPilot</a> tests groups of pages by traffic. As of 23 December 2026, the 3RD and Siftly pages linked here don’t describe a range on that difference. The range is the part we care about most: <a href="/#prove">see why</a>.</p><p class="sub">Our method paper is under peer review. The browser app and our Python engine are tested against each other and agree on every figure in both sample projects.</p></div></div></section>
 
 </main>
 <footer class="foot">
-  <div class="wrap">
-    <div class="ft-lead">
-      <div class="ft-id">
-        <a class="brand" href="/" aria-label="PulseAI home"><svg class="mk" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10h6l3-7 4 13 3-8 2 2h10"/><circle cx="27" cy="10" r="2.4"/></svg>PulseAI</a>
-        <p class="ft-say">We don’t write your content or sell ads, so our proof stays honest.</p>
-      </div>
-      <div class="ft-reach">
-        <a class="ft-mail" href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a>
-        <ul class="ft-acct"><li><a href="/contact/">Contact</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Sign up</a></li></ul>
-      </div>
-    </div>
-    <div class="ft-cols">
-      <nav aria-labelledby="ft-h-product"><h2 class="ft-h" id="ft-h-product">Product</h2><ul>
-        <li><a href="/program/">The Program</a></li><li><a href="/audit/">Export Audit</a></li><li><a href="/check/">Free check</a></li><li><a href="/sample-report/">Sample report</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/docs/">Docs and help</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-who"><h2 class="ft-h" id="ft-h-who">Who it’s for</h2><ul>
-        <li><a href="/agencies/">Agencies</a></li><li><a href="/brands/">In-house teams</a></li><li><a href="/agencies/#pilot">Book a pilot</a></li><li><a href="/compare/">PulseAI vs a tracker</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-co"><h2 class="ft-h" id="ft-h-co">Company</h2><ul>
-        <li><a href="/method/">The method</a></li><li><a href="/security/">Data handling</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/status/">Status</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-      <nav aria-labelledby="ft-h-legal"><h2 class="ft-h" id="ft-h-legal">Legal</h2><ul>
-        <li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
-    </div>
-    <div class="ft-base">
-      <p>© 2026 PulseAI, Nashik, Maharashtra, India</p>
-      <ul class="ft-rules" aria-label="How we measure"><li>Official APIs only</li><li>Figures labelled API surface</li><li>Method under peer review</li></ul>
-    </div>
+  <div class="wrap foot-in">
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="ft-mark" aria-hidden="true"><span>PulseAI</span></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
 </footer>
 </body>
 </html>
