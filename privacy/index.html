@@ -24,15 +24,17 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/site.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/legal.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/site.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/legal.css?v=my1x3xm9">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
-<script type="module" src="/assets/js/trust.js?v=my0b8ou4"></script>
+<script src="/pulse-config.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/trust.js?v=my1x3xm9"></script>
 </head>
 <body class="">
+<body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
@@ -40,12 +42,11 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
-        <a href="/method/" data-nav="/method/">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/docs/" data-nav="/docs/">Help</a>
       </nav>
-      <a class="btn sm" href="/app/">Open the app</a>
+      <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
   </div>
 </header>
@@ -57,7 +58,7 @@
     <h1 class="h1">Privacy notice</h1>
     <p class="lede">We collect what you send us and what an account needs. Nothing else. No analytics, no advertising, no tracking cookies.</p>
     <dl class="tp-meta">
-      <div><dt>Last updated</dt><dd><time datetime="2026-12-23">23 December 2026</time></dd></div>
+      <div><dt>Last updated</dt><dd><time datetime="2026-12-24">24 December 2026</time></dd></div>
       <div><dt>Who is responsible</dt><dd>PulseAI, Nashik, Maharashtra, India</dd></div>
       <div><dt>Questions and requests</dt><dd><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></dd></div>
     </dl>
@@ -84,7 +85,8 @@
       <ul class="tp-short">
         <li><b>Forms</b>Your name, email, company and message, so we can reply.</li>
         <li><b>Accounts</b>Your email, a hashed password and your profile, so you can sign in and see your reports.</li>
-        <li><b>The app</b>Runs in your browser. Your keys, questions, answers and files are never sent to us.</li>
+        <li><b>Your check</b>Your website, what you sell, rivals and questions, so we can run it and send you the answers.</li>
+        <li><b>Your own AI key</b>Stays in your browser. It is never sent to us.</li>
         <li><b>Audit exports</b>Used only to make your report, and deleted after the feedback call.</li>
         <li><b>No tracking</b>No analytics, no advertising, no tracking cookies.</li>
         <li><b>Deletion</b>Email us or use “Delete my account”. Done within 30 days.</li>
@@ -100,44 +102,45 @@
           <caption>Everything we collect, in one table</caption>
           <thead><tr><th scope="col">What</th><th scope="col">When</th><th scope="col">Why</th><th scope="col">Where it lives</th><th scope="col">Who sees it</th></tr></thead>
           <tbody>
-            <tr><td>Name, work email, company, your message, the request type, small extra details you choose to add (for example which tracker you use), and the page you sent it from</td><td>You send a pilot, audit or contact form</td><td>To reply and to run the audit you asked for</td><td>Emailed to us through Web3Forms, and saved in our Supabase database</td><td>The founder only. Visitors’ browsers cannot read the stored rows</td></tr>
+            <tr><td>Name, work email, company, your message, the request type, small extra details you choose to add (for example which tracker you use), and the page you sent it from</td><td>You send a contact, demo, audit or free-check form</td><td>To reply and to do what you asked for</td><td>Emailed to us through a form service (FormSubmit or Web3Forms), and saved in our Supabase database when accounts are on</td><td>The founder only. Visitors’ browsers cannot read the stored rows</td></tr>
             <tr><td>Email, password (stored only as a one-way hash by Supabase), full name, company, and optionally your role and agency name</td><td>You create an account</td><td>Signing in, and showing you your reports</td><td>Supabase</td><td>You, and the founder as administrator</td></tr>
             <tr><td>Your Google account email and name</td><td>You choose “Continue with Google”</td><td>Signing in only</td><td>Supabase. We never see your Google password</td><td>You, and the founder as administrator</td></tr>
-            <tr><td>Report files and the brand names you give us</td><td>Only for accounts that have published reports</td><td>Delivering your reports</td><td>Supabase private storage and tables</td><td>Members of your workspace, and the founder</td></tr>
-            <tr><td>The tracker export you send for an Export Audit</td><td>You reply to our email with the file</td><td>Making your decision report, nothing else</td><td>The founder’s mailbox and working copy</td><td>The founder. Deleted after the feedback call</td></tr>
+            <tr><td>Brand, website, rivals, questions, the AI answers we collect for you, and the fixes you log</td><td>You ask for a check, with or without an account</td><td>Running the check and showing you the result</td><td>Supabase, once you have an account. Before that, in your browser and in the request you send us</td><td>Members of your workspace, and the founder</td></tr>
+            <tr><td>A tracker export, if you choose to send one</td><td>You reply to our email with the file</td><td>Checking its numbers for you, nothing else</td><td>The founder’s mailbox and working copy</td><td>The founder. Deleted after the feedback call</td></tr>
             <tr><td>A login session token</td><td>While you are signed in</td><td>Keeping you signed in</td><td>Your browser’s local storage (see below)</td><td>You</td></tr>
           </tbody>
         </table>
       </div>
       <p>We rely on your consent when you send a form or open an account, and on the need to deliver a service you asked for. You can withdraw consent at any time by writing to us; we then stop using the data and delete it, unless we must keep a record by law (for example an invoice).</p>
       <p>Tracker exports and brand configurations are about brands, prompts and AI answers. Please don’t include other people’s personal data in them. If a file does contain some, we use it only to make your report and delete it with the file.</p>
-      <p>For Direct Audits and the Program, we send prompts about your category (for example “best CRM for a 10-person sales team”) to AI providers through their official APIs. Those prompts name brands and products, not people.</p>
+      <p>To run a check, we send questions about your field (for example “best CRM for a 10-person sales team”) to AI providers through their official APIs. Those questions name businesses and products, not people. If you give us your website, our server may read its home page to suggest questions.</p>
 
       <h2 id="not">What we don’t collect</h2>
       <ul>
         <li>No analytics, no page-view counters, no heatmaps, no session recording.</li>
         <li>No advertising or tracking cookies. This site sets no cookies at all; the <a href="/cookies/">cookie note</a> lists exactly what is stored in your browser and when.</li>
-        <li>No third-party scripts on page load. Fonts and code are served from our own domain. Web3Forms and Supabase are contacted only when you send a form or use an account.</li>
+        <li>No third-party scripts on page load. Fonts and code are served from our own domain. The form service and Supabase are contacted only when you send a form or use an account.</li>
         <li>No payment data. There are no online payments; audits are prepaid by invoice.</li>
-        <li>Nothing from the app. Projects, answers and tracker files stay in your browser, and your AI keys go only to the AI company (or OpenRouter) you connect.</li>
+        <li>Your own AI keys, and tracker files you open in the app. Both stay in your browser. A key goes only to the AI company (or OpenRouter) you connect.</li>
       </ul>
 
       <h2 id="processors">Who processes it for us</h2>
       <p>We use a small number of services to run the site. Each handles data only to provide its service to us.</p>
       <ul>
-        <li><strong>Web3Forms</strong> delivers form messages to our inbox. It is US-based, and its own privacy policy applies to the message while it passes through.</li>
+        <li><strong>FormSubmit</strong> or <strong>Web3Forms</strong> delivers form messages to our inbox. The service’s own privacy policy applies to the message while it passes through.</li>
         <li><strong>Supabase</strong> runs our database, file storage and sign-in. Leads, accounts and reports are stored there. The storage region is fixed when the project is created; we will name it here before accounts open to clients.</li>
         <li><strong>Google</strong> confirms your identity, only if you choose “Continue with Google”.</li>
         <li><strong>GitHub Pages</strong> hosts this website. Like any web host, it receives the technical details of each request (such as your IP address) to serve the page and keep the service secure, under GitHub’s own privacy statement.</li>
-        <li><strong>AI providers</strong> (OpenAI, Anthropic, Perplexity and Google) receive the category prompts described above, through their official APIs, for Direct Audits and the Program. When you collect answers in the app with your own key, your browser contacts them directly under your own account with them, not ours.</li>
-        <li><strong>OpenRouter</strong> passes your questions to the AI companies, only if you choose “Connect OpenRouter” in the app. Its own terms and privacy policy apply, under your account.</li>
+        <li><strong>AI providers</strong> (OpenAI, Anthropic, Perplexity and Google) receive your questions, through their official APIs, when we run a check or a managed plan. Your name and email are not sent to them. When you collect answers in the app with your own key, your browser contacts them directly under your own account with them, not ours.</li>
+        <li><strong>OpenRouter</strong> may pass your questions to the AI companies for checks we run, and for checks you run if you choose “Connect OpenRouter”. In that second case its terms apply under your account.</li>
       </ul>
       <p>Some of these services store data outside India. We do not sell personal data or share it with anyone else, except where the law requires it.</p>
 
       <h2 id="browser">What is stored in your browser</h2>
       <p>No cookies. These items of browser storage are used, and only in the situations below:</p>
       <ul>
-        <li><strong>Your app projects</strong> (brands, questions, answers), kept until you delete the project or clear site data. We cannot see them and cannot restore them.</li>
+        <li><strong>What you typed when setting up a check</strong>, so you can come back to it, until you finish or clear site data.</li>
+        <li><strong>Projects saved without an account</strong> (brand, questions, answers), kept until you delete them or clear site data. We cannot see or restore those.</li>
         <li><strong>Your AI key</strong>, in this tab only, if you tick “Remember keys” or connect OpenRouter. It goes when you close the tab.</li>
         <li><strong>A login session token</strong>, in local storage, only after you sign in on the account pages. It keeps you signed in and is removed when you sign out. It is not used for tracking.</li>
         <li><strong>The time you last sent a form</strong>, in session storage, after you press send. It stops a form being sent twice within 30 seconds, and your browser deletes it when you close the tab.</li>
@@ -184,12 +187,12 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
-    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, fix what’s missing, and know if the fix worked.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start/">Check my brand</a></li><li><a href="/demo/">Book a demo</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/app/#import">Open a tracker export</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Results come from each AI company’s API, which can differ from its app.</p></div>
 </footer>
 </body>
 </html>

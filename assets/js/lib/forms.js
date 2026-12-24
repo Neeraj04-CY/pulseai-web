@@ -1,18 +1,20 @@
-// Lead capture. Mail really arrives (Web3Forms), the lead is also stored in Supabase if configured,
+// Lead capture. Mail goes out through Web3Forms when its key is set, else through FormSubmit. The lead is also stored in Supabase if configured,
 // and if anything fails the visitor gets a copy-paste / mailto fallback so nobody is ever stuck.
 // Everything is returned as data; the UI decides how to show it.
-import { config, supabaseConfigured, web3formsConfigured } from "./config.js";
+import { config, supabaseConfigured, web3formsConfigured, formsubmitConfigured } from "./config.js";
 
-export const LEAD_TYPES = ["agency_pilot", "brand_audit", "program_pilot", "direct_audit", "decision_grade", "waitlist", "contact"];
+export const LEAD_TYPES = ["agency_pilot", "brand_audit", "program_pilot", "direct_audit", "decision_grade", "waitlist", "contact", "demo", "free_check", "upgrade"];
 const SUBJECTS = {
   agency_pilot: "Free pilot audit (agency)", brand_audit: "Export Audit request", program_pilot: "Program pilot",
   direct_audit: "Direct Audit request", decision_grade: "Decision-grade audit request", waitlist: "Accounts waitlist", contact: "Contact",
+  demo: "Demo request", free_check: "Free check request", upgrade: "Upgrade request",
 };
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-let lastSent = 0;
+const lastSent = {};   // per request type, so a demo request does not block a contact message
+const lastKey = type => "pulse_last_lead_" + type;
 
-export function _resetRateLimit() { lastSent = 0; try { sessionStorage.removeItem("pulse_last_lead"); } catch {} }
+export function _resetRateLimit() { for (const t of LEAD_TYPES) { delete lastSent[t]; try { sessionStorage.removeItem(lastKey(t)); } catch {} } }
 
 export function validateLead(l = {}) {
   const f = {}, s = v => (typeof v === "string" ? v.trim() : "");
@@ -47,9 +49,9 @@ export function buildFallback(lead) {
     mailto: `mailto:${config.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll("\n", "\r\n"))}` };
 }
 
-function readLast() {
-  let t = lastSent;
-  try { t = Math.max(t, +sessionStorage.getItem("pulse_last_lead") || 0); } catch {}
+function readLast(type) {
+  let t = lastSent[type] || 0;
+  try { t = Math.max(t, +sessionStorage.getItem(lastKey(type)) || 0); } catch {}
   return t;
 }
 
@@ -63,12 +65,23 @@ async function sendWeb3Forms(lead, text) {
   return res.ok && j && j.success === true;
 }
 
+// No account or key needed. The very first message sends you an "Activate Form" email instead; until you click it FormSubmit answers
+// success "false", which counts as not delivered, so the visitor gets the copy/email fallback.
+async function sendFormSubmit(lead, text) {
+  const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(config.formsubmitTo).replace("%40", "@"), {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _subject: `PulseAI: ${SUBJECTS[lead.type]}`, _template: "table", _captcha: "false", name: lead.name, email: lead.email, company: lead.company, message: text }),
+  });
+  let j = null; try { j = await res.json(); } catch {}
+  return res.ok && !!j && String(j.success) === "true";
+}
+
 async function storeLead(lead) {
   if (!supabaseConfigured()) return false;
   try {
     const res = await fetch(`${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/leads`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey, Authorization: `Bearer ${config.supabaseAnonKey}`, Prefer: "return=minimal" },
+      headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey, ...(config.supabaseAnonKey.startsWith("sb_") ? {} : { Authorization: `Bearer ${config.supabaseAnonKey}` }), Prefer: "return=minimal" },
       body: JSON.stringify({ type: lead.type, name: lead.name, email: lead.email, company: lead.company || null,
         message: lead.message || null, payload: lead.payload || {}, source_page: (typeof location !== "undefined" ? location.pathname : null) }),
     });
@@ -77,7 +90,7 @@ async function storeLead(lead) {
 }
 
 // submitLead({type,name,email,company,message,payload,honeypot})
-// Returns { ok:true, delivered:"web3forms", stored:boolean }
+// Returns { ok:true, delivered:"web3forms"|"formsubmit"|"stored", stored:boolean }   "stored" = the email failed, but it is in Supabase, Table Editor, leads
 //      or { ok:false, error:"validation", fields:{...} }
 //      or { ok:false, error:"rate_limited", retryInSeconds }
 //      or { ok:false, error:"not_configured"|"send_failed", message, fallback:{email,subject,copyText,mailto} }
@@ -88,24 +101,20 @@ export async function submitLead(input = {}) {
     company: (input.company || "").trim(), message: (input.message || "").trim(), payload: input.payload || {} };
   const fields = validateLead(lead);
   if (Object.keys(fields).length) return { ok: false, error: "validation", fields };
-  const wait = readLast() + config.rateLimitMs - Date.now();
+  const wait = readLast(lead.type) + config.rateLimitMs - Date.now();
   if (wait > 0) return { ok: false, error: "rate_limited", retryInSeconds: Math.ceil(wait / 1000) };
 
   const fallback = buildFallback(lead);
-  const stamp = () => { lastSent = Date.now(); try { sessionStorage.setItem("pulse_last_lead", String(lastSent)); } catch {} };
-  if (!web3formsConfigured()) {
-    const stored = await storeLead(lead);
-    if (stored) stamp();
-    return { ok: false, error: "not_configured", stored, fallback,
-      message: "Online sending is not switched on yet. Copy the message below and email it to " + config.contactEmail + "." };
-  }
-  stamp();
-  let delivered = false;
-  try { delivered = await sendWeb3Forms(lead, fallback.copyText); } catch { delivered = false; }
+  const via = web3formsConfigured() ? "web3forms" : formsubmitConfigured() ? "formsubmit" : null;
+  let sent = false;
+  if (via) try { sent = await (via === "web3forms" ? sendWeb3Forms : sendFormSubmit)(lead, fallback.copyText); } catch { sent = false; }
   const stored = await storeLead(lead);
-  if (delivered) return { ok: true, delivered: "web3forms", stored };
-  return { ok: false, error: "send_failed", stored, fallback,
-    message: "We could not send that just now. Copy the message below and email it to " + config.contactEmail + "." };
+  if (sent || stored) {   // the pause starts only once we really have the message, so after a failure the next press tries again
+    lastSent[lead.type] = Date.now(); try { sessionStorage.setItem(lastKey(lead.type), String(lastSent[lead.type])); } catch {}
+    return { ok: true, delivered: sent ? via : "stored", stored };
+  }
+  return { ok: false, error: via ? "send_failed" : "not_configured", stored, fallback,
+    message: (via ? "We could not send that just now." : "Online sending is not switched on yet.") + " Copy the message below and email it to " + config.contactEmail + "." };
 }
 
 // Optional helper: wire a <form data-lead-form="agency_pilot"> with inputs named name, email, company, message

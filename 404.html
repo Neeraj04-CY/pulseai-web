@@ -24,15 +24,17 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/kit.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/page.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/kit.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/page.css?v=my1x3xm9">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
+<script src="/pulse-config.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
 
 </head>
 <body class="">
+<body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
@@ -40,12 +42,11 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
-        <a href="/method/" data-nav="/method/">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/docs/" data-nav="/docs/">Help</a>
       </nav>
-      <a class="btn sm" href="/app/">Open the app</a>
+      <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
   </div>
 </header>
@@ -55,12 +56,12 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
-    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, fix what’s missing, and know if the fix worked.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start/">Check my brand</a></li><li><a href="/demo/">Book a demo</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/app/#import">Open a tracker export</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Results come from each AI company’s API, which can differ from its app.</p></div>
 </footer>
 </body>
 </html>

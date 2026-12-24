@@ -24,15 +24,17 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/site.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/legal.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/site.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/legal.css?v=my1x3xm9">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
-<script type="module" src="/assets/js/trust.js?v=my0b8ou4"></script>
+<script src="/pulse-config.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/trust.js?v=my1x3xm9"></script>
 </head>
 <body class="">
+<body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
@@ -40,12 +42,11 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
-        <a href="/method/" data-nav="/method/">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/docs/" data-nav="/docs/">Help</a>
       </nav>
-      <a class="btn sm" href="/app/">Open the app</a>
+      <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
   </div>
 </header>
@@ -57,7 +58,7 @@
     <h1 class="h1">No cookies. Here’s the full list anyway.</h1>
     <p class="lede">This site sets no cookies, so there is no cookie banner. A few items of browser storage are used, only for things you do. All are listed below.</p>
     <dl class="tp-meta">
-      <div><dt>Last updated</dt><dd><time datetime="2026-12-23">23 December 2026</time></dd></div>
+      <div><dt>Last updated</dt><dd><time datetime="2026-12-24">24 December 2026</time></dd></div>
       <div><dt>Checked on</dt><dd>Every page of the live build, after load and after a form send</dd></div>
     </dl>
   </div>
@@ -82,7 +83,9 @@
             <tr><td><code>pulse_last_lead</code></td><td>Session storage</td><td>You press send on a form</td><td>Stops the same form being sent twice within 30 seconds</td><td>When you close the tab</td></tr>
             <tr><td><code>sb-…-auth-token</code></td><td>Local storage</td><td>You sign in on the account pages</td><td>Keeps you signed in (Supabase session)</td><td>When you sign out</td></tr>
             <tr><td><code>pulseai</code> database</td><td>IndexedDB</td><td>You create or import a project in the app</td><td>Holds your brands, questions and answers on your device</td><td>When you delete the project or clear site data</td></tr>
-            <tr><td><code>pulse_open</code>, <code>pulse_own</code></td><td>Local storage</td><td>You open the app</td><td>Reopens the same project and brand next time</td><td>When you clear site data</td></tr>
+            <tr><td><code>pulse_draft</code></td><td>Local storage</td><td>You type into “Check my brand”</td><td>Keeps your answers if you leave and come back</td><td>When you finish, or clear site data</td></tr>
+            <tr><td><code>pulse_open</code></td><td>Local storage</td><td>You open the app</td><td>Reopens the same project next time</td><td>When you clear site data</td></tr>
+            <tr><td><code>pulse_next</code></td><td>Session storage</td><td>You continue with Google</td><td>Brings you back to the right page</td><td>When you close the tab</td></tr>
             <tr><td><code>pulse_key_…</code></td><td>Session storage</td><td>You tick “Remember keys” or connect OpenRouter</td><td>Keeps your AI key for this tab only</td><td>When you close the tab</td></tr>
             <tr><td><code>pulse_pkce</code></td><td>Session storage</td><td>You press “Connect OpenRouter”</td><td>Checks that the sign-in that comes back is yours</td><td>As soon as you return</td></tr>
           </tbody>
@@ -101,7 +104,7 @@
       <h2 id="third">Third parties</h2>
       <p>Pages load only from pulseai.page: fonts, styles and scripts are served from our own domain. Outside services are contacted only when you act. In the app, that means the AI company or OpenRouter you connect. Elsewhere on the site:</p>
       <ul>
-        <li><strong>Web3Forms</strong>, when you send a form, to deliver it to our inbox.</li>
+        <li><strong>FormSubmit</strong> or <strong>Web3Forms</strong>, when you send a form, to deliver it to our inbox.</li>
         <li><strong>Supabase</strong>, when you send a form (to save the request) or use an account (to sign you in).</li>
       </ul>
       <p>“Continue with Google” takes you to Google’s own sign-in page, where Google’s cookie policy applies.</p>
@@ -117,12 +120,12 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
-    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, fix what’s missing, and know if the fix worked.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start/">Check my brand</a></li><li><a href="/demo/">Book a demo</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/app/#import">Open a tracker export</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Results come from each AI company’s API, which can differ from its app.</p></div>
 </footer>
 </body>
 </html>

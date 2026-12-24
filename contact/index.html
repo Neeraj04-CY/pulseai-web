@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact · PulseAI</title>
-<meta name="description" content="Ask about a pilot, an Export Audit or our method. A person replies within 2 working days, India time.">
+<meta name="description" content="Ask about a check, the managed plan or how we measure. A person replies within 2 working days, India time.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://pulseai.page/contact/">
 <meta property="og:site_name" content="PulseAI">
 <meta property="og:title" content="Contact · PulseAI">
-<meta property="og:description" content="Ask about a pilot, an Export Audit or our method. A person replies within 2 working days, India time.">
+<meta property="og:description" content="Ask about a check, the managed plan or how we measure. A person replies within 2 working days, India time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/contact/">
 <meta property="og:image" content="https://pulseai.page/assets/img/og/default.png">
@@ -19,20 +19,22 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact · PulseAI">
-<meta name="twitter:description" content="Ask about a pilot, an Export Audit or our method. A person replies within 2 working days, India time.">
+<meta name="twitter:description" content="Ask about a check, the managed plan or how we measure. A person replies within 2 working days, India time.">
 <meta name="twitter:image" content="https://pulseai.page/assets/img/og/default.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/site.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my0b8ou4">
-<link rel="stylesheet" href="/assets/css/contact.css?v=my0b8ou4">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/site.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/contact.css?v=my1x3xm9">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script type="module" src="/assets/js/chrome.js?v=my0b8ou4"></script>
-<script type="module" src="/assets/js/contact.js?v=my0b8ou4"></script>
+<script src="/pulse-config.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
+<script type="module" src="/assets/js/contact.js?v=my1x3xm9"></script>
 </head>
 <body class="">
+<body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
   <div class="wrap nav-bar">
@@ -40,12 +42,11 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
     <div class="nav-panel" id="nav-panel" data-nav-panel>
       <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
-        <a href="/method/" data-nav="/method/">Method</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a href="/docs/" data-nav="/docs/">Help</a>
       </nav>
-      <a class="btn sm" href="/app/">Open the app</a>
+      <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
   </div>
 </header>
@@ -60,13 +61,14 @@
         <div><dt>Email</dt><dd><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></dd></div>
         <div><dt>Reply time</dt><dd>Within 2 working days, India time (IST, UTC+5:30)</dd></div>
         <div><dt>Based in</dt><dd>Nashik, Maharashtra, India</dd></div>
-        <div><dt>Phone</dt><dd>No phone line. Email or this form only, so every answer is in writing.</dd></div>
+        <div><dt>Phone</dt><dd>No phone line. Email, this form or a booked call.</dd></div>
       </dl>
       <div class="ct-routes">
         <h2 class="ct-sub">Quicker routes</h2>
         <ul>
-          <li><a href="/agencies/#pilot">Book a free pilot audit</a><span>Agencies: your first Export Audit is free.</span></li>
-          <li><a href="/app/">Open the app</a><span>Free, in your browser. No account.</span></li>
+          <li><a href="/agencies/#pilot">Get a free agency audit</a><span>Agencies: your first client brand is free.</span></li>
+          <li><a href="/demo/">Book a demo</a><span>Thirty minutes on your own brand.</span></li>
+          <li><a href="/start/">Check your brand</a><span>Free. Five questions on ChatGPT and Claude.</span></li>
           <li><a href="/docs/">Docs and help</a><span>Exports, verdicts, the weekly rhythm.</span></li>
         </ul>
       </div>
@@ -77,8 +79,8 @@
       <div class="field">
         <label for="ct-topic">What is it about?</label>
         <select id="ct-topic" name="topic" data-payload="Topic">
-          <option value="Pilot">A free pilot audit</option>
-          <option value="Export Audit">An Export Audit</option>
+          <option value="Pilot">A free agency audit</option>
+          <option value="Tracker export">A tracker export</option>
           <option value="Question" selected>A question</option>
           <option value="Security">Security or data</option>
         </select>
@@ -113,12 +115,12 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>We don’t write your content or sell ads, so we have no reason to flatter the result.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/app/">Open the app</a></li><li><a href="/app/#import">Check a tracker export</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/docs/">Help</a></li></ul></nav>
-    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">Method</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/login/">Client sign-in</a></li></ul></nav>
+    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, fix what’s missing, and know if the fix worked.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start/">Check my brand</a></li><li><a href="/demo/">Book a demo</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/app/#import">Open a tracker export</a></li></ul></nav>
+    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
     <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
   </div>
-  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Built on each company’s official API. Method under peer review.</p></div>
+  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Results come from each AI company’s API, which can differ from its app.</p></div>
 </footer>
 </body>
 </html>
