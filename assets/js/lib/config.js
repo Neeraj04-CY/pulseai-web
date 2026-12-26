@@ -13,7 +13,7 @@ export const config = {
   supabaseUrl: "",
   supabaseAnonKey: "",           // the "publishable" key (sb_publishable_...) or the older "anon" key
   contactEmail: CONTACT_EMAIL,
-  emailSignup: false,            // true only after custom SMTP is set in Supabase: its built-in email reaches your own team only
+  emailSignup: false,            // email and password sign-up through our own server function (cloud.signUp), no confirmation email
   calLink: "",                   // public booking link
   payLinks: { managed: "" },     // public payment page for the managed plan
   rateLimitMs: 30000,

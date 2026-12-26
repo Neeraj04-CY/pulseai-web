@@ -1,0 +1,29 @@
+# Checks pulseai.page and its server once a day. GitHub emails you when it fails.
+# It also keeps the free Supabase project awake (free projects pause after a week without use).
+name: Daily health check
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pages open
+        run: |
+          for p in / /start/ /demo/ /pricing/ /agencies/ /login/ /app/ /pulse-config.js; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "https://pulseai.page$p")
+            echo "$code $p"; [ "$code" = 200 ] || exit 1
+          done
+      - name: Site check works
+        run: |
+          curl -sS https://pulseai.page/pulse-config.js -o cfg.js
+          url=$(sed -nE 's/^[[:space:]]*supabaseUrl:[[:space:]]*"([^"]*)".*/\1/p' cfg.js)
+          key=$(sed -nE 's/^[[:space:]]*supabaseKey:[[:space:]]*"([^"]*)".*/\1/p' cfg.js)
+          [ -n "$url" ] || { echo "pulse-config.js has no server address"; exit 1; }
+          curl -sS --retry 3 --max-time 60 -X POST "$url/functions/v1/api/sitecheck" -H "apikey: $key" -H "content-type: application/json" -d '{"site":"pulseai.page"}' -o out.json
+          head -c 400 out.json; echo
+          jq -e '.data.total > 0' out.json

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PulseAI: when buyers ask AI, does it name you?</title>
-<meta name="description" content="Enter your website. PulseAI asks ChatGPT, Claude, Perplexity and Gemini what your buyers ask, shows who gets named, what to fix, and whether the fix worked.">
+<meta name="description" content="Type your website and see if AI can read it. Then find out who AI names when your buyers ask, what to fix, and whether the fix worked.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e3e9e6">
 <link rel="canonical" href="https://pulseai.page/">
 <meta property="og:site_name" content="PulseAI">
 <meta property="og:title" content="PulseAI: when buyers ask AI, does it name you?">
-<meta property="og:description" content="Enter your website. PulseAI asks ChatGPT, Claude, Perplexity and Gemini what your buyers ask, shows who gets named, what to fix, and whether the fix worked.">
+<meta property="og:description" content="Type your website and see if AI can read it. Then find out who AI names when your buyers ask, what to fix, and whether the fix worked.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/">
 <meta property="og:image" content="https://pulseai.page/assets/img/og/home.png">
@@ -19,19 +19,19 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PulseAI: when buyers ask AI, does it name you?">
-<meta name="twitter:description" content="Enter your website. PulseAI asks ChatGPT, Claude, Perplexity and Gemini what your buyers ask, shows who gets named, what to fix, and whether the fix worked.">
+<meta name="twitter:description" content="Type your website and see if AI can read it. Then find out who AI names when your buyers ask, what to fix, and whether the fix worked.">
 <meta name="twitter:image" content="https://pulseai.page/assets/img/og/home.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/kit.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/home.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/kit.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/home.css?v=my3xvvg8">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script src="/pulse-config.js?v=my1x3xm9"></script>
-<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
-<script type="module" src="/assets/js/home.js?v=my1x3xm9"></script>
+<script src="/pulse-config.js?v=my3xvvg8"></script>
+<script type="module" src="/assets/js/chrome.js?v=my3xvvg8"></script>
+<script type="module" src="/assets/js/home.js?v=my3xvvg8"></script>
 </head>
 <body class="">
 <body class="{{bodyClass}}">
@@ -45,61 +45,70 @@
         <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+        <a class="nav-m" href="/demo/">Book a demo</a>
+        <a class="nav-m" href="/contact/">Contact</a>
       </nav>
       <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
   </div>
 </header>
 <main id="main">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pulseai.page/#org","name":"PulseAI","url":"https://pulseai.page/","logo":"https://pulseai.page/assets/favicon.svg","email":"neeraj@pulseai.page","founder":{"@type":"Person","name":"Neeraj Patil"},"address":{"@type":"PostalAddress","addressLocality":"Nashik","addressRegion":"Maharashtra","addressCountry":"IN"}},{"@type":"WebSite","url":"https://pulseai.page/","name":"PulseAI","publisher":{"@id":"https://pulseai.page/#org"}},{"@type":"SoftwareApplication","name":"PulseAI","url":"https://pulseai.page/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Shows whether AI assistants name a business when buyers ask, who they name instead, what to publish, and whether the fix worked.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Managed","price":"249","priceCurrency":"USD"}]}]}</script>
 <section class="story" id="story">
   <div class="wrap story-g">
-    <div class="story-t">
-      <div class="panel hero" data-station="0">
+    <div class="panel hero" data-station="0">
+      <div class="hero-t">
         <h1>When buyers ask AI, does it name you?</h1>
-        <p class="lede">Enter your website. We ask ChatGPT and Claude what your buyers ask, and show you who they name.</p>
-        <form class="site" action="/start/" method="get" data-site-form>
+        <p class="lede">It can only name a business it can read. Type your website and we’ll look at it the way an AI crawler does.</p>
+        <form class="site" action="/start/" method="get" data-check-form novalidate>
           <label class="sr" for="site">Your website</label>
-          <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" required>
-          <button class="btn" type="submit">Check my brand</button>
+          <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site-err" required>
+          <button class="btn" type="submit">Check my site</button>
         </form>
-        <p class="fine"><span data-when>Free, no card. Answers by email within two working days.</span> <a href="/demo/">Book a demo</a></p>
+        <p class="err" id="site-err" role="alert"></p>
+        <p class="fine">Free, no sign-up.</p>
       </div>
-      <div class="panel" id="how" data-station="1"><h2>We ask what your buyers ask</h2><p>Your questions go to each AI engine several times, because the same question often gets a different answer.</p></div>
-      <div class="panel" data-station="2"><h2>You see who gets named</h2><p>Every answer is sorted: it named you, or it named someone else. You can open and read any of them.</p></div>
-      <div class="panel" data-station="3"><h2>You fix one group of questions</h2><p>You get the page to change, what to put on it and the sites AI is reading. The other questions stay as they are.</p></div>
-      <div class="panel" data-station="4"><h2>You find out if it worked</h2><p>If the questions you worked on improve and the others don’t, it was you. If everything moved, we can’t credit your fix. If it’s too close to call, we say so.</p></div>
+      <div class="hero-r" id="report"></div>
     </div>
-    <div class="story-m" aria-hidden="true"><div class="mach" id="mach"><img src="/assets/img/machine/overview.webp" alt="" width="1400" height="1140" id="poster"><canvas id="scene"></canvas><div class="mach-l" id="labels"></div></div></div>
-  </div>
-</section>
-
-<section class="sec yours" id="questions">
-  <div class="wrap yours-g">
-    <div>
-      <h2>What would your buyers ask?</h2>
-      <p class="sub">Tell us what you sell and we’ll write the questions. Nothing to sign up for yet.</p>
+    <div class="panel" id="how" data-station="1">
+      <h2>We ask what your buyers ask</h2>
+      <p>The same question often gets a different answer, so each one is asked several times on each AI engine. Say what you sell, then send a question through.</p>
       <form class="yf" id="yf">
-        <div id="yf-t"></div>
-        <label for="y-s"><b>What would a customer search for?</b><input id="y-s" maxlength="60" autocomplete="off"></label>
-        <label for="y-w"><b>Where your customers are</b><input id="y-w" maxlength="60" autocomplete="off"></label>
+        <label for="y-k"><b>Kind of business</b><select id="y-k"></select></label>
+        <label for="y-s"><b>What you sell</b><input id="y-s" maxlength="60" autocomplete="off"></label>
+        <label for="y-w"><b>Where buyers are</b><input id="y-w" maxlength="60" autocomplete="off"></label>
       </form>
+      <ul class="ql" id="ql" aria-label="Questions to send through the machine"></ul>
+      <p class="more"><a class="btn ghost" id="ql-go" href="/start/">Ask AI these for real</a></p>
     </div>
-    <div class="ql"><ol id="ql" aria-live="polite"></ol><a class="btn" id="ql-go" href="/start/">Check my brand with these</a></div>
+    <div class="panel" data-station="2">
+      <h2>You see who gets named</h2>
+      <p>Every answer is sorted: it named you, it named someone else, or it named no one. You can open and read any of them.</p>
+      <p class="more"><a href="/app/?p=example#questions">Read the example answers</a></p>
+    </div>
+    <div class="panel" data-station="3">
+      <h2>You fix one group of questions</h2>
+      <p>You get the page to change, what to put on it and the sites AI is reading. The other questions stay as they are, so there’s something to compare with.</p>
+      <p class="more"><a href="/app/?p=example#gaps">See an example fix pack</a></p>
+    </div>
+    <div class="panel" id="proof" data-station="4">
+      <h2>Was it your fix, or a good month for everyone?</h2>
+      <p>AI answers move on their own. So the questions you worked on are weighed against the ones you left alone. Try each case:</p>
+      <div class="luck sheet">
+        <div class="luck-t" role="tablist" aria-label="What happened after the fix" id="luck-t"></div>
+        <div role="tabpanel" aria-label="Verdict"><svg id="luck-s" viewBox="0 0 470 210" role="img" aria-label="Two lines over eight weeks: the questions you worked on and the ones left alone"></svg>
+        <div id="luck-v" class="luck-v" aria-live="polite"></div></div>
+        <p class="fine">Drawn as an example, not real results.</p>
+      </div>
+    </div>
+    <div class="story-m"><div class="mach" id="mach">
+      <div class="mach-v" id="stage" aria-hidden="true"><img src="/assets/img/machine/overview.webp" alt="" width="1400" height="1140" id="poster"><canvas id="scene"></canvas><div class="mach-l" id="labels"></div></div>
+      <div class="rail" id="rail" role="group" aria-label="Move through the machine"><i class="rail-h" id="rail-h"></i></div>
+    </div></div>
   </div>
 </section>
 
-<section class="sec luck" id="proof">
-  <div class="wrap">
-    <div class="luck-h"><h2>Was it your fix, or a good month for everyone?</h2><p class="sub">AI answers move on their own. So we track the questions you worked on next to the ones you left alone.</p></div>
-    <div class="luck-g">
-      <div class="luck-t" role="tablist" aria-label="Examples" id="luck-t"></div>
-      <figure class="luck-c"><svg id="luck-s" viewBox="0 0 770 300" role="img" aria-labelledby="luck-v"></svg><figcaption>Drawn as an example, not real results.</figcaption></figure>
-      <div class="luck-v" id="luck-v" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec peek">
+<section class="sec peek" data-mat="ask">
   <div class="wrap">
     <div class="peek-h"><h2>What you’ll open each month</h2><p class="sub">Who AI names, how often it’s you, and the one thing to do next. Every figure opens the answers behind it.</p></div>
     <a class="peek-i" href="/app/?p=example" aria-label="Open the example workspace"><picture><source media="(max-width:600px)" srcset="/assets/img/report/app-example-m.webp" width="585" height="1266"><img src="/assets/img/report/app-example.webp" width="1680" height="1008" alt="Example workspace: AI names Rival A in 170 of 328 answers and Your brand in 149, with a bar for each AI engine and a next step" loading="lazy"></picture></a>
@@ -111,8 +120,8 @@
   <div class="wrap">
     <h2>Start free. Pay when you want it run for you.</h2>
     <div class="plans-g">
-      <div class="plan"><h3>Free</h3><p class="plan-p">$0</p><p>See where you stand.</p><ul><li>Your brand and rivals</li><li>5 questions, asked 3 times each on ChatGPT and Claude</li><li>Every answer to read</li><li>Your top 3 gaps and one fix pack</li><li>A fresh check each month</li></ul><a class="btn" href="/start/">Check my brand</a></div>
-      <div class="plan us"><h3>Managed</h3><p class="plan-p">$249 <small>a month. First month $99</small></p><p>We run the whole loop with you.</p><ul><li>40 questions on four AI engines, every week</li><li>Every gap, and two fix packs a month</li><li>A verdict on each fix you ship</li><li>A client-ready report under your name</li><li>A 30-minute call each month</li></ul><a class="btn" href="/demo/?for=managed">Book a call</a><p class="plan-n">We take three managed brands at a time, so each one gets done properly.</p></div>
+      <div class="plan sheet"><h3>Free</h3><p class="plan-p">$0</p><p>See where you stand.</p><ul><li>Your brand and rivals</li><li data-off="5 questions to ask ChatGPT yourself">5 questions, asked 3 times each on <span data-engines>Gemini</span></li><li data-gemini data-off="Paste its answers in and we mark who was named">ChatGPT too, if you paste its answers in</li><li>Every answer to read</li><li>Your top 3 gaps and one fix pack</li><li>A fresh check each month</li></ul><a class="btn" href="/start/">Check my brand</a></div>
+      <div class="plan us"><h3>Managed</h3><p class="plan-p">$249 <small>a month. First month $99</small></p><p>We run the whole loop with you.</p><ul><li>40 questions on ChatGPT, Claude, Perplexity and Gemini, every week</li><li>Every gap, and two fix packs a month</li><li>A verdict on each fix you ship</li><li>A client-ready report under your name</li><li>A 30-minute call each month</li></ul><a class="btn" href="/demo/?for=managed">Book a call</a><p class="plan-n">We take three managed brands at a time, so each one gets done properly.</p></div>
     </div>
     <p class="fine"><a href="/pricing/">Compare the plans in full</a></p>
   </div>
@@ -121,7 +130,8 @@
 <section class="sec faq">
   <div class="wrap faq-g"><h2>Before you try it</h2>
     <div>
-      <details><summary>Will I see what my customers see in ChatGPT?</summary><p>Close, but not identical. We use each company’s API, and the app can answer differently by person and place. We measure every week the same way, so changes can be compared.</p></details>
+      <details><summary>Which AI do you ask?</summary><p>The free check asks <span data-engines>Gemini</span>. <span data-gemini>Google doesn’t let us offer that in the EEA, the UK or Switzerland, so there you paste in ChatGPT’s answers.</span> You can add ChatGPT yourself: we give you the questions, you paste its answers back. The managed plan asks ChatGPT, Claude, Perplexity and Gemini every week.</p></details>
+      <details><summary>Will I see what my customers see?</summary><p>Close, but not identical. We use each company’s API, and its app can answer differently by person and place. We measure the same way every time, so changes can be compared.</p></details>
       <details><summary>My business is small and local. Is this for me?</summary><p>If people ask AI for a recommendation in your field or city, yes. The questions are written around what you sell and where. If AI never names anyone for your kind of business, your free check will show you that too.</p></details>
       <details><summary>How is this different from other trackers?</summary><p>Most show a score. We show the answers behind it, how far off the figure could be, and whether your work made the difference. When the data can’t tell, we say that. <a href="/method/">How we measure</a></p></details>
       <details><summary>Do you write the content for me?</summary><p>No. You get a fix pack: the page outline, what to answer, the markup to paste and the sites to get listed on. You add the facts, because only you know them.</p></details>
@@ -130,7 +140,7 @@
   </div>
 </section>
 
-<section class="sec last"><div class="wrap"><h2>Ask AI about your business</h2><form class="site" action="/start/" method="get" data-site-form><label class="sr" for="site2">Your website</label><input id="site2" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" required><button class="btn" type="submit">Check my brand</button></form></div></section>
+<section class="sec last"><div class="wrap"><h2>Find out who AI names in your field</h2><form class="site" action="/start/" method="get" data-site-form novalidate><label class="sr" for="site2">Your website</label><input id="site2" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site2-err" required><button class="btn" type="submit">Check my brand</button></form><p class="err" id="site2-err" role="alert"></p><p class="fine"><span data-off="Five questions, free.">Five questions on <span data-engines>Gemini</span>, free.</span> Rather talk first? <a href="/demo/">Book a demo</a></p></div></section>
 
 </main>
 <footer class="foot">

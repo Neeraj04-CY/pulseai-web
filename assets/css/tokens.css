@@ -7,6 +7,8 @@
   --ink:#121413; --ink-2:#3b403d; --ink-3:#5b615e; --ink-4:#8b918e; --line:#dfe2e0; --line-2:#b9bfbc; --page:#fff; --desk:#f1f3f2; --night:#101211; --night-2:#1a1d1b; --on-night:#f4f6f5; --on-night-2:#b4bab7;
   --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif; --r:10px; --r-s:6px; --wrap:1240px; --gutter:24px; --ease:cubic-bezier(.2,.75,.1,1);
   --shadow:0 1px 2px rgba(18,20,19,.08),0 16px 40px -20px rgba(18,20,19,.28);
+  /* the workbench mat: one tint per station. ask = nobody named yet, sort = someone else is, fix = getting you named, prove = proven */
+  --mat-ask:#e3e9e6; --mat-sort:#f8dfd8; --mat-fix:#f8f2ba; --mat-prove:#cfeed8;
   /* names older pages still use */
   --paper:var(--page); --paper-2:var(--desk); --panel:#fff; --panel-2:var(--desk); --ink-bg:var(--night); --ink-bg-2:var(--night-2); --placeholder:#6b716e; --on-dark:var(--on-night); --on-dark-2:#d3d8d5; --on-dark-3:var(--on-night-2);
   --accent:var(--you); --accent-text:var(--ink); --accent-hover:#f5d31c; --accent-soft:var(--you-soft); --accent-line:#e3c51f; --accent-on-dark:var(--you);

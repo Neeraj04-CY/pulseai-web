@@ -19,9 +19,10 @@ export function _resetClient() { client = null; }
 const origin = () => (typeof location !== "undefined" ? location.origin : "https://pulseai.page");
 const fail = (e, code = "auth_failed") => ({ error: code, message: e?.message || "Something went wrong. Please try again.", status: e?.status });
 const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
-const check = (email, password) => {
+export const MIN_PASSWORD = 10;   // the same number as in supabase/functions/_shared/signup.ts
+const check = (email, password, min = MIN_PASSWORD) => {
   if (!EMAIL_RE.test((email || "").trim())) return { error: "validation", message: "That email address does not look right." };
-  if (password !== undefined && (typeof password !== "string" || password.length < 8)) return { error: "validation", message: "Use at least 8 characters for the password." };
+  if (password !== undefined && (typeof password !== "string" || password.length < min)) return { error: "validation", message: min > 1 ? `Use at least ${min} characters for the password.` : "Type your password." };
   return null;
 };
 
@@ -35,11 +36,18 @@ async function run(fn, validation) {
   } catch (e) { return fail(e, "network"); }
 }
 
-// fullName/company are stored in user metadata; the database trigger copies them into `profiles`.
-export const signUpEmail = (email, password, { fullName = "", company = "", role = "" } = {}) =>
-  run(sb => sb.auth.signUp({ email: email.trim(), password,
-    options: { data: { full_name: fullName, company, role: String(role).slice(0, 80) }, emailRedirectTo: origin() + config.routes.callback } }), check(email, password));
-export const signInEmail = (email, password) => run(sb => sb.auth.signInWithPassword({ email: email.trim(), password }), check(email, password));
+/** Makes the account on our server, then signs in. No confirmation email. { data: { user, session } }
+ *  errors: exists, weak_password, busy, validation, server, network. Every message can be shown as it is. */
+export const signUpEmail = async (email, password, { fullName = "" } = {}) => {
+  if (!supabaseConfigured()) return notConfigured();
+  const bad = check(email, password); if (bad) return password?.length < MIN_PASSWORD && !check(email) ? { ...bad, error: "weak_password" } : bad;
+  let j; try { const r = await fetch(`${config.supabaseUrl}/functions/v1/api/signup`, { method: "POST", headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey }, body: JSON.stringify({ name: fullName, email: email.trim(), password }) }); j = await r.json(); }
+  catch { return { error: "network", message: "We could not reach the server. Check your connection and try again." }; }
+  if (!j.ok && j.error !== "exists") return { error: j.error || "server", message: j.message || "Something went wrong on our side. Please try again." };
+  const s = await signInEmail(email, password); if (s.data) return s;   // "exists" with the right password simply signs in
+  return j.ok ? { error: "network", message: "Your account is ready. Log in with your email and password." } : { error: "exists", message: j.message };
+};
+export const signInEmail = (email, password) => run(sb => sb.auth.signInWithPassword({ email: email.trim(), password }), check(email, password, 1));
 export const signInGoogle = () => run(sb => sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: origin() + config.routes.callback } }));
 export const signOut = () => run(sb => sb.auth.signOut());
 export const sendPasswordReset = email => run(sb => sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: origin() + config.routes.resetPassword }), check(email));

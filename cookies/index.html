@@ -6,7 +6,7 @@
 <title>Cookies · PulseAI</title>
 <meta name="description" content="PulseAI sets no cookies. This note lists exactly what is stored in your browser, when, and why.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e3e9e6">
 <link rel="canonical" href="https://pulseai.page/cookies/">
 <meta property="og:site_name" content="PulseAI">
 <meta property="og:title" content="Cookies · PulseAI">
@@ -24,14 +24,14 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/site.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my1x3xm9">
-<link rel="stylesheet" href="/assets/css/legal.css?v=my1x3xm9">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/site.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/legal.css?v=my3xvvg8">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script src="/pulse-config.js?v=my1x3xm9"></script>
-<script type="module" src="/assets/js/chrome.js?v=my1x3xm9"></script>
-<script type="module" src="/assets/js/trust.js?v=my1x3xm9"></script>
+<script src="/pulse-config.js?v=my3xvvg8"></script>
+<script type="module" src="/assets/js/chrome.js?v=my3xvvg8"></script>
+<script type="module" src="/assets/js/trust.js?v=my3xvvg8"></script>
 </head>
 <body class="">
 <body class="{{bodyClass}}">
@@ -45,6 +45,8 @@
         <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
+        <a class="nav-m" href="/demo/">Book a demo</a>
+        <a class="nav-m" href="/contact/">Contact</a>
       </nav>
       <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
     </div>
@@ -58,7 +60,7 @@
     <h1 class="h1">No cookies. Here’s the full list anyway.</h1>
     <p class="lede">This site sets no cookies, so there is no cookie banner. A few items of browser storage are used, only for things you do. All are listed below.</p>
     <dl class="tp-meta">
-      <div><dt>Last updated</dt><dd><time datetime="2026-12-24">24 December 2026</time></dd></div>
+      <div><dt>Last updated</dt><dd><time datetime="2026-12-25">25 December 2026</time></dd></div>
       <div><dt>Checked on</dt><dd>Every page of the live build, after load and after a form send</dd></div>
     </dl>
   </div>
@@ -80,6 +82,7 @@
           <caption>Every item this site can store</caption>
           <thead><tr><th scope="col">Item</th><th scope="col">Type</th><th scope="col">Set when</th><th scope="col">Purpose</th><th scope="col">Removed</th></tr></thead>
           <tbody>
+            <tr><td><code>pulse_sitecheck</code></td><td>Session storage</td><td>You check a site on the home page</td><td>Shows the result again if you go back</td><td>When you close the tab</td></tr>
             <tr><td><code>pulse_last_lead</code></td><td>Session storage</td><td>You press send on a form</td><td>Stops the same form being sent twice within 30 seconds</td><td>When you close the tab</td></tr>
             <tr><td><code>sb-…-auth-token</code></td><td>Local storage</td><td>You sign in on the account pages</td><td>Keeps you signed in (Supabase session)</td><td>When you sign out</td></tr>
             <tr><td><code>pulseai</code> database</td><td>IndexedDB</td><td>You create or import a project in the app</td><td>Holds your brands, questions and answers on your device</td><td>When you delete the project or clear site data</td></tr>
@@ -102,10 +105,10 @@
       </ul>
 
       <h2 id="third">Third parties</h2>
-      <p>Pages load only from pulseai.page: fonts, styles and scripts are served from our own domain. Outside services are contacted only when you act. In the app, that means the AI company or OpenRouter you connect. Elsewhere on the site:</p>
+      <p>Pages load only from pulseai.page: fonts, styles and scripts are served from our own domain. Outside services are contacted only when you act or open a page where you can sign in. In the app, that means the AI company or OpenRouter you connect. Elsewhere on the site:</p>
       <ul>
         <li><strong>FormSubmit</strong> or <strong>Web3Forms</strong>, when you send a form, to deliver it to our inbox.</li>
-        <li><strong>Supabase</strong>, when you send a form (to save the request) or use an account (to sign you in).</li>
+        <li><strong>Supabase</strong>, when you send a form (to save the request), check a site on the home page (to read it), or open a page where you can sign in. Some pages also ask it which AI engines are switched on.</li>
       </ul>
       <p>“Continue with Google” takes you to Google’s own sign-in page, where Google’s cookie policy applies.</p>
       <p>If we ever add analytics, we will choose a tool that needs no cookies, update this page and the <a href="/privacy/">privacy notice</a> first, and record the change in the <a href="/changelog/">changelog</a>.</p>

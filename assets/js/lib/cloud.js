@@ -1,8 +1,8 @@
 // Projects, checks and answers kept in the PulseAI account (Supabase). Used only when signed in; the app works without it.
 // Every call resolves to { data } or { error, message, ... }. Not configured => { error: "not_configured" }. Nothing here ever throws.
-// Error codes: not_configured, signed_out, limit, validation, not_found, quota (+ nextCheckAt), busy, no_answers_key, site_unreadable, suggest_failed, server, network.
-import { supabaseConfigured } from "./config.js";
-import { getClient, notConfigured } from "./supabase-auth.js";
+// Error codes: not_configured, signed_out, exists, weak_password, limit, validation, not_found, quota (+ nextCheckAt), busy, no_answers_key, site_unreadable, suggest_failed, server, network.
+import { config, supabaseConfigured } from "./config.js";
+import { getClient, notConfigured, signUpEmail } from "./supabase-auth.js";
 import { deleteAccountRequest } from "./session.js";
 import { buildQuestions, cleanSite } from "./questions.js";
 import { namesIn } from "../app2/names.js";
@@ -11,7 +11,7 @@ import { submitLead } from "./forms.js";
 
 export const configured = supabaseConfigured;
 // The whole project is kept, notes and all, except what lives elsewhere (id, answers), or is only true in one browser (loaded, plan).
-const LEAVE = new Set(["id", "cloud", "updated", "answers", "loaded", "plan", "found", "__proto__", "constructor", "prototype"]);
+const LEAVE = new Set(["id", "cloud", "updated", "answers", "loaded", "plan", "found", "pages", "about", "site", "__proto__", "constructor", "prototype"]);
 const configOf = p => Object.fromEntries(Object.entries(JSON.parse(JSON.stringify(p || {}))).filter(([k]) => !LEAVE.has(k) && /^[a-zA-Z]\w{0,40}$/.test(k)));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SIGNED_OUT = { error: "signed_out", message: "Please sign in." };
@@ -37,7 +37,31 @@ async function call(sb, name, body) {
   let j = null; try { j = await error.context?.json?.(); } catch {}
   return j?.error ? j : error.context?.status ? { error: "server", message: "Something went wrong on our side. Please try again." } : NET;
 }
-const toProject = r => ({ fixes: [], skip: [], ...configOf(r.config), id: r.id, cloud: true, updated: r.updated_at, found: r.found || [], answers: [] });
+// pages, about, site: null = not done yet, [] = done and nothing there. See the contract above each function below.
+const extras = r => ({ found: r.found || [], pages: r.pages ?? null, about: r.about ?? null, site: r.site ?? null });
+const toProject = r => ({ fixes: [], skip: [], ...configOf(r.config), id: r.id, cloud: true, updated: r.updated_at, ...extras(r), answers: [] });
+
+// ---- works without an account ----
+/** Is "Continue with Google" switched on in Supabase? false on any doubt. Asked once per page. */
+let google; export const googleOn = () => google ||= (async () => { if (!supabaseConfigured()) return false;
+  try { const r = await fetch(`${config.supabaseUrl}/auth/v1/settings`, { headers: { apikey: config.supabaseAnonKey }, signal: AbortSignal.timeout(4000) }); return r.ok && (await r.json()).external?.google === true; } catch { return false; } })();
+export const _resetGoogle = () => { google = null; };
+/** What our own checks can do for this visitor right now. Promise only what it says. { data: { engines, freeEngines, free, blocked, region, queue } }
+ *  engines: every AI we can ask for this visitor. freeEngines: the ones a free check asks. free: we run on Google's free key now, so checks wait in line. It does NOT mean "a check is possible".
+ *  blocked: null = a check is possible, "region" = not in the EEA, the UK or Switzerland on the free key, "no_key" = nothing to ask. Offer pasting for both.
+ *  region: "ok" | "blocked" | "unknown" (startCheck may answer need_country). queue: null or { ahead: checks in line, minutes: until a check started now is finished }. */
+export async function status() {
+  if (!supabaseConfigured()) return notConfigured();
+  try { const r = await fetch(`${config.supabaseUrl}/functions/v1/api/status`, { headers: { apikey: config.supabaseAnonKey }, signal: AbortSignal.timeout(6000) }), j = await r.json(); return j.error || !r.ok ? { error: j.error || "server", message: "We could not ask the server what is on." } : { data: j }; } catch { return NET; }
+}
+/** Makes an account and signs in. { data: { ok: true } } or exists, weak_password (10 characters at least), busy, validation. */
+export const signUp = async ({ name = "", email = "", password = "" } = {}) => { const r = await signUpEmail(email, password, { fullName: name }); return r.error ? r : { data: { ok: true } }; };
+/** Checks a home page the way a reader without JavaScript sees it. { data: { site, url, at, ready, total, checks, bots, page, info } }. total leaves out checks we could not do (ok: null). */
+export async function siteCheck(site) {
+  if (!supabaseConfigured()) return notConfigured();
+  try { const r = await fetch(`${config.supabaseUrl}/functions/v1/api/sitecheck`, { method: "POST", headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey }, body: JSON.stringify({ site: String(site || "").trim() }), signal: AbortSignal.timeout(60000) }), j = await r.json();
+    return j.error || !r.ok ? { error: j.error || "server", message: j.message || "Something went wrong on our side. Please try again." } : { data: j }; } catch { return NET; }
+}
 
 /** { data: null } means signed out. */
 export async function me() {
@@ -49,7 +73,7 @@ export async function me() {
   });
   return r.error === "signed_out" ? { data: null } : r;
 }
-export const listProjects = () => go(async sb => { const r = await ask(sb.from("projects").select("id,config,updated_at,found").order("created_at")); return r.error ? r : { data: r.data.map(toProject) }; });
+export const listProjects = () => go(async sb => { const r = await ask(sb.from("projects").select("id,config,updated_at,found,pages,about,site").order("created_at")); return r.error ? r : { data: r.data.map(toProject) }; });
 
 /** Setting up the same brand again (/start/) sends new questions under old ids. Same wording keeps its id; other wording gets a new one, so old
  *  answers, fixes and hidden questions stay with the question they were about. With this month's check used and answers in hand, the questions stay as they were. */
@@ -80,39 +104,53 @@ async function rows(make) {
 }
 const same = t => String(t).trim().replace(/\s+/g, " ").toLowerCase();
 const COLS = "week,engine,prompt,prompt_text,run,ok,text,named,sources,model,at,origin,others";
-/** { data: answers, found: [{ name, variants, count }] }. Each answer has others: the businesses it names (null = not read yet), see app2/found.js.
+/** { data: answers, found: [{ name, variants, count }], pages, about, site }. Each answer has others: the businesses it names (null = not read yet), see app2/found.js.
  *  Answers to the questions as they are worded now. If a question was reworded, answers to the old wording are left out, because they answer something else.
  *  Names are matched again against today's brand list, so a rival added later is counted in old answers too. */
 export const getAnswers = id => go(async sb => {
   if (!UUID.test(id)) return GONE;
-  const p = await ask(sb.from("projects").select("config,found").eq("id", id).maybeSingle()); if (p.error) return p; if (!p.data) return GONE;
+  const p = await ask(sb.from("projects").select("config,found,pages,about,site").eq("id", id).maybeSingle()); if (p.error) return p; if (!p.data) return GONE;
   const q = new Map((p.data.config.prompts || []).map(x => [x.id, same(x.text)])), brands = p.data.config.brands || [];
   const r = await rows(() => sb.from("answers").select(COLS).eq("project_id", id).order("id")); if (r.error) return r;
-  const rows_ = r.data.filter(a => q.get(a.prompt) === same(a.prompt_text)), top = {};   // own-key runs are numbered after ours when both have the same date
-  for (const a of rows_) if (a.origin === "server") { const k = a.week + a.engine; top[k] = Math.max(top[k] || 0, a.run); }
-  return { found: p.data.found || [], data: rows_.map(({ prompt_text, ...a }) => ({ ...a, run: a.origin === "own_key" ? a.run + (top[a.week + a.engine] || 0) : a.run, named: a.ok ? namesIn(a.text, brands) : [], others: a.ok ? a.others : [] })) };
+  const rows_ = r.data.filter(a => q.get(a.prompt) === same(a.prompt_text));   // runs the person added are numbered after ours when both have the same date
+  const last = {}, step = { server: 0, own_key: 1, pasted: 2 }; for (const a of rows_) { const k = a.week + a.engine, t = last[k] ||= [0, 0, 0]; t[step[a.origin]] = Math.max(t[step[a.origin]], a.run); }
+  const shift = a => { const t = last[a.week + a.engine]; return a.origin === "server" ? 0 : a.origin === "own_key" ? t[0] : t[0] + t[1]; };
+  return { ...extras(p.data), data: rows_.map(({ prompt_text, ...a }) => ({ ...a, run: a.run + shift(a), named: a.ok ? namesIn(a.text, brands) : [], others: a.ok ? a.others : [] })) };
 });
 /** Reads who is named in answers that were never read: older ones, or when the first try failed. { data: { read: 12 } }. Then call getAnswers again. */
-export const readNames = id => go(async sb => UUID.test(id) ? call(sb, "check", { projectId: id, names: true }) : GONE);
-/** Keeps answers the person collected with their own key: [{ week: "YYYY-MM-DD", engine, prompt, run, ok, text, named, others, sources, model }].
+export const readNames = id => go(async sb => UUID.test(id) ? call(sb, "api/check", { projectId: id, names: true }) : GONE);
+/** Opens the pages AI cited and looks for your brands on them. { data: { pages } }. Errors: limit (10 a day), busy, not_found. */
+export const refreshPages = id => go(async sb => UUID.test(id) ? call(sb, "api/check", { projectId: id, pages: true }) : GONE);
+/** Checks the brand's own site again, now. { data: { site } }. Errors: limit (10 a day), validation (no site saved), site_unreadable, not_found. */
+export const refreshSite = id => go(async sb => UUID.test(id) ? call(sb, "api/check", { projectId: id, site: true }) : GONE);
+/** Keeps answers the person collected with their own key, or pasted (origin: "pasted"): [{ week: "YYYY-MM-DD", engine, prompt, run, ok, text, named, others, sources, model, origin, at }].
  *  others and found (second list) come from findNames() in app2/found.js; leave others out if you did not run it, and the server reads them later.
- *  Sending the same rows again changes nothing, so a retry is safe. Rows are stored as origin "own_key" and never replace ours. { data: { saved, skipped } } */
+ *  Sending the same rows again changes nothing, so a retry is safe. Rows are stored as origin "own_key" or "pasted" and never replace ours. { data: { saved, skipped } } */
 export const saveOwnAnswers = (id, rows, found = []) => go(async sb => {
   if (!UUID.test(id)) return GONE;
   const p = await ask(sb.from("projects").select("config,found").eq("id", id).maybeSingle()); if (p.error) return p; if (!p.data) return GONE;
   const facts = factsOf(p.data.config), f = found.map(x => ({ name: x.name, variants: x.variants?.length ? x.variants : [x.name] })), m = mergeFound([{ names: f, byAnswer: [f.map(x => x.name)] }], facts, p.data.found || []), nameOf = new Map(f.map((x, i) => [x.name, m.byPart[0][0].length === f.length ? m.byPart[0][0][i] : m.names.find(n => n.variants.some(v => x.variants.includes(v)))?.name || x.name])), names = m.names.slice(0, 100).map(n => ({ name: n.name, variants: n.variants.slice(0, 20) }));   // same names as the account already uses
-  const list = (Array.isArray(rows) ? rows : []).map(({ week, engine, prompt, run, ok, text, named, others, sources, model }) => ({ week: String(week || "").slice(0, 10), engine, prompt, run: Number(run), ok: !!ok, text: ok ? text : "", named, ...(Array.isArray(others) ? { others: [...new Set(others.map(o => nameOf.get(o) || o))] } : {}), sources, model })), out = { saved: 0, skipped: 0 };
+  const list = (Array.isArray(rows) ? rows : []).map(({ week, engine, prompt, run, ok, text, named, others, sources, model, origin, at }) => ({ week: String(week || "").slice(0, 10), engine, prompt, run: Number(run), ok: !!ok, text: ok ? text : "", named, ...(Array.isArray(others) ? { others: [...new Set(others.map(o => nameOf.get(o) || o))] } : {}), sources, model, ...(origin === "pasted" ? { origin } : {}), ...(at ? { at: String(at) } : {}) })), out = { saved: 0, skipped: 0 };
   for (let i = 0; i < list.length; i += 200) { const r = await ask(sb.rpc("save_own_answers", { p_project: id, p_rows: list.slice(i, i + 200), p_found: names })); if (r.error) return { ...r, ...out }; out.saved += r.data.saved; out.skipped += r.data.skipped; }
   return { data: out };
 });
 
+/** Takes back one answer the person added (own_key or pasted). Pass it as getAnswers returned it. { data: { removed } } */
+export const removeOwnAnswer = (id, { week, engine, prompt, origin, at } = {}) => go(async sb => { if (!UUID.test(id)) return GONE; const r = await ask(sb.rpc("remove_own_answer", { p_project: id, p_week: week, p_engine: engine, p_prompt: prompt, p_origin: origin, p_at: at })); return r.error ? r : { data: { removed: r.data } }; });
+
+/** Would the answer name businesses? "What is payroll software?" and "How does it work?" get a lesson, not a recommendation, so they say nothing about who gets named. */
+export const picksOne = q => !/^(how|why|when|can|could|do|does|is|are|will)\b/i.test(q.trim()) && !(/^what('s| is| are)\b/i.test(q.trim()) && !/\b(best|good|top|cheapest|easiest|affordable|alternatives?|leading|popular)\b/i.test(q));
+
 /** Reads the site and suggests what to fill in. Questions are topped up to 10 from our own templates when the reading gives fewer. */
 export const suggest = ({ site } = {}) => go(async sb => {
-  const r = await call(sb, "suggest", { site: String(site || "").trim() }); if (r.error) return r;
-  const d = r.data, seen = new Set(d.questions.map(same)), more = d.sells ? buildQuestions({ ...d, rivals: d.rivals }, 20).filter(q => !seen.has(same(q))) : [];
+  const r = await call(sb, "api/suggest", { site: String(site || "").trim() }); if (r.error) return r;
+  const d = { ...r.data, questions: r.data.questions.filter(picksOne) }, seen = new Set(d.questions.map(same)), more = d.sells ? buildQuestions({ ...d, rivals: d.rivals }, 20).filter(q => !seen.has(same(q))) : [];
   return { data: { ...d, site: cleanSite(site), questions: [...d.questions, ...more].slice(0, 10) } };
 });
-export const startCheck = id => go(sb => call(sb, "check", { projectId: id }));
+/** { data: { runId, planned } }. Errors: quota (+ nextCheckAt), busy, no_answers_key, region (not allowed there on the free key: offer pasting),
+ *  need_country (ask "Are you in the EU, EEA, UK or Switzerland?", and if they say no call startCheck(id, { outsideEurope: true })). */
+export const startCheck = (id, { outsideEurope } = {}) => go(sb => call(sb, "api/check", { projectId: id, ...(outsideEurope === true ? { outsideEurope } : {}) }));
+/** { data: { state, done, planned, message } }. On the free key also ahead and minutes, and state can be "waiting" (+ resumesAt): the limit for today is used up, it carries on by itself. */
 export const checkStatus = runId => go(async sb => { if (!UUID.test(runId)) return GONE; const r = await ask(sb.rpc("check_status", { p_run: runId })); return r.error ? r : r.data ? r : { error: "not_found", message: "We could not find that check." }; });
 
 /** Files the request, then also emails it, because nobody watches a database table. { data: { requested, emailed } } */

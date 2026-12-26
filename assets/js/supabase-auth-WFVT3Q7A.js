@@ -1,1 +1,0 @@
-import{a,b,c,d,e,f,g,h,i,j}from"./chunk-J5KZPHV2.js";import"./chunk-EZQ27MP6.js";import"./chunk-WOT6VMZA.js";export{d as _resetClient,c as getClient,b as isConfigured,a as notConfigured,i as sendPasswordReset,f as signInEmail,g as signInGoogle,h as signOut,e as signUpEmail,j as updatePassword};
