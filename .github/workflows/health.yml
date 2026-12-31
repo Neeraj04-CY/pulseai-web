@@ -26,4 +26,4 @@ jobs:
           [ -n "$url" ] || { echo "pulse-config.js has no server address"; exit 1; }
           curl -sS --retry 3 --max-time 60 -X POST "$url/functions/v1/api/sitecheck" -H "apikey: $key" -H "content-type: application/json" -d '{"site":"pulseai.page"}' -o out.json
           head -c 400 out.json; echo
-          jq -e '.data.total > 0' out.json
+          jq -e '(.total // .data.total) > 0' out.json

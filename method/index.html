@@ -2,15 +2,16 @@
 <html lang="en-IN" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vyD0tDLKSgU2naTnaXTz2+x9ZDwIx28ZDvB62usV+EQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://sjwgrkkfrpqqzhdfwdur.supabase.co https://formsubmit.co https://api.web3forms.com https://api.openai.com https://api.anthropic.com https://api.perplexity.ai https://generativelanguage.googleapis.com https://openrouter.ai; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How PulseAI decides what's real</title>
-<meta name="description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
+<meta name="description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against untouched questions.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#e3e9e6">
+<meta name="theme-color" content="#edf0ee">
 <link rel="canonical" href="https://pulseai.page/method/">
 <meta property="og:site_name" content="PulseAI">
 <meta property="og:title" content="How PulseAI decides what's real">
-<meta property="og:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
+<meta property="og:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against untouched questions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pulseai.page/method/">
 <meta property="og:image" content="https://pulseai.page/assets/img/og/method.png">
@@ -19,21 +20,22 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How PulseAI decides what's real">
-<meta name="twitter:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against questions it didn't touch.">
+<meta name="twitter:description" content="The written rules behind every PulseAI verdict: how shares get a range, when a gap counts, and how a fix is judged against untouched questions.">
 <meta name="twitter:image" content="https://pulseai.page/assets/img/og/method.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=my3xvvg8">
-<link rel="stylesheet" href="/assets/css/kit.css?v=my3xvvg8">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=my3xvvg8">
-<link rel="stylesheet" href="/assets/css/page.css?v=my3xvvg8">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=myb9avy2">
+<link rel="stylesheet" href="/assets/css/kit.css?v=myb9avy2">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=myb9avy2">
+<link rel="stylesheet" href="/assets/css/page.css?v=myb9avy2">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script src="/pulse-config.js?v=my3xvvg8"></script>
-<script type="module" src="/assets/js/chrome.js?v=my3xvvg8"></script>
+<script src="/pulse-config.js?v=myb9avy2"></script>
+<script type="module" src="/assets/js/chrome.js?v=myb9avy2"></script>
 
 </head>
-<body class="">
+<body class="tone-proof">
 <body class="{{bodyClass}}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" data-nav>
@@ -45,7 +47,8 @@
         <a href="/#how">How it works</a>
         <a href="/agencies/" data-nav="/agencies/">For agencies</a>
         <a href="/pricing/" data-nav="/pricing/">Pricing</a>
-        <a class="nav-m" href="/demo/">Book a demo</a>
+        <a class="nav-m" href="/demo/">Book a call</a>
+        <a class="nav-m" href="/docs/">Help</a>
         <a class="nav-m" href="/contact/">Contact</a>
       </nav>
       <div class="nav-r"><a class="nav-in" href="/login/" data-nav="/login/">Log in</a><a class="btn sm" href="/start/">Check my brand</a></div>
@@ -53,27 +56,28 @@
   </div>
 </header>
 <main id="main">
-<section class="ph"><div class="wrap"><h1>How we decide what’s real</h1><p class="lede">Six rules, fixed before we see your data. Two people who apply them to the same answers get the same report.</p></div></section>
-<section class="wrap"><h2 class="sr-t">The six rules</h2><ol class="rules" style="margin-top:0">
+<section class="ph"><div class="wrap"><h1>How we decide what’s real</h1><p class="lede">Seven rules, fixed before we see your data. Two people who apply them to the same answers get the same report.</p></div></section>
+<section class="sec"><div class="wrap"><h2 class="sr">The seven rules</h2><ol class="rules" style="margin-top:0">
 <li><h3>The question is the unit, not the answer</h3><div><p>Ask one question five times and you have five answers but one piece of evidence, because they move together. We average each question’s answers first, then average the questions.</p><p>Counting every answer separately makes a number look far more exact than it is.</p></div></li>
 <li><h3>Every share has a range</h3><div><p>A 95% range (Wilson, widened for how much questions differ). Within 5 points either side, quote the number. Within 10, quote the range. Wider than that, or under 20 questions, don’t quote it yet.</p></div></li>
 <li><h3>Rivals are compared on the same questions</h3><div><p>For each question we take your rate minus theirs. You lead only if the whole range of that difference sits above zero. If the range fits inside 10 points either way, you’re level.</p></div></li>
 <li><h3>A fix is judged against what it didn’t touch</h3><div><p>We take the change on the questions you targeted, subtract the change on the ones you left alone, and give that difference a range (Welch, by question). It’s a real rise only if the whole range is above zero. A fix checked on several AI engines gets a wider range on each, so more engines doesn’t mean more lucky wins. We also allow for where each question started: questions with the lowest scores tend to rise by themselves, and that isn’t your work.</p><p>It needs at least five questions on each side, 80% of planned answers back, and results counted from seven days after the change went live. With fewer than five, wrong “it worked” calls become too common in our simulations.</p></div></li>
 <li><h3>A failed answer is missing, never a “no”</h3><div><p>If an engine returns nothing, that answer is left out of the sum and out of the total. Counting it as “not named” would push every share down for no reason.</p></div></li>
-<li><h3>Engines are never averaged together</h3><div><p>ChatGPT, Claude and Perplexity search the web before answering. Gemini, as we call it, answers from memory. One blended score would hide the difference that matters.</p></div></li>
-</ol></section>
-<section class="sec"><div class="wrap split"><div><h2>What we don’t know</h2><p class="sub">We call each company’s official API. The app on your phone can answer differently: other model versions, your location, your history. We label our figures as API results and don’t claim they show what every person sees.</p></div><div><p class="sub" style="margin-top:0">The fix test assumes your targeted questions would have moved like the others if you’d done nothing. If your change also lifted the others, we’ll understate your win. We’d rather miss one than invent one.</p><p class="sub">We don’t claim that being named more brings more revenue. We haven’t measured that.</p></div></div></section>
-<section class="sec"><div class="wrap split"><div><h2>Who else does this</h2></div><div><p class="sub" style="margin-top:0">Comparing with untouched questions isn’t our invention. <a href="https://www.get3rd.com/blog/prove-geo-change-moved-ai-visibility" rel="noopener">3RD</a> does it and counts a lift above five points. <a href="https://siftly.ai/features/experimentation" rel="noopener">Siftly</a> splits topics into test and control and lets you call the winner. <a href="https://www.searchpilot.com/ai" rel="noopener">SearchPilot</a> tests groups of pages by traffic. As of 23 December 2026, the 3RD and Siftly pages linked here don’t describe a range on that difference. The range is the part we care about most: <a href="/#proof">see why</a>.</p><p class="sub">Our method paper is under peer review. The browser app and our Python engine are tested against each other and agree on every figure in both sample projects.</p></div></div></section>
+<li><h3>Engines are never averaged together</h3><div><p>ChatGPT, Claude and Perplexity search the web before answering. Gemini, as we call it on the free check, answers from memory. One blended score would hide the difference that matters.</p></div></li>
+<li><h3>How we asked stays on the label</h3><div><p>Answers reach us four ways: we asked one question at a time, you pasted one reply to all the questions together, your own assistant asked through the connector, or you used your own key. An AI can answer differently each way, so every answer keeps its label. Pasted and connector answers are shown next to ours and never mixed into them.</p></div></li>
+</ol></div></section>
+<section class="sec"><div class="wrap split"><div><h2>What we don’t know</h2></div><div class="body"><p>We call each company’s official API. The app on your phone can answer differently: other model versions, your location, your history. We label our figures as API results and don’t claim they show what every person sees. Free checks ask Google’s Gemini 3.5 Flash-Lite or 3.1 Flash-Lite, without web search. The Gemini app uses other settings.</p><p>The fix test assumes your targeted questions would have moved like the others if you’d done nothing. If your change also lifted the others, we’ll understate your win. We’d rather miss one than invent one.</p><p>We don’t claim that being named more brings more revenue. We haven’t measured that.</p></div></div></section>
+<section class="sec tint"><div class="wrap split"><h2>Who else does this</h2><div class="body"><p>Comparing with untouched questions isn’t our invention. <a href="https://www.get3rd.com/blog/prove-geo-change-moved-ai-visibility" rel="noopener">3RD</a> does it and counts a lift above five points. <a href="https://siftly.ai/features/experimentation" rel="noopener">Siftly</a> splits topics into test and control and lets you call the winner. <a href="https://www.searchpilot.com/ai" rel="noopener">SearchPilot</a> tests groups of pages by traffic. As of 23 December 2026, the 3RD and Siftly pages linked here don’t describe a range on that difference. The range is the part we care about most: <a href="/#proof">see why</a>.</p><p>We’ve written the method up in a paper and sent it to a journal. The browser app and our Python engine are tested against each other and agree on every figure in both sample projects.</p></div></div></section>
 
 </main>
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, fix what’s missing, and know if the fix worked.</p><p><a href="mailto:neeraj@pulseai.page">neeraj@pulseai.page</a></p></div>
-    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start/">Check my brand</a></li><li><a href="/demo/">Book a demo</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/app/#import">Open a tracker export</a></li></ul></nav>
-    <nav aria-label="Company"><h2>Company</h2><ul><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-    <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/cookies/">Cookies</a></li><li><a href="/credits/">Credits</a></li></ul></nav>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-id"><a class="logo" href="/" aria-label="PulseAI home"><span>PulseAI</span></a><p>See if AI names your business, publish what’s missing, and know if it worked.</p></div>
+      <nav aria-label="Site"><ul><li><a href="/start/">Check my brand</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/agencies/">For agencies</a></li><li><a href="/demo/">Book a call</a></li><li><a href="/method/">How we measure</a></li><li><a href="/docs/">Help</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li><li><a href="/changelog/">What’s new</a></li><li><a href="/login/">Log in</a></li></ul></nav>
+    </div>
+    <div class="foot-b"><p>© 2026 PulseAI, Nashik, India</p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><a href="/credits/">Credits</a></div>
   </div>
-  <div class="wrap foot-b"><p>© 2026 PulseAI, Nashik, India</p><p>Results come from each AI company’s API, which can differ from its app.</p></div>
 </footer>
 </body>
 </html>

@@ -1,5 +1,6 @@
-// Lead capture. Mail goes out through Web3Forms when its key is set, else through FormSubmit. The lead is also stored in Supabase if configured,
-// and if anything fails the visitor gets a copy-paste / mailto fallback so nobody is ever stuck.
+// Messages from our forms. Our server stores each one first, then emails the team. "Sent" is said only once it is stored.
+// If that fails, the visitor gets the text to copy and an email link, so nobody is ever stuck and no message is lost without a word.
+// Until the server can send email itself, a copy also goes to our inbox through Web3Forms (if its key is set) or FormSubmit. That copy decides nothing.
 // Everything is returned as data; the UI decides how to show it.
 import { config, supabaseConfigured, web3formsConfigured, formsubmitConfigured } from "./config.js";
 
@@ -35,7 +36,7 @@ export function validateLead(l = {}) {
 }
 
 export function buildMessageText({ type, name, email, company, message, payload }) {
-  const lines = ["Hi Neeraj,", "", `${SUBJECTS[type] || "Request"} from the PulseAI website.`, "",
+  const lines = ["Hi PulseAI team,", "", `${SUBJECTS[type] || "Request"} from the PulseAI website.`, "",
     `Name: ${name}`, `Email: ${email}`, ...(company ? [`Company: ${company}`] : [])];
   for (const [k, v] of Object.entries(payload || {})) if (v !== "" && v != null) lines.push(`${k}: ${typeof v === "object" ? JSON.stringify(v) : v}`);
   if (message) lines.push("", message);
@@ -65,8 +66,7 @@ async function sendWeb3Forms(lead, text) {
   return res.ok && j && j.success === true;
 }
 
-// No account or key needed. The very first message sends you an "Activate Form" email instead; until you click it FormSubmit answers
-// success "false", which counts as not delivered, so the visitor gets the copy/email fallback.
+// No account or key needed. The very first message sends us an "Activate Form" email instead, and nothing arrives until someone clicks it.
 async function sendFormSubmit(lead, text) {
   const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(config.formsubmitTo).replace("%40", "@"), {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -76,27 +76,25 @@ async function sendFormSubmit(lead, text) {
   return res.ok && !!j && String(j.success) === "true";
 }
 
-async function storeLead(lead) {
-  if (!supabaseConfigured()) return false;
-  try {
-    const res = await fetch(`${config.supabaseUrl.replace(/\/$/, "")}/rest/v1/leads`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey, ...(config.supabaseAnonKey.startsWith("sb_") ? {} : { Authorization: `Bearer ${config.supabaseAnonKey}` }), Prefer: "return=minimal" },
-      body: JSON.stringify({ type: lead.type, name: lead.name, email: lead.email, company: lead.company || null,
-        message: lead.message || null, payload: lead.payload || {}, source_page: (typeof location !== "undefined" ? location.pathname : null) }),
-    });
-    return res.ok;
-  } catch { return false; }
+/** Hands the message to our server. { stored, mail } or { error, message }. Tried twice: the server keeps one copy of the same message, so that is safe. */
+async function storeLead(lead, trap) {
+  if (!supabaseConfigured()) return { error: "not_configured" };
+  const body = JSON.stringify({ type: lead.type, name: lead.name, email: lead.email, company: lead.company, message: lead.message, payload: lead.payload || {}, page: typeof location !== "undefined" ? location.pathname : "", ...(trap ? { trap: true } : {}) });
+  for (let k = 0; ; k++) {
+    try { const r = await fetch(`${config.supabaseUrl.replace(/\/$/, "")}/functions/v1/api/lead`, { method: "POST", headers: { "Content-Type": "application/json", apikey: config.supabaseAnonKey }, body, signal: AbortSignal.timeout(20000) }), j = await r.json();
+      if (j.stored) return j; if (k || r.status < 500) return { error: j.error || "server", message: j.message }; } catch { if (k) return { error: "network" }; }
+    await new Promise(r => setTimeout(r, 700));
+  }
 }
 
 // submitLead({type,name,email,company,message,payload,honeypot})
-// Returns { ok:true, delivered:"web3forms"|"formsubmit"|"stored", stored:boolean }   "stored" = the email failed, but it is in Supabase, Table Editor, leads
+// Returns { ok:true, stored:true, delivered:"email"|"stored" }   "stored" = it is in our database and team area, and our server can't send email yet
 //      or { ok:false, error:"validation", fields:{...} }
 //      or { ok:false, error:"rate_limited", retryInSeconds }
 //      or { ok:false, error:"not_configured"|"send_failed", message, fallback:{email,subject,copyText,mailto} }
-// `honeypot` is the value of the hidden decoy input; bots fill it. Bots get a fake success and nothing is sent.
+// `honeypot` is the value of the hidden decoy input. Robots fill it, but so does a browser that fills in every field it knows, and those people were told "sent"
+// while their message was thrown away. So it is stored all the same, with a note for the team.
 export async function submitLead(input = {}) {
-  if (input.honeypot) return { ok: true, delivered: "honeypot", stored: false };
   const lead = { type: input.type, name: (input.name || "").trim(), email: (input.email || "").trim(),
     company: (input.company || "").trim(), message: (input.message || "").trim(), payload: input.payload || {} };
   const fields = validateLead(lead);
@@ -104,17 +102,15 @@ export async function submitLead(input = {}) {
   const wait = readLast(lead.type) + config.rateLimitMs - Date.now();
   if (wait > 0) return { ok: false, error: "rate_limited", retryInSeconds: Math.ceil(wait / 1000) };
 
-  const fallback = buildFallback(lead);
-  const via = web3formsConfigured() ? "web3forms" : formsubmitConfigured() ? "formsubmit" : null;
-  let sent = false;
-  if (via) try { sent = await (via === "web3forms" ? sendWeb3Forms : sendFormSubmit)(lead, fallback.copyText); } catch { sent = false; }
-  const stored = await storeLead(lead);
-  if (sent || stored) {   // the pause starts only once we really have the message, so after a failure the next press tries again
+  const fallback = buildFallback(lead), r = await storeLead(lead, !!input.honeypot);
+  if (r.stored) {   // the pause starts only once we really have the message, so after a failure the next press tries again
     lastSent[lead.type] = Date.now(); try { sessionStorage.setItem(lastKey(lead.type), String(lastSent[lead.type])); } catch {}
-    return { ok: true, delivered: sent ? via : "stored", stored };
+    if (!r.mail && !input.honeypot) (web3formsConfigured() ? sendWeb3Forms(lead, fallback.copyText) : formsubmitConfigured() ? sendFormSubmit(lead, fallback.copyText) : Promise.resolve()).catch(() => {});
+    return { ok: true, delivered: r.mail ? "email" : "stored", stored: true };
   }
-  return { ok: false, error: via ? "send_failed" : "not_configured", stored, fallback,
-    message: (via ? "We could not send that just now." : "Online sending is not switched on yet.") + " Copy the message below and email it to " + config.contactEmail + "." };
+  if (r.error === "validation") return { ok: false, error: "validation", fields: { form: r.message } };
+  return { ok: false, error: r.error === "not_configured" ? "not_configured" : "send_failed", stored: false, fallback,
+    message: (r.error === "not_configured" ? "Online sending is not switched on yet." : "We could not send that just now.") + " Copy the message below and email it to " + config.contactEmail + "." };
 }
 
 // Optional helper: wire a <form data-lead-form="agency_pilot"> with inputs named name, email, company, message

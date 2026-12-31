@@ -1,4 +1,4 @@
-// PulseAI public configuration. The founder's own values live in /pulse-config.js (source: src/pulse-config.js), a plain file loaded before the
+// PulseAI public configuration. Our own values live in /pulse-config.js (source: src/pulse-config.js), a plain file loaded before the
 // modules, so they can be changed without a build. This file holds the defaults. Every value ships to the browser, so only PUBLIC values belong here:
 // never a Supabase secret / "service_role" key, an AI key, a Google client secret or a password.
 // An empty value means that feature reports "not_configured" instead of pretending to work. Steps: docs/SETUP_BACKEND.md

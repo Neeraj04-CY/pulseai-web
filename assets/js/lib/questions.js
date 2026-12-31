@@ -34,7 +34,8 @@ const TAIL = / (?:in|near|for a company in) \{w\}/g;
 export function buildQuestions({ type = "other", sells = "", where = "", rivals = [] } = {}, n = 10) {
   const s = singular(sells) || "business like this", w = where.trim().replace(/^(?:all over|across|in|all of)\s+/i, ""), list = T[type] || T.other;
   const out = list.map(q => anywhere(w) ? q.replace(TAIL, "") : q).filter(q => !anywhere(w) || !q.includes("{w}")).map(q => an(q.replaceAll("{s}", s).replaceAll("{w}", w)));
-  rivals.filter(Boolean).slice(0, 3).forEach((r, i) => out.splice(3 + i * 2, 0, `What are good alternatives to ${r.trim()}${type === "local" && !anywhere(w) ? ` in ${w}` : ""}?`));
+  // What the rival sells goes with its name: "alternatives to Distill" alone brought answers about a science journal of that name.
+  rivals.filter(Boolean).slice(0, 3).forEach((r, i) => out.splice(3 + i * 2, 0, `What are good alternatives to ${r.trim()}${type === "local" && !anywhere(w) ? ` in ${w}` : sells.trim() ? `, the ${s}${type === "shop" ? " brand" : ""}` : ""}?`));
   return [...new Set(out)].slice(0, n);
 }
 /** The project object the app and the server share. */
