@@ -1,6 +1,6 @@
 /* PulseAI: styles for the text pages (contact, legal, changelog, credits) and account pages.
    Tokens live in tokens.css (shared by every package). No hard-coded hex below except inside data-URIs. */
-@import url("/assets/css/tokens.css?v=myb9avy2");
+@import url("/assets/css/tokens.css?v=mycxpkey");
 
 :root{
   color-scheme:light;
