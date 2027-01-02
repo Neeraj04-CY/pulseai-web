@@ -26,14 +26,14 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=myem9rph">
-<link rel="stylesheet" href="/assets/css/kit.css?v=myem9rph">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=myem9rph">
-<link rel="stylesheet" href="/assets/css/home.css?v=myem9rph">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=myemzxlw">
+<link rel="stylesheet" href="/assets/css/kit.css?v=myemzxlw">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=myemzxlw">
+<link rel="stylesheet" href="/assets/css/home.css?v=myemzxlw">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script src="/pulse-config.js?v=myem9rph"></script>
-<script type="module" src="/assets/js/chrome.js?v=myem9rph"></script>
-<script type="module" src="/assets/js/home.js?v=myem9rph"></script>
+<script src="/pulse-config.js?v=myemzxlw"></script>
+<script type="module" src="/assets/js/chrome.js?v=myemzxlw"></script>
+<script type="module" src="/assets/js/home.js?v=myemzxlw"></script>
 </head>
 <body class="home">
 <body class="{{bodyClass}}">
@@ -59,100 +59,71 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pulseai.page/#org","name":"PulseAI","url":"https://pulseai.page/","logo":"https://pulseai.page/assets/img/icon-512.png","email":"neeraj@pulseai.page","address":{"@type":"PostalAddress","addressLocality":"Nashik","addressRegion":"Maharashtra","addressCountry":"IN"}},{"@type":"WebSite","url":"https://pulseai.page/","name":"PulseAI","publisher":{"@id":"https://pulseai.page/#org"}},{"@type":"SoftwareApplication","name":"PulseAI","url":"https://pulseai.page/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Shows whether AI assistants name a business when buyers ask, who they name instead and why, what to publish, and whether the change worked.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Managed","price":"249","priceCurrency":"USD"}]}]}</script>
 
 <section class="hero" id="hero">
-  <div class="wrap hero-t">
-    <h1>Does AI recommend your business?</h1>
-    <p class="lede">PulseAI asks AI the questions your buyers ask. See how often it names you, who it picks instead, and what to change.</p>
-    <form class="site" action="/start/" method="get" data-check-form novalidate>
-      <label class="sr" for="site">Your website</label>
-      <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site-err site-fine" required>
-      <button class="btn" type="submit">Check my site</button>
-    </form>
-    <p class="err" id="site-err" role="alert"></p>
-    <p class="fine" id="site-fine">Free, no sign-up. First we check if AI can read your site.</p>
-  </div>
-  <div class="hero-r"><div class="wrap">
-    <div id="report"></div>
-    <div class="hero-i">
-      <a href="/app/?p=example" aria-label="Open the example dashboard"><picture><source media="(max-width:659px)" srcset="/assets/img/app/dashboard-m.webp" width="780" height="1500"><img src="/assets/img/app/dashboard.webp" width="2400" height="1390" alt="The PulseAI dashboard: visibility 54%, rank 2, share of voice 27%, a chart of visibility over time against three rivals, and a ranking of who ChatGPT recommends" fetchpriority="high" decoding="async"></picture></a>
-      <p><span>Example with made-up brands.</span> <a href="/app/?p=example">Click around it</a> <a href="/app/?sample=quinflo">See a real check</a></p>
+  <div class="wrap hero-g">
+    <div class="hero-t">
+      <h1>Does AI <mark class="you">recommend</mark> your business?</h1>
+      <p class="lede">PulseAI shows who AI names when your buyers ask, why it picks them, and what to fix on your site. Then it checks if the fix worked.</p>
+      <form class="site" action="/start/" method="get" data-check-form novalidate>
+        <label class="sr" for="site">Your website</label>
+        <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site-err site-fine" required>
+        <button class="btn" type="submit">Check my site</button>
+      </form>
+      <p class="err" id="site-err" role="alert"></p>
+      <p class="fine" id="site-fine">Free, no sign-up. First we check if AI can read your site.</p>
     </div>
-  </div></div>
+    <div class="hero-r">
+      <div id="report"></div>
+      <div id="race"><noscript><img src="/assets/img/app/dashboard.webp" alt="The PulseAI dashboard with made-up brands" width="2400" height="2332"></noscript></div>
+    </div>
+  </div>
 </section>
 
-<section class="sec why" id="why">
-  <div class="wrap">
-    <div class="why-h"><h2>Why not just ask ChatGPT yourself?</h2><p class="sub">Do. Then ask it the same thing again.</p></div>
-    <div class="why-g">
-      <div class="dice sheet" id="dice">
-        <p class="dice-q">“Which dental clinic in Kothrud, Pune would you recommend?”</p>
-        <p class="dice-s" id="dice-s" aria-live="polite">One answer, and it looks like AI <b>never</b> names you.</p>
-        <ol class="dice-g" id="dice-g" aria-label="Answers so far"></ol>
-        <div class="dice-b"><button class="btn" type="button" id="dice-1">Ask it again</button><button class="btn ghost" type="button" id="dice-all">Ask 15 times</button></div>
-        <p class="fine">Made-up answers, to show why one isn’t enough.</p>
+<section class="sec tour" id="tour">
+  <div class="wrap tour-g">
+    <div class="tour-t">
+      <h2>Where you stand, on one screen</h2>
+      <div class="tour-s">
+        <button type="button" aria-pressed="true"><b>Your score</b><span>Visibility, rank and share of voice, for each AI</span><i></i></button>
+        <button type="button" aria-pressed="false"><b>Who beats you</b><span>Every business AI names, ranked, check after check</span><i></i></button>
+        <button type="button" aria-pressed="false"><b>Why it picks them</b><span>The reasons AI gives, and the ones your site never says</span><i></i></button>
+        <button type="button" aria-pressed="false"><b>What to do next</b><span>A short list, in order of what matters most</span><i></i></button>
       </div>
-      <ul class="cmp-l">
-        <li><b>Your chat knows you</b><span>It can remember you and your past chats. A buyer’s chat can’t. We ask with nothing about you in the question.</span></li>
-        <li><b>It forgets last week</b><span>We keep every answer and show you against your rivals over time.</span></li>
-        <li><b>It can’t see your site as a crawler does</b><span>We open your pages without running their code and list what’s missing.</span></li>
-        <li><b>It can’t tell if your change worked</b><span>We compare the questions you worked on with the ones you left alone.</span></li>
-        <li><b>It fills gaps with guesses</b><span>Our draft page uses facts from your site and marks what you need to confirm.</span></li>
-      </ul>
+      <p class="tour-a"><a class="btn" href="/app/?p=example">Open the live example</a><a href="/app/?sample=quinflo">See a real check</a></p>
     </div>
+    <figure class="cam-f"><div class="cam" id="cam"><div class="cam-i"><picture><source media="(max-width:659px)" srcset="/assets/img/app/dashboard-m.webp"><img src="/assets/img/app/dashboard.webp" alt="The PulseAI dashboard with made-up brands: visibility 54%, rank 2, share of voice 27%, a chart over time, a ranking of who AI recommends, the reasons it gives and a to-do list" loading="lazy" decoding="async"></picture><i class="cam-r" aria-hidden="true"></i></div></div><figcaption>Example with made-up brands</figcaption></figure>
   </div>
 </section>
 
 <section class="sec out" id="get">
   <div class="wrap">
-    <h2>What you get back</h2>
+    <h2>Then fix it, and prove it worked</h2>
     <div class="out-g">
-      <div class="out-t" role="tablist" aria-label="What you get" id="out-t">
-        <button role="tab" id="t-why" aria-controls="p-why" aria-selected="true"><b>Why them</b><span>The reasons AI gives, quoted from its answers</span></button>
-        <button role="tab" id="t-versus" aria-controls="p-versus" aria-selected="false" tabindex="-1"><b>You and rivals</b><span>Your site next to theirs, as a crawler reads them</span></button>
-        <button role="tab" id="t-page" aria-controls="p-page" aria-selected="false" tabindex="-1"><b>Your page</b><span>A first draft, with the gaps marked</span></button>
+      <div class="out-t" role="tablist" aria-label="From fix to proof" id="out-t">
+        <button role="tab" id="t-page" aria-controls="p-page" aria-selected="true"><b>Your page</b><span>A first draft, with the gaps marked</span></button>
         <button role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1"><b>Is it live?</b><span>We open the page and look</span></button>
         <button role="tab" id="t-luck" aria-controls="p-luck" aria-selected="false" tabindex="-1"><b>Did it work?</b><span>Your change, or a good month for everyone</span></button>
       </div>
       <div class="out-p sheet" id="proof">
         <p class="eg">Example with made-up brands</p>
-        <div role="tabpanel" id="p-why" aria-labelledby="t-why" tabindex="0">
-          <h3>Why AI picks <mark class="them">Clinic A</mark></h3>
-          <ol class="crit">
-            <li><div><b>Its prices are listed</b><span>In 6 of the 9 answers that name it</span></div><blockquote>“<mark class="them">Clinic A</mark> lists its prices online, so you know the cost before you go.”</blockquote><p class="on no">Not on your site</p></li>
-            <li><div><b>It’s open on Sundays</b><span>In 4 of 9</span></div><blockquote>“If weekdays are hard, <mark class="them">Clinic A</mark> opens on Sundays.”</blockquote><p class="on no">Not on your site</p></li>
-            <li class="w"><div><b>It’s good with children</b><span>In 3 of 9</span></div><blockquote>“Parents often pick <mark class="them">Clinic A</mark>.”</blockquote><p class="on yes">Your site says this too</p></li>
-          </ol>
-          <p class="next">So the first page to write is your price list.</p>
-        </div>
-        <div role="tabpanel" id="p-versus" aria-labelledby="t-versus" tabindex="0" hidden>
-          <h3>What a crawler finds on each home page</h3>
-          <table class="vs"><thead><tr><th scope="col"><span class="sr">What we look for</span></th><th scope="col"><mark class="you">You</mark></th><th scope="col">Clinic A</th><th scope="col">Clinic B</th></tr></thead><tbody>
-            <tr><th scope="row">Words it can read</th><td>212</td><td>1,480</td><td>960</td></tr>
-            <tr><th scope="row">Prices stated</th><td><i class="x">No</i></td><td><i class="v">Yes</i></td><td><i class="v">Yes</i></td></tr>
-            <tr><th scope="row">Opening hours it can read</th><td><i class="x">No</i></td><td><i class="v">Yes</i></td><td><i class="x">No</i></td></tr>
-            <tr><th scope="row">Address and phone</th><td><i class="v">Yes</i></td><td><i class="v">Yes</i></td><td><i class="v">Yes</i></td></tr>
-            <tr><th scope="row">Lets AI search crawlers in</th><td><i class="v">Yes</i></td><td><i class="v">Yes</i></td><td><i class="v">Yes</i></td></tr>
-          </tbody></table>
-          <p class="next">Every “No” opens into the exact fix.</p>
-        </div>
-        <div role="tabpanel" id="p-page" aria-labelledby="t-page" tabindex="0" hidden>
-          <h3>Dental prices in Kothrud, Pune</h3>
+        <div role="tabpanel" id="p-page" aria-labelledby="t-page" tabindex="0">
+          <h3>Payroll software for small businesses: what it costs</h3>
           <div class="draft">
-            <h4>How much does a check-up cost?</h4>
-            <p>A check-up is <u>₹400</u> and includes <u>a cleaning quote before any work starts</u>. A root canal starts at <em>confirm: root canal price</em>.</p>
-            <h4>When are you open?</h4>
-            <p><u>Monday to Saturday, 10 am to 8 pm.</u> Sundays: <em>confirm: open or closed</em>.</p>
+            <h4>How much is it?</h4>
+            <p>It costs <u>$19 a month for each person</u>, with <u>no setup fee</u>. Support by phone costs <em>confirm: price, or included</em>.</p>
+            <h4>How long does setup take?</h4>
+            <p><u>Most teams are set up in one day.</u> Moving old records takes <em>confirm: how long</em>.</p>
           </div>
           <ul class="key"><li><u>Underlined</u> came from your own site</li><li><em>Boxed</em> is for you to confirm. We don’t guess it</li></ul>
           <p class="next">With the page title, description and markup files to paste in.</p>
         </div>
         <div role="tabpanel" id="p-live" aria-labelledby="t-live" tabindex="0" hidden>
-          <h3>yourbusiness.com/prices</h3>
+          <h3>yourbusiness.com/pricing</h3>
           <ul class="live">
             <li class="v"><b>The page opens for AI crawlers</b></li>
-            <li class="v"><b>The heading is there</b><span>“Dental prices in Kothrud, Pune”</span></li>
-            <li class="v"><b>Check-up price is on the page</b><span>“₹400”</span></li>
+            <li class="v"><b>The heading is there</b><span>“Payroll software for small businesses: what it costs”</span></li>
+            <li class="v"><b>The price is on the page</b><span>“$19 a month for each person”</span></li>
             <li class="v"><b>The markup can be read</b></li>
-            <li class="x"><b>Sunday hours are missing</b><span>The draft asked you to confirm these</span></li>
+            <li class="x"><b>Moving old records is missing</b><span>The draft asked you to confirm this</span></li>
           </ul>
           <p class="next">4 of 5 parts are live. We log the date, so results count from the right day.</p>
         </div>
@@ -167,6 +138,28 @@
       </div>
     </div>
     
+  </div>
+</section>
+
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="why-h"><h2>Why not just ask ChatGPT yourself?</h2><p class="sub">Do. Then ask it the same thing again.</p></div>
+    <div class="why-g">
+      <div class="dice sheet" id="dice">
+        <p class="dice-q">“Which payroll software should a small business use?”</p>
+        <p class="dice-s" id="dice-s" aria-live="polite">One answer, and it looks like AI <b>never</b> names you.</p>
+        <ol class="dice-g" id="dice-g" aria-label="Answers so far"></ol>
+        <div class="dice-b"><button class="btn" type="button" id="dice-1">Ask it again</button><button class="btn ghost" type="button" id="dice-all">Ask 15 times</button></div>
+        <p class="fine">Made-up answers, to show why one isn’t enough.</p>
+      </div>
+      <ul class="cmp-l">
+        <li><b>Your chat knows you</b><span>It can remember you and your past chats. A buyer’s chat can’t. We ask with nothing about you in the question.</span></li>
+        <li><b>It forgets last week</b><span>We keep every answer and show you against your rivals over time.</span></li>
+        <li><b>It can’t see your site as a crawler does</b><span>We open your pages without running their code and list what’s missing.</span></li>
+        <li><b>It can’t tell if your change worked</b><span>We compare the questions you worked on with the ones you left alone.</span></li>
+        <li><b>It fills gaps with guesses</b><span>Our draft page uses facts from your site and marks what you need to confirm.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
