@@ -26,14 +26,14 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=mycxpkey">
-<link rel="stylesheet" href="/assets/css/kit.css?v=mycxpkey">
-<link rel="stylesheet" href="/assets/css/chrome.css?v=mycxpkey">
-<link rel="stylesheet" href="/assets/css/home.css?v=mycxpkey">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=myem9rph">
+<link rel="stylesheet" href="/assets/css/kit.css?v=myem9rph">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=myem9rph">
+<link rel="stylesheet" href="/assets/css/home.css?v=myem9rph">
 <script>document.documentElement.classList.replace("no-js","js")</script>
-<script src="/pulse-config.js?v=mycxpkey"></script>
-<script type="module" src="/assets/js/chrome.js?v=mycxpkey"></script>
-<script type="module" src="/assets/js/home.js?v=mycxpkey"></script>
+<script src="/pulse-config.js?v=myem9rph"></script>
+<script type="module" src="/assets/js/chrome.js?v=myem9rph"></script>
+<script type="module" src="/assets/js/home.js?v=myem9rph"></script>
 </head>
 <body class="home">
 <body class="{{bodyClass}}">
@@ -58,29 +58,25 @@
 <main id="main">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pulseai.page/#org","name":"PulseAI","url":"https://pulseai.page/","logo":"https://pulseai.page/assets/img/icon-512.png","email":"neeraj@pulseai.page","address":{"@type":"PostalAddress","addressLocality":"Nashik","addressRegion":"Maharashtra","addressCountry":"IN"}},{"@type":"WebSite","url":"https://pulseai.page/","name":"PulseAI","publisher":{"@id":"https://pulseai.page/#org"}},{"@type":"SoftwareApplication","name":"PulseAI","url":"https://pulseai.page/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Shows whether AI assistants name a business when buyers ask, who they name instead and why, what to publish, and whether the change worked.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Managed","price":"249","priceCurrency":"USD"}]}]}</script>
 
-<section class="hero" id="hero" data-says="them">
-  <div class="wrap hero-g">
-    <div class="hero-t">
-      <h1>When buyers ask AI, does it name you?</h1>
-      <p class="lede">See who it names and why it picks them. Then get the page that gives it a reason to name you.</p>
-      <form class="site" action="/start/" method="get" data-check-form novalidate>
-        <label class="sr" for="site">Your website</label>
-        <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site-err site-fine" required>
-        <button class="btn" type="submit">Check my site</button>
-      </form>
-      <p class="err" id="site-err" role="alert"></p>
-      <p class="fine" id="site-fine">Free, no sign-up. First we read your site the way an AI crawler does.</p>
-    </div>
-    <div class="hero-r">
-      <div id="report"></div>
-      <figure class="ans" id="ans" aria-label="A made-up example of an AI answer">
-        <figcaption class="ans-h"><span>Made-up example</span><label><span class="sr">Kind of business in the example</span><select id="ans-k"></select></label></figcaption>
-        <p class="ans-q" id="ans-q">Which dental clinic in Kothrud, Pune would you recommend?</p>
-        <div class="ans-b" id="ans-b" aria-live="polite"><p>I’d shortlist these three:</p><ol><li><mark class="them">Clinic A</mark> <span>lists its prices, open on Sundays</span></li><li><mark class="them">Clinic B</mark> <span>same-day appointments</span></li><li><mark class="them">Clinic C</mark> <span>good with children</span></li></ol><p class="gone"><b>Your business</b> <span>isn’t in this answer</span></p></div>
-        <div class="ans-f"><p id="ans-n">Asked five times. Named you once.</p><div class="five" id="five" role="group" aria-label="Five answers to the same question"></div></div>
-      </figure>
-    </div>
+<section class="hero" id="hero">
+  <div class="wrap hero-t">
+    <h1>Does AI recommend your business?</h1>
+    <p class="lede">PulseAI asks AI the questions your buyers ask. See how often it names you, who it picks instead, and what to change.</p>
+    <form class="site" action="/start/" method="get" data-check-form novalidate>
+      <label class="sr" for="site">Your website</label>
+      <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="yourbusiness.com" aria-describedby="site-err site-fine" required>
+      <button class="btn" type="submit">Check my site</button>
+    </form>
+    <p class="err" id="site-err" role="alert"></p>
+    <p class="fine" id="site-fine">Free, no sign-up. First we check if AI can read your site.</p>
   </div>
+  <div class="hero-r"><div class="wrap">
+    <div id="report"></div>
+    <div class="hero-i">
+      <a href="/app/?p=example" aria-label="Open the example dashboard"><picture><source media="(max-width:659px)" srcset="/assets/img/app/dashboard-m.webp" width="780" height="1500"><img src="/assets/img/app/dashboard.webp" width="2400" height="1390" alt="The PulseAI dashboard: visibility 54%, rank 2, share of voice 27%, a chart of visibility over time against three rivals, and a ranking of who ChatGPT recommends" fetchpriority="high" decoding="async"></picture></a>
+      <p><span>Example with made-up brands.</span> <a href="/app/?p=example">Click around it</a> <a href="/app/?sample=quinflo">See a real check</a></p>
+    </div>
+  </div></div>
 </section>
 
 <section class="sec why" id="why">
@@ -101,10 +97,6 @@
         <li><b>It can’t tell if your change worked</b><span>We compare the questions you worked on with the ones you left alone.</span></li>
         <li><b>It fills gaps with guesses</b><span>Our draft page uses facts from your site and marks what you need to confirm.</span></li>
       </ul>
-    </div>
-    <div class="plug">
-      <div><h3>Keep your assistant. PulseAI plugs into Claude.</h3><p>Add our connector once and say the line. Claude asks your questions, searches the web itself and sends the answers back. No copying.</p><p class="more"><a href="/docs/#connector">How to connect Claude</a></p></div>
-      <div class="plug-c" role="img" aria-label="Example chat. You: Run my PulseAI check. Claude: Asked your 5 questions and sent the answers to PulseAI."><p class="me">Run my PulseAI check</p><p class="it"><i></i>Asked your 5 questions with web search. The answers are in your PulseAI workspace.</p></div>
     </div>
   </div>
 </section>
@@ -174,7 +166,7 @@
         </div>
       </div>
     </div>
-    <p class="more"><a href="/app/?p=example">Click around the whole example workspace</a></p>
+    
   </div>
 </section>
 
@@ -198,7 +190,7 @@
     <h2>Start free. Pay when you want it done with you.</h2>
     <div class="sw" role="group" aria-label="Plan" data-switch="plans-g"><button type="button" aria-pressed="true">Free</button><button type="button" aria-pressed="false">Managed, $249</button></div>
     <div class="plans-g" id="plans-g" data-on="0">
-      <div class="plan"><h3>Free</h3><p class="plan-p">$0</p><p>See where you stand, every week.</p><ul><li data-off="5 questions to ask ChatGPT, Claude or Perplexity yourself">5 questions, asked 3 times each on <span data-engines>Gemini</span>, once a week</li><li>ChatGPT, Claude and Perplexity: one message to paste, one reply back</li><li>The Claude connector</li><li>Your top 3 gaps, and why AI picks others</li><li>Your site against up to 3 rivals</li><li>Your first fix, with a draft page</li></ul><a class="btn" href="/start/">Check my brand</a></div>
+      <div class="plan"><h3>Free</h3><p class="plan-p">$0</p><p>See where you stand, every week.</p><ul><li data-off="5 questions to ask ChatGPT, Claude or Perplexity yourself">5 questions, asked 3 times each on <span data-engines>Gemini</span>, once a week</li><li>ChatGPT, Claude and Perplexity: one message to paste, one reply back</li><li>The Claude connector</li><li>The dashboard and a one-page report</li><li>Your top 3 gaps, and why AI picks others</li><li>Your site against up to 3 rivals</li><li>Your first fix, with a draft page</li></ul><a class="btn" href="/start/">Check my brand</a></div>
       <div class="plan us"><h3>Managed</h3><p class="plan-p">$249 <small>a month. First month $99</small></p><p>We do the work with you.</p><ul><li>40 questions chosen with you, every week</li><li>ChatGPT, Claude and Perplexity asked for you too. We switch them on when your plan starts</li><li>Every gap, and two fix packs a month, reviewed by us</li><li>A verdict on each change you publish</li><li>A report you can forward, and a 30-minute call each month</li></ul><a class="btn" href="/demo/?for=managed">Book a call</a><p class="plan-n">This is a pilot for three brands.</p></div>
     </div>
     <p class="fine"><a href="/pricing/">Compare the plans in full</a></p>
